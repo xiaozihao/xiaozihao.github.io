@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>肖子浩 · 产品手记 | AI Agent 技术负责人</title>
-<meta content="肖子浩的 AI 产品手记。结合实际研发经历，讨论 Agent 的授权边界、调用成本、任务恢复和产品取舍。" name="description"/>
+<title>肖子浩 Zihao Xiao｜AI Agent 与 Web3 工程笔记</title>
+<meta content="肖子浩（Zihao Xiao）结合 X-Agent、Tavi 和 Xpense 的开发经历，用可运行的 Node.js 示例讲解 React 异步重试、Telegram 钱包创建与 x402 支付。" name="description"/>
 <meta content="Zihao Xiao" name="author"/>
 <link href="https://xiaozihao.github.io/zh/blog/" rel="canonical"/>
 <link href="https://xiaozihao.github.io/zh/blog/" hreflang="zh-CN" rel="alternate"/>
@@ -13,15 +13,15 @@
 <link href="https://xiaozihao.github.io/ja/blog/" hreflang="ja" rel="alternate"/>
 <link href="https://xiaozihao.github.io/blog/" hreflang="x-default" rel="alternate"/>
 <meta content="website" property="og:type"/>
-<meta content="肖子浩 · 产品手记 | AI Agent 技术负责人" property="og:title"/>
-<meta content="肖子浩的 AI 产品手记。结合实际研发经历，讨论 Agent 的授权边界、调用成本、任务恢复和产品取舍。" property="og:description"/>
+<meta content="肖子浩 Zihao Xiao｜AI Agent 与 Web3 工程笔记" property="og:title"/>
+<meta content="肖子浩（Zihao Xiao）结合 X-Agent、Tavi 和 Xpense 的开发经历，用可运行的 Node.js 示例讲解 React 异步重试、Telegram 钱包创建与 x402 支付。" property="og:description"/>
 <meta content="https://xiaozihao.github.io/zh/blog/" property="og:url"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="https://xiaozihao.github.io/zh/share.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta name="twitter:title" content="肖子浩 · 产品手记 | AI Agent 技术负责人"/>
-<meta name="twitter:description" content="肖子浩的 AI 产品手记。结合实际研发经历，讨论 Agent 的授权边界、调用成本、任务恢复和产品取舍。"/>
+<meta name="twitter:title" content="肖子浩 Zihao Xiao｜AI Agent 与 Web3 工程笔记"/>
+<meta name="twitter:description" content="肖子浩（Zihao Xiao）结合 X-Agent、Tavi 和 Xpense 的开发经历，用可运行的 Node.js 示例讲解 React 异步重试、Telegram 钱包创建与 x402 支付。"/>
 <meta content="#eae6da" name="theme-color"/>
 <link href="/site.css?v=contact1" rel="stylesheet"/>
 <script defer="" src="/social.js?v=contact1"></script>
@@ -30,15 +30,51 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "url": "https://xiaozihao.github.io/zh/blog/",
-  "name": "肖子浩 · 产品手记 | AI Agent 技术负责人",
+  "name": "肖子浩 Zihao Xiao｜AI Agent 与 Web3 工程笔记",
   "inLanguage": "zh-CN",
-  "description": "肖子浩的 AI 产品手记。结合实际研发经历，讨论 Agent 的授权边界、调用成本、任务恢复和产品取舍。",
+  "description": "肖子浩（Zihao Xiao）结合 X-Agent、Tavi 和 Xpense 的开发经历，用可运行的 Node.js 示例讲解 React 异步重试、Telegram 钱包创建与 x402 支付。",
   "mainEntity": {
     "@type": "ItemList",
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
+        "name": "X-Agent 里，为什么刚点重试，加载提示就消失了？",
+        "url": "https://zenn.dev/lessthanno/articles/3077a9ebb487f6",
+        "item": {
+          "@type": "TechArticle",
+          "@id": "https://zenn.dev/lessthanno/articles/3077a9ebb487f6",
+          "url": "https://zenn.dev/lessthanno/articles/3077a9ebb487f6",
+          "headline": "React で再試行した直後にスピナーが消える理由 ── X-Agent の画面設計から",
+          "description": "二つのリクエストの完了順だけを変え、どちらが React の読み込み表示を消すのか調べました。",
+          "inLanguage": "ja",
+          "datePublished": "2026-12-22T13:18:53+09:00",
+          "author": {
+            "@id": "https://xiaozihao.github.io/#zihao-xiao"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tavi 钱包创建超时，换台手机再试会怎样？",
+        "url": "https://zenn.dev/lessthanno/articles/031638f0ba8313",
+        "item": {
+          "@type": "TechArticle",
+          "@id": "https://zenn.dev/lessthanno/articles/031638f0ba8313",
+          "url": "https://zenn.dev/lessthanno/articles/031638f0ba8313",
+          "headline": "Telegram の Mini App でウォレット作成をやり直すとき、冪等性キーが変わったら？",
+          "description": "Telegram Mini App で応答が失われ、別の端末から異なる ID で作成をやり直す状況を再現しました。",
+          "inLanguage": "ja",
+          "datePublished": "2026-12-22T13:18:43+09:00",
+          "author": {
+            "@id": "https://xiaozihao.github.io/#zihao-xiao"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
         "name": "付费 API 连续返回两次 402，Agent 还要重试吗？",
         "url": "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1",
         "item": {
@@ -55,7 +91,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 2,
+        "position": 4,
         "name": "AI 能动用多少钱，谁来设上限？",
         "url": "https://xiaozihao.github.io/zh/blog/#agent-security",
         "item": {
@@ -71,7 +107,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 5,
         "name": "钱扣了，订阅没续上，谁来跟进？",
         "url": "https://xiaozihao.github.io/zh/blog/#personal-assistant",
         "item": {
@@ -87,7 +123,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 6,
         "name": "哪些订单值得让 AI 接？",
         "url": "https://xiaozihao.github.io/zh/blog/#hackathon",
         "item": {
@@ -103,7 +139,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 5,
+        "position": 7,
         "name": "昨天的任务，今天怎么接着做？",
         "url": "https://xiaozihao.github.io/zh/blog/#persistent-runtime",
         "item": {
@@ -119,7 +155,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 6,
+        "position": 8,
         "name": "机票订好了，酒店没房，AI 怎么补救？",
         "url": "https://xiaozihao.github.io/zh/blog/#agentic-execution",
         "item": {
@@ -135,7 +171,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 7,
+        "position": 9,
         "name": "每次调用 AI，实际花了多少钱？",
         "url": "https://xiaozihao.github.io/zh/blog/#xpense",
         "item": {
@@ -151,7 +187,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 8,
+        "position": 10,
         "name": "AI 采购服务，谁来批准付款？",
         "url": "https://xiaozihao.github.io/zh/blog/#agent-payments",
         "item": {
@@ -167,7 +203,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 9,
+        "position": 11,
         "name": "已有的风控工具，怎样按次收费？",
         "url": "https://xiaozihao.github.io/zh/blog/#mcp-marketplace",
         "item": {
@@ -222,7 +258,9 @@
   },
   "relatedLink": [
     "https://xiaozihao.github.io/zh/",
-    "https://xiaozihao.github.io/zh/cv/"
+    "https://xiaozihao.github.io/zh/cv/",
+    "https://zenn.dev/lessthanno/articles/3077a9ebb487f6",
+    "https://zenn.dev/lessthanno/articles/031638f0ba8313"
   ]
 }</script><link href="/assets/avatar.jpg" rel="icon" type="image/jpeg"/><meta content="肖子浩 · AI Agent 技术负责人 · 紫金机甲" property="og:image:alt"/><meta content="https://xiaozihao.github.io/zh/share.jpg" name="twitter:image"/><meta content="肖子浩 · AI Agent 技术负责人 · 紫金机甲" name="twitter:image:alt"/><link as="font" crossorigin="" href="/portfolio/inter-tight.woff2" rel="preload" type="font/woff2"/><script defer="" src="/portfolio/studio.js?v=folio5"></script><link href="/portfolio/reading.css?v=folio5" rel="stylesheet"/>
 </head>
@@ -231,14 +269,26 @@
 <main>
 <section class="journal-cover">
 <div class="wrap blog-title"><h1>产品<i>手记</i></h1><a class="byline" href="/zh/cv/"><img src="/assets/avatar.jpg" width="32" height="32" alt=""/>肖子浩（Haozi） · AI Agent 技术负责人 ↗</a></div>
-<div class="journal-intro"><p>哪些工作可以交给 AI？我会先算出每次执行的成本，再看任务中断后怎么接着做，涉及付款时由谁批准。</p>
-<p>我的日文技术主页在 <a href="https://zenn.dev/lessthanno">Zenn</a> 和 <a href="https://qiita.com/lessthanno">Qiita</a>。早期笔记附有 <a href="https://xagentai.medium.com/">X-Agent AI</a> 团队的 Medium 原文。</p></div>
+<div class="journal-intro"><p>旧请求晚到了，或者钱包已经创建、响应却丢了，用户能直接点重试吗？我把 X-Agent、Tavi 和 Xpense 里遇到的设计问题写成了可以自己跑的示例。</p>
+<p>我的日文原文发布在 <a href="https://zenn.dev/lessthanno">Zenn</a> 和 <a href="https://qiita.com/lessthanno">Qiita</a>。早期笔记引用了 <a href="https://xagentai.medium.com/">X-Agent AI</a> 团队的 Medium 文章。</p></div>
 </section>
 <div class="wrap">
 <div aria-label="按主题筛选" class="filters" data-all="全部" hidden="" role="group">
 <button aria-pressed="true" data-key="全部" type="button">全部</button><button aria-pressed="false" data-key="执行" type="button">任务执行</button><button aria-pressed="false" data-key="支付" type="button">支付结算</button><button aria-pressed="false" data-key="安全" type="button">安全</button><button aria-pressed="false" data-key="产品" type="button">产品</button>
 </div>
 <section aria-label="文章列表" class="entries">
+<article data-rise="" data-topic="执行" id="react-retry">
+<a class="post" href="https://zenn.dev/lessthanno/articles/3077a9ebb487f6" hreflang="ja" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-12-22">2026.12.22</time><span>执行</span></div>
+<div class="copy"><h2>X-Agent 里，为什么刚点重试，加载提示就消失了？</h2><p>用两个可控制完成顺序的请求，复现 React 页面上一次不容易被发现的状态覆盖。</p><div class="original">Zenn · 日文 · 肖子浩</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>实测结果</summary><h3>在两次响应之间检查界面</h3><p>旧请求提前返回，finally 仍会执行。新请求还在等待时，就要检查加载提示是否保留。只看最终画面可能漏掉问题。</p></details>
+</article>
+<article data-rise="" data-topic="执行" id="wallet-retry">
+<a class="post" href="https://zenn.dev/lessthanno/articles/031638f0ba8313" hreflang="ja" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-12-22">2026.12.22</time><span>执行</span></div>
+<div class="copy"><h2>Tavi 钱包创建超时，换台手机再试会怎样？</h2><p>我模拟了 Telegram Mini App 丢失响应的情况。同一个人换设备重试，服务端却收到了两个不同的请求 ID。</p><div class="original">Zenn · 日文 · 肖子浩</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>实测结果</summary><h3>跨设备检查未完成的请求</h3><p>模拟中，只按请求 ID 去重会创建两个钱包。先查同一用户和项目是否有未完成的请求，能拦住第二次创建。第一次是否成功仍需向服务商核实。</p></details>
+</article>
 <article data-rise="" data-topic="支付" id="x402-retry">
 <a class="post" href="https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1" hreflang="ja" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-12-22">2026.12.22</time><span>支付</span></div>

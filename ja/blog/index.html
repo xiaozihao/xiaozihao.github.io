@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>肖子浩 · 開発ノート | AIエージェント開発テックリード</title>
-<meta content="肖子浩のAI開発ノート。承認の範囲、費用の管理、作業の復旧などを実際の製品開発から解説します。" name="description"/>
+<title>肖子浩 Zihao Xiao｜AIエージェントとWeb3の開発ノート</title>
+<meta content="AIエンジニアの肖子浩（Zihao Xiao）が X-Agent、Tavi、Xpense の開発経験から、React の再試行、Telegram のウォレット作成、x402 決済をコードで解説します。" name="description"/>
 <meta content="Zihao Xiao" name="author"/>
 <link href="https://xiaozihao.github.io/ja/blog/" rel="canonical"/>
 <link href="https://xiaozihao.github.io/zh/blog/" hreflang="zh-CN" rel="alternate"/>
@@ -13,15 +13,15 @@
 <link href="https://xiaozihao.github.io/ja/blog/" hreflang="ja" rel="alternate"/>
 <link href="https://xiaozihao.github.io/blog/" hreflang="x-default" rel="alternate"/>
 <meta content="website" property="og:type"/>
-<meta content="肖子浩 · 開発ノート | AIエージェント開発テックリード" property="og:title"/>
-<meta content="肖子浩のAI開発ノート。承認の範囲、費用の管理、作業の復旧などを実際の製品開発から解説します。" property="og:description"/>
+<meta content="肖子浩 Zihao Xiao｜AIエージェントとWeb3の開発ノート" property="og:title"/>
+<meta content="AIエンジニアの肖子浩（Zihao Xiao）が X-Agent、Tavi、Xpense の開発経験から、React の再試行、Telegram のウォレット作成、x402 決済をコードで解説します。" property="og:description"/>
 <meta content="https://xiaozihao.github.io/ja/blog/" property="og:url"/>
 <meta content="ja_JP" property="og:locale"/>
 <meta content="https://xiaozihao.github.io/ja/share.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta name="twitter:title" content="肖子浩 · 開発ノート | AIエージェント開発テックリード"/>
-<meta name="twitter:description" content="肖子浩のAI開発ノート。承認の範囲、費用の管理、作業の復旧などを実際の製品開発から解説します。"/>
+<meta name="twitter:title" content="肖子浩 Zihao Xiao｜AIエージェントとWeb3の開発ノート"/>
+<meta name="twitter:description" content="AIエンジニアの肖子浩（Zihao Xiao）が X-Agent、Tavi、Xpense の開発経験から、React の再試行、Telegram のウォレット作成、x402 決済をコードで解説します。"/>
 <meta content="#eae6da" name="theme-color"/>
 <link href="/site.css?v=contact1" rel="stylesheet"/>
 <script defer="" src="/social.js?v=contact1"></script>
@@ -30,15 +30,51 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "url": "https://xiaozihao.github.io/ja/blog/",
-  "name": "肖子浩 · 開発ノート | AIエージェント開発テックリード",
+  "name": "肖子浩 Zihao Xiao｜AIエージェントとWeb3の開発ノート",
   "inLanguage": "ja",
-  "description": "肖子浩のAI開発ノート。承認の範囲、費用の管理、作業の復旧などを実際の製品開発から解説します。",
+  "description": "AIエンジニアの肖子浩（Zihao Xiao）が X-Agent、Tavi、Xpense の開発経験から、React の再試行、Telegram のウォレット作成、x402 決済をコードで解説します。",
   "mainEntity": {
     "@type": "ItemList",
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
+        "name": "X-Agent で再試行した直後にスピナーが消えるのはなぜ？",
+        "url": "https://zenn.dev/lessthanno/articles/3077a9ebb487f6",
+        "item": {
+          "@type": "TechArticle",
+          "@id": "https://zenn.dev/lessthanno/articles/3077a9ebb487f6",
+          "url": "https://zenn.dev/lessthanno/articles/3077a9ebb487f6",
+          "headline": "React で再試行した直後にスピナーが消える理由 ── X-Agent の画面設計から",
+          "description": "二つのリクエストの完了順だけを変え、どちらが React の読み込み表示を消すのか調べました。",
+          "inLanguage": "ja",
+          "datePublished": "2026-12-22T13:18:53+09:00",
+          "author": {
+            "@id": "https://xiaozihao.github.io/#zihao-xiao"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tavi のウォレット作成中に端末を替えたら？",
+        "url": "https://zenn.dev/lessthanno/articles/031638f0ba8313",
+        "item": {
+          "@type": "TechArticle",
+          "@id": "https://zenn.dev/lessthanno/articles/031638f0ba8313",
+          "url": "https://zenn.dev/lessthanno/articles/031638f0ba8313",
+          "headline": "Telegram の Mini App でウォレット作成をやり直すとき、冪等性キーが変わったら？",
+          "description": "Telegram Mini App で応答が失われ、別の端末から異なる ID で作成をやり直す状況を再現しました。",
+          "inLanguage": "ja",
+          "datePublished": "2026-12-22T13:18:43+09:00",
+          "author": {
+            "@id": "https://xiaozihao.github.io/#zihao-xiao"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
         "name": "AIエージェントがHTTP 402を受け取ったら、何回まで再送する？",
         "url": "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1",
         "item": {
@@ -55,7 +91,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 2,
+        "position": 4,
         "name": "AIにいくらまで支出を認めるか",
         "url": "https://xiaozihao.github.io/ja/blog/#agent-security",
         "item": {
@@ -71,7 +107,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 5,
         "name": "支払い後の契約更新を誰が確かめるか",
         "url": "https://xiaozihao.github.io/ja/blog/#personal-assistant",
         "item": {
@@ -87,7 +123,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 6,
         "name": "AIはどの仕事を引き受けるべきか",
         "url": "https://xiaozihao.github.io/ja/blog/#hackathon",
         "item": {
@@ -103,7 +139,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 5,
+        "position": 7,
         "name": "昨日の作業を今日も続けるには",
         "url": "https://xiaozihao.github.io/ja/blog/#persistent-runtime",
         "item": {
@@ -119,7 +155,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 6,
+        "position": 8,
         "name": "航空券の購入後にホテルが満室だったら",
         "url": "https://xiaozihao.github.io/ja/blog/#agentic-execution",
         "item": {
@@ -135,7 +171,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 7,
+        "position": 9,
         "name": "AIへの依頼1件にいくらかかるか",
         "url": "https://xiaozihao.github.io/ja/blog/#xpense",
         "item": {
@@ -151,7 +187,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 8,
+        "position": 10,
         "name": "AIがサービスを購入するとき、誰が承認するか",
         "url": "https://xiaozihao.github.io/ja/blog/#agent-payments",
         "item": {
@@ -167,7 +203,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 9,
+        "position": 11,
         "name": "既存のリスク判定機能を有料で提供するには",
         "url": "https://xiaozihao.github.io/ja/blog/#mcp-marketplace",
         "item": {
@@ -222,7 +258,9 @@
   },
   "relatedLink": [
     "https://xiaozihao.github.io/ja/",
-    "https://xiaozihao.github.io/ja/cv/"
+    "https://xiaozihao.github.io/ja/cv/",
+    "https://zenn.dev/lessthanno/articles/3077a9ebb487f6",
+    "https://zenn.dev/lessthanno/articles/031638f0ba8313"
   ]
 }</script><link href="/assets/avatar.jpg" rel="icon" type="image/jpeg"/><meta content="肖子浩 · AIエージェント開発テックリード · 紫と金の機体" property="og:image:alt"/><meta content="https://xiaozihao.github.io/ja/share.jpg" name="twitter:image"/><meta content="肖子浩 · AIエージェント開発テックリード · 紫と金の機体" name="twitter:image:alt"/><link as="font" crossorigin="" href="/portfolio/inter-tight.woff2" rel="preload" type="font/woff2"/><script defer="" src="/portfolio/studio.js?v=folio5"></script><link href="/portfolio/reading.css?v=folio5" rel="stylesheet"/>
 </head>
@@ -231,14 +269,26 @@
 <main>
 <section class="journal-cover">
 <div class="wrap blog-title"><h1>開発<i>ノート</i></h1><a class="byline" href="/ja/cv/"><img src="/assets/avatar.jpg" width="32" height="32" alt=""/>肖子浩（Haozi） · AIエージェント開発テックリード ↗</a></div>
-<div class="journal-intro"><p>どの業務までAIに任せられるか。1件あたりの費用、失敗したときの復旧方法、支払いの承認者という三つの観点から考えます。</p>
-<p>日本語プロフィールは <a href="https://zenn.dev/lessthanno">Zenn</a> と <a href="https://qiita.com/lessthanno">Qiita</a> にあります。以前のノートでは <a href="https://xagentai.medium.com/">X-Agent AI</a> チームの Medium 記事も紹介しています。</p></div>
+<div class="journal-intro"><p>前のリクエストが遅れて届いたら？ ウォレットを作成したのに応答がなかったら？ X-Agent、Tavi、Xpense の開発で考えたことを、手元で動かせるコードで解説します。</p>
+<p>日本語の技術記事は <a href="https://zenn.dev/lessthanno">Zenn</a> と <a href="https://qiita.com/lessthanno">Qiita</a> に掲載しています。以前のノートでは <a href="https://xagentai.medium.com/">X-Agent AI</a> チームの Medium 記事も紹介しています。</p></div>
 </section>
 <div class="wrap">
 <div aria-label="テーマで絞り込む" class="filters" data-all="全部" hidden="" role="group">
 <button aria-pressed="true" data-key="全部" type="button">すべて</button><button aria-pressed="false" data-key="执行" type="button">実行</button><button aria-pressed="false" data-key="支付" type="button">決済</button><button aria-pressed="false" data-key="安全" type="button">セキュリティ</button><button aria-pressed="false" data-key="产品" type="button">プロダクト</button>
 </div>
 <section aria-label="記事一覧" class="entries">
+<article data-rise="" data-topic="执行" id="react-retry">
+<a class="post" href="https://zenn.dev/lessthanno/articles/3077a9ebb487f6" hreflang="ja" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-12-22">2026.12.22</time><span>実行</span></div>
+<div class="copy"><h2>X-Agent で再試行した直後にスピナーが消えるのはなぜ？</h2><p>二つのリクエストの完了順だけを変え、どちらが React の読み込み表示を消すのか調べました。</p><div class="original">Zenn · 肖子浩（Zihao Xiao）</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>検証結果</summary><h3>片方だけが終わった瞬間を調べる</h3><p>古い処理が途中で戻っても finally は実行されます。次の応答を待つ間に表示を確認しないと、最後の画面だけでは不具合を見落とします。</p></details>
+</article>
+<article data-rise="" data-topic="执行" id="wallet-retry">
+<a class="post" href="https://zenn.dev/lessthanno/articles/031638f0ba8313" hreflang="ja" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-12-22">2026.12.22</time><span>実行</span></div>
+<div class="copy"><h2>Tavi のウォレット作成中に端末を替えたら？</h2><p>Telegram Mini App で応答が失われ、別の端末から異なる ID で作成をやり直す状況を再現しました。</p><div class="original">Zenn · 肖子浩（Zihao Xiao）</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>検証結果</summary><h3>別の端末からも未確定の依頼を確認する</h3><p>実験では ID だけを見るとウォレットが二つできました。同じユーザーとプロジェクトの未確定の依頼を調べれば、次の作成を保留できます。最初の処理結果は別途照会が必要です。</p></details>
+</article>
 <article data-rise="" data-topic="支付" id="x402-retry">
 <a class="post" href="https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1" hreflang="ja" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-12-22">2026.12.22</time><span>決済</span></div>

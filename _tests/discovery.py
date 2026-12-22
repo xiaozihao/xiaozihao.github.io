@@ -123,6 +123,14 @@ for node in xml:
             assert item["inLanguage"] == "ja" and item["author"]["@id"] == PERSON
             assert any(a.get("href") == item["url"] and a.get("hreflang") == "ja" for a in page.links), url
     assert "https://zenn.dev/lessthanno" in person["sameAs"]
+    for project, slug in [("x-agent", "3077a9ebb487f6"), ("tavi", "031638f0ba8313")]:
+        article_url = "https://zenn.dev/lessthanno/articles/" + slug
+        if section in ("", "blog/", f"work/{project}/"):
+            assert any(a.get("href") == article_url and a.get("hreflang") == "ja" for a in page.links), url
+            assert article_url in d.get("citation", d.get("relatedLink", [])), url
+        if section == "blog/":
+            matches = [x for x in articles if x["url"] == article_url]
+            assert len(matches) == 1 and matches[0]["datePublished"].startswith("2026-12-22")
     if section in CASES:
         assert d["@type"] == "TechArticle" and d["inLanguage"] in LANGS, url
         assert d["citation"] and set(d["citation"]) <= destinations, url
