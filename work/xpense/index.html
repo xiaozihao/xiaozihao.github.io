@@ -45,7 +45,8 @@
     "sameAs": [
       "https://github.com/lessthanno",
       "https://www.linkedin.com/in/zihao-xiao-59385810a/",
-      "https://bonjour.bio/r5pdwl"
+      "https://bonjour.bio/r5pdwl",
+      "https://qiita.com/lessthanno"
     ],
     "jobTitle": "AI Agent Tech Lead",
     "url": "https://xiaozihao.github.io/"
@@ -64,7 +65,8 @@
   "citation": [
     "https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1",
     "https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/docs/adr/0001-safe-http-402-paid-call-loop.md",
-    "https://onekey.so/blog/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/"
+    "https://onekey.so/blog/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/",
+    "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1"
   ]
 }</script>
 <script defer src="/portfolio/studio.js?v=folio5"></script>
@@ -84,7 +86,7 @@
 <section><h2>A limit on retries</h2><p>Suppose an agent requests a paid data feed. When the server returns HTTP 402, the app checks the terms through a callback. Without a credential, the caller gets the original 402. With one, the SDK can retry once. If the server asks for payment again, the SDK returns that response and stops.</p></section>
 <section><h2>What if the request creates an order?</h2><p>GET and HEAD are eligible by default. To replay a POST, the caller must opt in and supply an Idempotency-Key so the server can recognize the same operation. The server still needs to honor that key. A timeout alone cannot tell us whether a payment settled.</p></section>
 <section><h2>Code and coverage</h2><div><p>My GitHub commit includes the implementation and design notes. OneKey covers the wider Xpense project and its integration with OKX Wallet.</p>
-<div class="study-links"><a href="https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1">lessthanno · c382908 ↗</a> <a href="https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/docs/adr/0001-safe-http-402-paid-call-loop.md">ADR 0001 ↗</a> <a href="https://onekey.so/blog/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/">OneKey ↗</a></div></div></section>
+<div class="study-links"><a href="https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1" hreflang="ja">Qiita · Japanese walkthrough ↗</a> <a href="https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1">lessthanno · c382908 ↗</a> <a href="https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/docs/adr/0001-safe-http-402-paid-call-loop.md">ADR 0001 ↗</a> <a href="https://onekey.so/blog/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/">OneKey ↗</a></div></div></section>
 </article>
 <div class="study-end">
 <a href="/cv/#roles">CV · AI Engineer</a>

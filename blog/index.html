@@ -39,6 +39,23 @@
       {
         "@type": "ListItem",
         "position": 1,
+        "name": "When a paid API returns HTTP 402 twice",
+        "url": "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1",
+        "item": {
+          "@type": "TechArticle",
+          "@id": "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1",
+          "url": "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1",
+          "headline": "AIエージェントがHTTP 402を受け取ったら、何回まで再送する？ Web3決済SDKの実装を追う",
+          "inLanguage": "ja",
+          "datePublished": "2026-12-22T12:46:41+09:00",
+          "author": {
+            "@id": "https://xiaozihao.github.io/#zihao-xiao"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
         "name": "How much should an AI agent be allowed to spend?",
         "url": "https://xiaozihao.github.io/blog/#agent-security",
         "item": {
@@ -54,7 +71,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 2,
+        "position": 3,
         "name": "Who makes sure a paid subscription actually renews?",
         "url": "https://xiaozihao.github.io/blog/#personal-assistant",
         "item": {
@@ -70,7 +87,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 4,
         "name": "Which jobs should an AI agent turn down?",
         "url": "https://xiaozihao.github.io/blog/#hackathon",
         "item": {
@@ -86,7 +103,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 5,
         "name": "Can a team pick up yesterday’s work without starting over?",
         "url": "https://xiaozihao.github.io/blog/#persistent-runtime",
         "item": {
@@ -102,7 +119,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 5,
+        "position": 6,
         "name": "The flight is booked. What if the hotel is full?",
         "url": "https://xiaozihao.github.io/blog/#agentic-execution",
         "item": {
@@ -118,7 +135,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 6,
+        "position": 7,
         "name": "What does a single AI request cost?",
         "url": "https://xiaozihao.github.io/blog/#xpense",
         "item": {
@@ -134,7 +151,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 7,
+        "position": 8,
         "name": "Who approves an AI agent’s purchases?",
         "url": "https://xiaozihao.github.io/blog/#agent-payments",
         "item": {
@@ -150,7 +167,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 8,
+        "position": 9,
         "name": "How can you sell an existing risk check as a service?",
         "url": "https://xiaozihao.github.io/blog/#mcp-marketplace",
         "item": {
@@ -197,7 +214,8 @@
     "sameAs": [
       "https://github.com/lessthanno",
       "https://www.linkedin.com/in/zihao-xiao-59385810a/",
-      "https://bonjour.bio/r5pdwl"
+      "https://bonjour.bio/r5pdwl",
+      "https://qiita.com/lessthanno"
     ],
     "identifier": "lessthanno"
   },
@@ -213,13 +231,19 @@
 <section class="journal-cover">
 <div class="wrap blog-title"><h1>Product <i>notes</i></h1><a class="byline" href="/cv/"><img src="/assets/avatar.jpg" width="32" height="32" alt=""/>Zihao Xiao (Haozi) · AI Agent Tech Lead ↗</a></div>
 <div class="journal-intro"><p>Which tasks can AI handle on its own? I look at the cost of each request, what happens when a job fails and who should approve a payment.</p>
-<p>Expand a note or follow the title to the original article from <a href="https://xagentai.medium.com/">X-Agent AI</a> on Medium.</p></div>
+<p>My latest walkthrough is in Japanese on Qiita. Earlier notes link to articles published by the <a href="https://xagentai.medium.com/">X-Agent AI</a> team on Medium.</p></div>
 </section>
 <div class="wrap">
 <div aria-label="Filter by topic" class="filters" data-all="全部" hidden="" role="group">
 <button aria-pressed="true" data-key="全部" type="button">All</button><button aria-pressed="false" data-key="执行" type="button">Execution</button><button aria-pressed="false" data-key="支付" type="button">Payments</button><button aria-pressed="false" data-key="安全" type="button">Security</button><button aria-pressed="false" data-key="产品" type="button">Product</button>
 </div>
 <section aria-label="Articles" class="entries">
+<article data-rise="" data-topic="支付" id="x402-retry">
+<a class="post" href="https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1" hreflang="ja" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-12-22">2026.12.22</time><span>Payments</span></div>
+<div class="copy"><h2>When a paid API returns HTTP 402 twice</h2><p>Five Node.js examples trace when Xpense asks the app for a payment credential and when it stops before calling the wallet.</p><div class="original">Qiita · Japanese · Zihao Xiao</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>What the test shows</summary><h3>One retry per call</h3><p>A POST needs both explicit permission and an idempotency key on the original request. Without either, the first request goes out but the SDK stops before the payment callback. The server still needs to recognize repeat orders.</p></details>
+</article>
 <article data-rise="" data-topic="安全" id="agent-security">
 <a class="post" href="https://xagentai.medium.com/what-weve-changed-to-protect-xagent-users-38de0ac4c5d2" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-11-05">2026.11.05</time><span>Security</span></div>

@@ -39,6 +39,23 @@
       {
         "@type": "ListItem",
         "position": 1,
+        "name": "付费 API 连续返回两次 402，Agent 还要重试吗？",
+        "url": "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1",
+        "item": {
+          "@type": "TechArticle",
+          "@id": "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1",
+          "url": "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1",
+          "headline": "AIエージェントがHTTP 402を受け取ったら、何回まで再送する？ Web3決済SDKの実装を追う",
+          "inLanguage": "ja",
+          "datePublished": "2026-12-22T12:46:41+09:00",
+          "author": {
+            "@id": "https://xiaozihao.github.io/#zihao-xiao"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
         "name": "AI 能动用多少钱，谁来设上限？",
         "url": "https://xiaozihao.github.io/zh/blog/#agent-security",
         "item": {
@@ -54,7 +71,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 2,
+        "position": 3,
         "name": "钱扣了，订阅没续上，谁来跟进？",
         "url": "https://xiaozihao.github.io/zh/blog/#personal-assistant",
         "item": {
@@ -70,7 +87,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 4,
         "name": "哪些订单值得让 AI 接？",
         "url": "https://xiaozihao.github.io/zh/blog/#hackathon",
         "item": {
@@ -86,7 +103,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 5,
         "name": "昨天的任务，今天怎么接着做？",
         "url": "https://xiaozihao.github.io/zh/blog/#persistent-runtime",
         "item": {
@@ -102,7 +119,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 5,
+        "position": 6,
         "name": "机票订好了，酒店没房，AI 怎么补救？",
         "url": "https://xiaozihao.github.io/zh/blog/#agentic-execution",
         "item": {
@@ -118,7 +135,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 6,
+        "position": 7,
         "name": "每次调用 AI，实际花了多少钱？",
         "url": "https://xiaozihao.github.io/zh/blog/#xpense",
         "item": {
@@ -134,7 +151,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 7,
+        "position": 8,
         "name": "AI 采购服务，谁来批准付款？",
         "url": "https://xiaozihao.github.io/zh/blog/#agent-payments",
         "item": {
@@ -150,7 +167,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 8,
+        "position": 9,
         "name": "已有的风控工具，怎样按次收费？",
         "url": "https://xiaozihao.github.io/zh/blog/#mcp-marketplace",
         "item": {
@@ -197,7 +214,8 @@
     "sameAs": [
       "https://github.com/lessthanno",
       "https://www.linkedin.com/in/zihao-xiao-59385810a/",
-      "https://bonjour.bio/r5pdwl"
+      "https://bonjour.bio/r5pdwl",
+      "https://qiita.com/lessthanno"
     ],
     "identifier": "lessthanno"
   },
@@ -213,13 +231,19 @@
 <section class="journal-cover">
 <div class="wrap blog-title"><h1>产品<i>手记</i></h1><a class="byline" href="/zh/cv/"><img src="/assets/avatar.jpg" width="32" height="32" alt=""/>肖子浩（Haozi） · AI Agent 技术负责人 ↗</a></div>
 <div class="journal-intro"><p>哪些工作可以交给 AI？我会先算出每次执行的成本，再看任务中断后怎么接着做，涉及付款时由谁批准。</p>
-<p>展开中文笔记，或点击标题阅读 <a href="https://xagentai.medium.com/">X-Agent AI</a> 在 Medium 发布的英文原文。</p></div>
+<p>最新的日文实测发表在 Qiita。此前的笔记附有 <a href="https://xagentai.medium.com/">X-Agent AI</a> 团队在 Medium 发布的英文原文。</p></div>
 </section>
 <div class="wrap">
 <div aria-label="按主题筛选" class="filters" data-all="全部" hidden="" role="group">
 <button aria-pressed="true" data-key="全部" type="button">全部</button><button aria-pressed="false" data-key="执行" type="button">任务执行</button><button aria-pressed="false" data-key="支付" type="button">支付结算</button><button aria-pressed="false" data-key="安全" type="button">安全</button><button aria-pressed="false" data-key="产品" type="button">产品</button>
 </div>
 <section aria-label="文章列表" class="entries">
+<article data-rise="" data-topic="支付" id="x402-retry">
+<a class="post" href="https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1" hreflang="ja" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-12-22">2026.12.22</time><span>支付</span></div>
+<div class="copy"><h2>付费 API 连续返回两次 402，Agent 还要重试吗？</h2><p>我用五组 Node.js 示例复现了 Xpense 的支付流程，跟踪何时请求签名，以及何时在调用钱包前终止重试。</p><div class="original">Qiita · 日文 · 肖子浩</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>实测结果</summary><h3>一次调用，最多重发一次</h3><p>要重发 POST，必须显式开启重试，并在第一次请求时带上幂等键。缺少任何一项，第一次请求仍会发出，但收到 402 后不会触发支付回调。服务端还需要识别重复订单。</p></details>
+</article>
 <article data-rise="" data-topic="安全" id="agent-security">
 <a class="post" href="https://xagentai.medium.com/what-weve-changed-to-protect-xagent-users-38de0ac4c5d2" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-11-05">2026.11.05</time><span>安全</span></div>

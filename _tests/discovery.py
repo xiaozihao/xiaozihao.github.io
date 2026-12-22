@@ -110,12 +110,20 @@ for node in xml:
     assert "Haozi" in html.split("<body")[1], url
     base = "/" + (path[:-len(section)] if section else path)
     destinations = {a["href"] for a in page.links if not a.get("rel") and "href" in a}
+    qiita = "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1"
+    assert qiita.split("/items/")[0] in person["sameAs"]
+    if section in ("", "blog/", "cv/", "work/xpense/"):
+        assert any(a.get("href") == qiita and a.get("hreflang") == "ja" for a in page.links), url
+    if section == "blog/":
+        latest = d["mainEntity"]["itemListElement"][0]["item"]
+        assert latest["url"] == qiita and latest["inLanguage"] == "ja"
+        assert latest["author"]["@id"] == PERSON
     if section in CASES:
         assert d["@type"] == "TechArticle" and d["inLanguage"] in LANGS, url
         assert d["citation"] and set(d["citation"]) <= destinations, url
         assert Path(d["image"][len(HOST):]).is_file(), url
         assert {a["hreflang"]: HOST + a["href"][1:] for a in page.links
-                if "hreflang" in a and not a.get("rel")} == {k: v for k,v in expected.items() if k != "x-default"}, url
+                if "hreflang" in a and not a.get("rel") and a["href"].startswith("/")} == {k: v for k,v in expected.items() if k != "x-default"}, url
         assert base + "cv/#roles" in destinations and base + "#results" in destinations
         if section == "work/morning-tab/":
             assert 'id="tests"' in html and 'npm run check' in html
