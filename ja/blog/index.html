@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>肖子浩 Zihao Xiao｜AIエージェントとWeb3の開発ノート</title>
-<meta content="AIエンジニアの肖子浩（Zihao Xiao）が X-Agent、Tavi、Xpense の開発経験から、React の再試行、Telegram のウォレット作成、x402 決済をコードで解説します。" name="description"/>
+<meta content="AIエンジニアの肖子浩（Zihao Xiao）が X-Agent、Tavi、Xpense の開発経験から、React の再試行、Telegram のウォレット作成、USDC の桁数と x402 決済をコードで解説します。" name="description"/>
 <meta content="Zihao Xiao" name="author"/>
 <link href="https://xiaozihao.github.io/ja/blog/" rel="canonical"/>
 <link href="https://xiaozihao.github.io/zh/blog/" hreflang="zh-CN" rel="alternate"/>
@@ -14,14 +14,14 @@
 <link href="https://xiaozihao.github.io/blog/" hreflang="x-default" rel="alternate"/>
 <meta content="website" property="og:type"/>
 <meta content="肖子浩 Zihao Xiao｜AIエージェントとWeb3の開発ノート" property="og:title"/>
-<meta content="AIエンジニアの肖子浩（Zihao Xiao）が X-Agent、Tavi、Xpense の開発経験から、React の再試行、Telegram のウォレット作成、x402 決済をコードで解説します。" property="og:description"/>
+<meta content="AIエンジニアの肖子浩（Zihao Xiao）が X-Agent、Tavi、Xpense の開発経験から、React の再試行、Telegram のウォレット作成、USDC の桁数と x402 決済をコードで解説します。" property="og:description"/>
 <meta content="https://xiaozihao.github.io/ja/blog/" property="og:url"/>
 <meta content="ja_JP" property="og:locale"/>
 <meta content="https://xiaozihao.github.io/ja/share.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta name="twitter:title" content="肖子浩 Zihao Xiao｜AIエージェントとWeb3の開発ノート"/>
-<meta name="twitter:description" content="AIエンジニアの肖子浩（Zihao Xiao）が X-Agent、Tavi、Xpense の開発経験から、React の再試行、Telegram のウォレット作成、x402 決済をコードで解説します。"/>
+<meta name="twitter:description" content="AIエンジニアの肖子浩（Zihao Xiao）が X-Agent、Tavi、Xpense の開発経験から、React の再試行、Telegram のウォレット作成、USDC の桁数と x402 決済をコードで解説します。"/>
 <meta content="#eae6da" name="theme-color"/>
 <link href="/site.css?v=contact1" rel="stylesheet"/>
 <script defer="" src="/social.js?v=contact1"></script>
@@ -32,13 +32,31 @@
   "url": "https://xiaozihao.github.io/ja/blog/",
   "name": "肖子浩 Zihao Xiao｜AIエージェントとWeb3の開発ノート",
   "inLanguage": "ja",
-  "description": "AIエンジニアの肖子浩（Zihao Xiao）が X-Agent、Tavi、Xpense の開発経験から、React の再試行、Telegram のウォレット作成、x402 決済をコードで解説します。",
+  "description": "AIエンジニアの肖子浩（Zihao Xiao）が X-Agent、Tavi、Xpense の開発経験から、React の再試行、Telegram のウォレット作成、USDC の桁数と x402 決済をコードで解説します。",
   "mainEntity": {
     "@type": "ItemList",
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
+        "name": "0.1 USDC をウォレットに渡すなら何単位？",
+        "url": "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44",
+        "item": {
+          "@type": "TechArticle",
+          "@id": "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44",
+          "url": "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44",
+          "headline": "0.1 USDC は何単位？ Web3ウォレットに渡す前に確かめたい bigint の桁数",
+          "description": "Xpense の予算計算は小数点以下18桁です。6桁の USDC に変換するとき、どんな金額で端数が消えるかを試しました。",
+          "inLanguage": "ja",
+          "datePublished": "2026-12-22T13:29:49+09:00",
+          "author": {
+            "@id": "https://xiaozihao.github.io/#zihao-xiao"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
         "name": "X-Agent で再試行した直後にスピナーが消えるのはなぜ？",
         "url": "https://zenn.dev/lessthanno/articles/3077a9ebb487f6",
         "item": {
@@ -56,7 +74,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 2,
+        "position": 3,
         "name": "Tavi のウォレット作成中に端末を替えたら？",
         "url": "https://zenn.dev/lessthanno/articles/031638f0ba8313",
         "item": {
@@ -74,7 +92,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 4,
         "name": "AIエージェントがHTTP 402を受け取ったら、何回まで再送する？",
         "url": "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1",
         "item": {
@@ -91,7 +109,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 5,
         "name": "AIにいくらまで支出を認めるか",
         "url": "https://xiaozihao.github.io/ja/blog/#agent-security",
         "item": {
@@ -107,7 +125,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 5,
+        "position": 6,
         "name": "支払い後の契約更新を誰が確かめるか",
         "url": "https://xiaozihao.github.io/ja/blog/#personal-assistant",
         "item": {
@@ -123,7 +141,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 6,
+        "position": 7,
         "name": "AIはどの仕事を引き受けるべきか",
         "url": "https://xiaozihao.github.io/ja/blog/#hackathon",
         "item": {
@@ -139,7 +157,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 7,
+        "position": 8,
         "name": "昨日の作業を今日も続けるには",
         "url": "https://xiaozihao.github.io/ja/blog/#persistent-runtime",
         "item": {
@@ -155,7 +173,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 8,
+        "position": 9,
         "name": "航空券の購入後にホテルが満室だったら",
         "url": "https://xiaozihao.github.io/ja/blog/#agentic-execution",
         "item": {
@@ -171,7 +189,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 9,
+        "position": 10,
         "name": "AIへの依頼1件にいくらかかるか",
         "url": "https://xiaozihao.github.io/ja/blog/#xpense",
         "item": {
@@ -187,7 +205,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 10,
+        "position": 11,
         "name": "AIがサービスを購入するとき、誰が承認するか",
         "url": "https://xiaozihao.github.io/ja/blog/#agent-payments",
         "item": {
@@ -203,7 +221,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 11,
+        "position": 12,
         "name": "既存のリスク判定機能を有料で提供するには",
         "url": "https://xiaozihao.github.io/ja/blog/#mcp-marketplace",
         "item": {
@@ -260,7 +278,8 @@
     "https://xiaozihao.github.io/ja/",
     "https://xiaozihao.github.io/ja/cv/",
     "https://zenn.dev/lessthanno/articles/3077a9ebb487f6",
-    "https://zenn.dev/lessthanno/articles/031638f0ba8313"
+    "https://zenn.dev/lessthanno/articles/031638f0ba8313",
+    "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44"
   ]
 }</script><link href="/assets/avatar.jpg" rel="icon" type="image/jpeg"/><meta content="肖子浩 · AIエージェント開発テックリード · 紫と金の機体" property="og:image:alt"/><meta content="https://xiaozihao.github.io/ja/share.jpg" name="twitter:image"/><meta content="肖子浩 · AIエージェント開発テックリード · 紫と金の機体" name="twitter:image:alt"/><link as="font" crossorigin="" href="/portfolio/inter-tight.woff2" rel="preload" type="font/woff2"/><script defer="" src="/portfolio/studio.js?v=folio5"></script><link href="/portfolio/reading.css?v=folio5" rel="stylesheet"/>
 </head>
@@ -277,6 +296,12 @@
 <button aria-pressed="true" data-key="全部" type="button">すべて</button><button aria-pressed="false" data-key="执行" type="button">実行</button><button aria-pressed="false" data-key="支付" type="button">決済</button><button aria-pressed="false" data-key="安全" type="button">セキュリティ</button><button aria-pressed="false" data-key="产品" type="button">プロダクト</button>
 </div>
 <section aria-label="記事一覧" class="entries">
+<article data-rise="" data-topic="支付" id="usdc-units">
+<a class="post" href="https://qiita.com/lessthanno/items/9455bd573e0f3582cf44" hreflang="ja" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-12-22">2026.12.22</time><span>決済</span></div>
+<div class="copy"><h2>0.1 USDC をウォレットに渡すなら何単位？</h2><p>Xpense の予算計算は小数点以下18桁です。6桁の USDC に変換するとき、どんな金額で端数が消えるかを試しました。</p><div class="original">Qiita · 肖子浩（Zihao Xiao）</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>検証結果</summary><h3>署名の前に余りを調べる</h3><p>6桁なら 0.1 USDC は 100,000 単位です。例では 0.1000001 を切り捨てずに拒否します。実際の送金は行っていません。</p></details>
+</article>
 <article data-rise="" data-topic="执行" id="react-retry">
 <a class="post" href="https://zenn.dev/lessthanno/articles/3077a9ebb487f6" hreflang="ja" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-12-22">2026.12.22</time><span>実行</span></div>

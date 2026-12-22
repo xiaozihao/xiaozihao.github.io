@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>肖子浩 Zihao Xiao｜AI Agent 与 Web3 工程笔记</title>
-<meta content="肖子浩（Zihao Xiao）结合 X-Agent、Tavi 和 Xpense 的开发经历，用可运行的 Node.js 示例讲解 React 异步重试、Telegram 钱包创建与 x402 支付。" name="description"/>
+<meta content="肖子浩（Zihao Xiao）结合 X-Agent、Tavi 和 Xpense 的开发经历，用可运行的 Node.js 示例讲解 React 异步重试、Telegram 钱包创建、USDC 精度换算与 x402 支付。" name="description"/>
 <meta content="Zihao Xiao" name="author"/>
 <link href="https://xiaozihao.github.io/zh/blog/" rel="canonical"/>
 <link href="https://xiaozihao.github.io/zh/blog/" hreflang="zh-CN" rel="alternate"/>
@@ -14,14 +14,14 @@
 <link href="https://xiaozihao.github.io/blog/" hreflang="x-default" rel="alternate"/>
 <meta content="website" property="og:type"/>
 <meta content="肖子浩 Zihao Xiao｜AI Agent 与 Web3 工程笔记" property="og:title"/>
-<meta content="肖子浩（Zihao Xiao）结合 X-Agent、Tavi 和 Xpense 的开发经历，用可运行的 Node.js 示例讲解 React 异步重试、Telegram 钱包创建与 x402 支付。" property="og:description"/>
+<meta content="肖子浩（Zihao Xiao）结合 X-Agent、Tavi 和 Xpense 的开发经历，用可运行的 Node.js 示例讲解 React 异步重试、Telegram 钱包创建、USDC 精度换算与 x402 支付。" property="og:description"/>
 <meta content="https://xiaozihao.github.io/zh/blog/" property="og:url"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="https://xiaozihao.github.io/zh/share.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta name="twitter:title" content="肖子浩 Zihao Xiao｜AI Agent 与 Web3 工程笔记"/>
-<meta name="twitter:description" content="肖子浩（Zihao Xiao）结合 X-Agent、Tavi 和 Xpense 的开发经历，用可运行的 Node.js 示例讲解 React 异步重试、Telegram 钱包创建与 x402 支付。"/>
+<meta name="twitter:description" content="肖子浩（Zihao Xiao）结合 X-Agent、Tavi 和 Xpense 的开发经历，用可运行的 Node.js 示例讲解 React 异步重试、Telegram 钱包创建、USDC 精度换算与 x402 支付。"/>
 <meta content="#eae6da" name="theme-color"/>
 <link href="/site.css?v=contact1" rel="stylesheet"/>
 <script defer="" src="/social.js?v=contact1"></script>
@@ -32,13 +32,31 @@
   "url": "https://xiaozihao.github.io/zh/blog/",
   "name": "肖子浩 Zihao Xiao｜AI Agent 与 Web3 工程笔记",
   "inLanguage": "zh-CN",
-  "description": "肖子浩（Zihao Xiao）结合 X-Agent、Tavi 和 Xpense 的开发经历，用可运行的 Node.js 示例讲解 React 异步重试、Telegram 钱包创建与 x402 支付。",
+  "description": "肖子浩（Zihao Xiao）结合 X-Agent、Tavi 和 Xpense 的开发经历，用可运行的 Node.js 示例讲解 React 异步重试、Telegram 钱包创建、USDC 精度换算与 x402 支付。",
   "mainEntity": {
     "@type": "ItemList",
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
+        "name": "0.1 USDC 交给钱包，应该传哪个整数？",
+        "url": "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44",
+        "item": {
+          "@type": "TechArticle",
+          "@id": "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44",
+          "url": "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44",
+          "headline": "0.1 USDC は何単位？ Web3ウォレットに渡す前に確かめたい bigint の桁数",
+          "description": "Xpense の予算計算は小数点以下18桁です。6桁の USDC に変換するとき、どんな金額で端数が消えるかを試しました。",
+          "inLanguage": "ja",
+          "datePublished": "2026-12-22T13:29:49+09:00",
+          "author": {
+            "@id": "https://xiaozihao.github.io/#zihao-xiao"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
         "name": "X-Agent 里，为什么刚点重试，加载提示就消失了？",
         "url": "https://zenn.dev/lessthanno/articles/3077a9ebb487f6",
         "item": {
@@ -56,7 +74,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 2,
+        "position": 3,
         "name": "Tavi 钱包创建超时，换台手机再试会怎样？",
         "url": "https://zenn.dev/lessthanno/articles/031638f0ba8313",
         "item": {
@@ -74,7 +92,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 3,
+        "position": 4,
         "name": "付费 API 连续返回两次 402，Agent 还要重试吗？",
         "url": "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1",
         "item": {
@@ -91,7 +109,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 4,
+        "position": 5,
         "name": "AI 能动用多少钱，谁来设上限？",
         "url": "https://xiaozihao.github.io/zh/blog/#agent-security",
         "item": {
@@ -107,7 +125,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 5,
+        "position": 6,
         "name": "钱扣了，订阅没续上，谁来跟进？",
         "url": "https://xiaozihao.github.io/zh/blog/#personal-assistant",
         "item": {
@@ -123,7 +141,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 6,
+        "position": 7,
         "name": "哪些订单值得让 AI 接？",
         "url": "https://xiaozihao.github.io/zh/blog/#hackathon",
         "item": {
@@ -139,7 +157,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 7,
+        "position": 8,
         "name": "昨天的任务，今天怎么接着做？",
         "url": "https://xiaozihao.github.io/zh/blog/#persistent-runtime",
         "item": {
@@ -155,7 +173,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 8,
+        "position": 9,
         "name": "机票订好了，酒店没房，AI 怎么补救？",
         "url": "https://xiaozihao.github.io/zh/blog/#agentic-execution",
         "item": {
@@ -171,7 +189,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 9,
+        "position": 10,
         "name": "每次调用 AI，实际花了多少钱？",
         "url": "https://xiaozihao.github.io/zh/blog/#xpense",
         "item": {
@@ -187,7 +205,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 10,
+        "position": 11,
         "name": "AI 采购服务，谁来批准付款？",
         "url": "https://xiaozihao.github.io/zh/blog/#agent-payments",
         "item": {
@@ -203,7 +221,7 @@
       },
       {
         "@type": "ListItem",
-        "position": 11,
+        "position": 12,
         "name": "已有的风控工具，怎样按次收费？",
         "url": "https://xiaozihao.github.io/zh/blog/#mcp-marketplace",
         "item": {
@@ -260,7 +278,8 @@
     "https://xiaozihao.github.io/zh/",
     "https://xiaozihao.github.io/zh/cv/",
     "https://zenn.dev/lessthanno/articles/3077a9ebb487f6",
-    "https://zenn.dev/lessthanno/articles/031638f0ba8313"
+    "https://zenn.dev/lessthanno/articles/031638f0ba8313",
+    "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44"
   ]
 }</script><link href="/assets/avatar.jpg" rel="icon" type="image/jpeg"/><meta content="肖子浩 · AI Agent 技术负责人 · 紫金机甲" property="og:image:alt"/><meta content="https://xiaozihao.github.io/zh/share.jpg" name="twitter:image"/><meta content="肖子浩 · AI Agent 技术负责人 · 紫金机甲" name="twitter:image:alt"/><link as="font" crossorigin="" href="/portfolio/inter-tight.woff2" rel="preload" type="font/woff2"/><script defer="" src="/portfolio/studio.js?v=folio5"></script><link href="/portfolio/reading.css?v=folio5" rel="stylesheet"/>
 </head>
@@ -277,6 +296,12 @@
 <button aria-pressed="true" data-key="全部" type="button">全部</button><button aria-pressed="false" data-key="执行" type="button">任务执行</button><button aria-pressed="false" data-key="支付" type="button">支付结算</button><button aria-pressed="false" data-key="安全" type="button">安全</button><button aria-pressed="false" data-key="产品" type="button">产品</button>
 </div>
 <section aria-label="文章列表" class="entries">
+<article data-rise="" data-topic="支付" id="usdc-units">
+<a class="post" href="https://qiita.com/lessthanno/items/9455bd573e0f3582cf44" hreflang="ja" rel="noopener" target="_blank">
+<div class="meta"><time datetime="2026-12-22">2026.12.22</time><span>支付</span></div>
+<div class="copy"><h2>0.1 USDC 交给钱包，应该传哪个整数？</h2><p>Xpense 的预算按 18 位小数计算。我用四个例子检查，换算到 6 位精度的 USDC 时哪些金额会被截断。</p><div class="original">Qiita · 日文 · 肖子浩</div></div><span aria-hidden="true">↗</span>
+</a><details class="reading"><summary>实测结果</summary><h3>签名前先检查余数</h3><p>6 位精度下，0.1 USDC 对应 100,000 个最小单位。示例会拒绝 0.1000001，避免悄悄截掉尾数。没有真实转账。</p></details>
+</article>
 <article data-rise="" data-topic="执行" id="react-retry">
 <a class="post" href="https://zenn.dev/lessthanno/articles/3077a9ebb487f6" hreflang="ja" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-12-22">2026.12.22</time><span>执行</span></div>

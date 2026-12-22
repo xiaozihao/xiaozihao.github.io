@@ -68,7 +68,8 @@
     "https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/docs/adr/0001-safe-http-402-paid-call-loop.md",
     "https://onekey.so/blog/ja/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/",
     "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1",
-    "https://github.com/xagentAI/xpense/commit/96f7a27cfaeaa1cd6ffaf3b51d4cc469c7e03206"
+    "https://github.com/xagentAI/xpense/commit/96f7a27cfaeaa1cd6ffaf3b51d4cc469c7e03206",
+    "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44"
   ]
 }</script>
 <script defer src="/portfolio/studio.js?v=folio5"></script>
@@ -88,7 +89,7 @@
 <section><h2>再送は最大1回</h2><p>たとえば、エージェントが有料データを取得する場面です。HTTP 402が返ると、アプリがコールバックで支払い条件を確認します。決済証明がなければ元の402を返し、証明があれば一度だけ再送します。再び402が返っても、決済処理は繰り返しません。</p></section>
 <section><h2>注文を作成する場合は？</h2><p>既定で再送できるのはGETとHEADです。注文を作るPOSTでは、呼び出し側が再送を明示的に許可し、Idempotency-Keyを指定する必要があります。サーバー側でも同じ注文を識別する処理が必要です。タイムアウトだけでは決済の成否は判断できません。</p></section>
 <section><h2>実装と外部記事</h2><div><p>GitHubで私の実装と設計記録を確認できます。OneKeyの日本語記事では、Xpenseの概要とOKXウォレットとの連携を紹介しています。</p>
-<div class="study-links"><a href="https://github.com/xagentAI/xpense/commit/96f7a27cfaeaa1cd6ffaf3b51d4cc469c7e03206">予算の単位変換 · 96f7a27 ↗</a> <a href="https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1" hreflang="ja">Qiitaで検証コードを読む ↗</a> <a href="https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1">lessthanno · c382908 ↗</a> <a href="https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/docs/adr/0001-safe-http-402-paid-call-loop.md">ADR 0001 ↗</a> <a href="https://onekey.so/blog/ja/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/">OneKey ↗</a></div></div></section>
+<div class="study-links"><a href="https://qiita.com/lessthanno/items/9455bd573e0f3582cf44" hreflang="ja">Qiita · USDC の桁数 ↗</a> <a href="https://github.com/xagentAI/xpense/commit/96f7a27cfaeaa1cd6ffaf3b51d4cc469c7e03206">予算の単位変換 · 96f7a27 ↗</a> <a href="https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1" hreflang="ja">Qiita · HTTP 402 の再試行 ↗</a> <a href="https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1">lessthanno · c382908 ↗</a> <a href="https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/docs/adr/0001-safe-http-402-paid-call-loop.md">ADR 0001 ↗</a> <a href="https://onekey.so/blog/ja/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/">OneKey ↗</a></div></div></section>
 </article>
 <div class="study-end">
 <a href="/ja/cv/#roles">職務経歴書 · AIエンジニア</a>

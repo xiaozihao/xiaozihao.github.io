@@ -123,8 +123,8 @@ for node in xml:
             assert item["inLanguage"] == "ja" and item["author"]["@id"] == PERSON
             assert any(a.get("href") == item["url"] and a.get("hreflang") == "ja" for a in page.links), url
     assert "https://zenn.dev/lessthanno" in person["sameAs"]
-    for project, slug in [("x-agent", "3077a9ebb487f6"), ("tavi", "031638f0ba8313")]:
-        article_url = "https://zenn.dev/lessthanno/articles/" + slug
+    for project, slug in [("x-agent", "3077a9ebb487f6"), ("tavi", "031638f0ba8313"), ("xpense", "9455bd573e0f3582cf44")]:
+        article_url = ("https://qiita.com/lessthanno/items/" if project == "xpense" else "https://zenn.dev/lessthanno/articles/") + slug
         if section in ("", "blog/", f"work/{project}/"):
             assert any(a.get("href") == article_url and a.get("hreflang") == "ja" for a in page.links), url
             assert article_url in d.get("citation", d.get("relatedLink", [])), url
