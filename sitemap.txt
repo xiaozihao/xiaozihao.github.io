@@ -22,3 +22,9 @@ https://xiaozihao.github.io/zh/work/morning-tab/
 https://xiaozihao.github.io/zh/work/xpense/
 https://xiaozihao.github.io/ja/work/morning-tab/
 https://xiaozihao.github.io/ja/work/xpense/
+https://xiaozihao.github.io/services/fde/
+https://xiaozihao.github.io/zh/services/fde/
+https://xiaozihao.github.io/ja/services/fde/
+https://xiaozihao.github.io/services/seo-geo/
+https://xiaozihao.github.io/zh/services/seo-geo/
+https://xiaozihao.github.io/ja/services/seo-geo/

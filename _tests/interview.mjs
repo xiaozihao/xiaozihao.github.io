@@ -100,3 +100,12 @@ for (const [text,lang] of [['業務委託でMCP開発を依頼できますか？
  const a=await check(text,'collaboration',{},lang)
  assert(a.sources.includes('mail') && a.sources.includes('paymentCase'))
 }
+
+for(const [language, terms] of [['FDE pilot with MCP','Technical SEO and GEO'],['能接 FDE 项目吗？','SEO 和 GEO 增长能做什么？'],['FDE 業務委託の相談','生成 AI 検索の GEO 対策']].entries()) {
+ const pilot=await check(terms[0],'fde',undefined,language)
+ const growth=await check(terms[1],'growth',pilot,language)
+ assert(pilot.sources.includes('fde') && pilot.sources.includes('taviCase'))
+ assert(growth.sources.includes('growth') && growth.facts[0].includes('XerpaAI'))
+}
+assert((await check('Tavi 的商业价值是什么？','impact')).sources.includes('taviCase'))
+assert((await check('What was the business value of X-Agent?', 'impact')).sources.includes('xagentCase'))

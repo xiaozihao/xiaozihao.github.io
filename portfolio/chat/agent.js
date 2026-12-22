@@ -1,6 +1,6 @@
 import {classify,resolveTopic} from './intent.js?v=lead'
-import projects from './projects.js?v=analytics1'
-import {profile} from './profile.js?v=jpwork1'
+import projects from './projects.js?v=discovery22'
+import {profile} from './profile.js?v=discovery22'
 
 export const names={'x-agent':'X-Agent',tavi:'Tavi',xerpaai:'XerpaAI',uxlink:'UXLINK'}
 const entities={
@@ -10,6 +10,8 @@ const entities={
  uxlink:/ux[\s-]?link|happy fair|staking|质押|空投|投票权|fdv|代币|上市交易所|ステーキング/
 }
 const routes=[
+ ['fde',/(?:^|[^a-z])fde(?![a-z])|forward[ -]deployed|前线部署|前置部署|客户现场工程|顧客先での導入/],
+ ['growth',/(?:^|[^a-z])(?:seo|geo)(?![a-z])|generative engine optimization|ai search visibility|生成式引擎优化|搜索增长|生成ai検索|生成 ai 検索|検索流入/],
  ['hire',/为什么.*(录用|雇|招|聘|用他|选他|值得面试)|招他|雇他|聘用他|录用他|值得.*(招|聘)|why.*(hir|recruit|choose (him|zihao)|bring .*on board)|should .*hire|採用.*(理由|メリット|すべき|価値)|なぜ.*(採用|雇)|雇う.*理由/],
  ['collaboration',/業務委託|受託開発|共同開発|開発の依頼|開発を依頼|協業|副業|接单|接项目|外包|商务合作|项目合作|合作开发|freelanc|contract work|contract projects?|collaborat|work together/],
  ['judgment',/(哪些|什么)(业务|工作|环节|流程|任务|场景).*(ai|人工智能)|哪些.*用.*(ai|人工智能)|(怎么|如何)判断.*(ai|人工智能)|哪里.*用.*ai|重复(性|的|做|工作|劳动)|ai.*(适合做|值得用|用在哪|哪些业务)|\b(where|when|which|what|decide|choose|worth)\b.*\b(use ai|apply ai|automate|using ai|ai makes sense|for ai|ai can help|ai is worth|ai use cases)\b|repetitive (work|tasks)|ai.*(活用|導入|使う|使い|任せ|適し|向い)|どの.*(業務|仕事).*ai|繰り返す作業/],
@@ -53,7 +55,7 @@ export async function answer(input,previous={},language=0,signal){
  const follow=more.test(rest)
  const context=found.length?found:[...(previous.activeProjects || previous.ids || [])]
  let topic=routes.find(([,pattern])=>pattern.test(rest))?.[0]
- if(/数据分析|关键词监控|内容排名|data analys[ie]s|(?:product|growth|content|marketing|data) analytics|データ分析/.test(text) && (!found.length || found[0]==='xerpaai')){
+ if(!['fde','growth'].includes(topic) && /数据分析|关键词监控|内容排名|data analys[ie]s|(?:product|growth|content|marketing|data) analytics|データ分析/.test(text) && (!found.length || found[0]==='xerpaai')){
    context.splice(0,context.length,'xerpaai')
    topic='role'
  }
@@ -84,7 +86,7 @@ export async function answer(input,previous={},language=0,signal){
  if(topic==='projects'&&found.length)topic='overview'
  if(topic==='overview'&&!context.length)topic='projects'
  if(topic==='skills' && (found.length || (context.length && /这个项目|这个产品|该项目|it uses|this project/.test(rest))))topic='tech'
- if(topic!=='unknown' && /mcp|skills 检索|skill retrieval|技能检索|技能注册|工具绑定/.test(rest) && (!context.length||context[0]==='x-agent') && !['oss','writing','contact','collaboration'].includes(topic))topic='tools'
+ if(topic!=='unknown' && /mcp|skills 检索|skill retrieval|技能检索|技能注册|工具绑定/.test(rest) && (!context.length||context[0]==='x-agent') && !['oss','writing','contact','collaboration','fde','growth'].includes(topic))topic='tools'
  if(topic==='role'&&!context.length)topic='leadership'
  if(topic==='tech'&&!context.length)topic='example'
  if(topic==='leadership'&&found.length && !/多少|几人|人数|规模|何人|how many|team size/.test(rest))topic='role'
@@ -102,6 +104,10 @@ export async function answer(input,previous={},language=0,signal){
      facts.push(projects[key][topic][lang])
      sources.push(key)
    }
+   for(const key of ids) {
+     if(key==='tavi')sources.push('taviCase')
+     if(key==='x-agent')sources.push('xagentCase')
+   }
    if(ids.length===1) {
      const second=routes.find(([key,pattern])=>key!==topic&&['role','tech','impact'].includes(key)&&pattern.test(rest))
      if(second)facts.push(projects[ids[0]][second[0]][lang])
@@ -112,6 +118,9 @@ export async function answer(input,previous={},language=0,signal){
    }
  } else {
    addProfile(topic)
+   if(topic==='fde')sources.push('xagentCase','taviCase','mail')
+   if(topic==='growth')sources.push('xerpaai','mail')
+   if(topic==='fit')sources.push('fde','growth')
    if(topic==='oss')sources.push('newspaper')
    if(topic==='collaboration')sources.push('x-agent','paymentCase','mail')
    if(topic==='hire')sources.push('xerpaai','x-agent','cv')

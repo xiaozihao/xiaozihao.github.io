@@ -16,9 +16,9 @@ export default {
       "肖子浩さんはSilu ZhilianのTech Leadとして、X-Agentでアプリを生成し、プレビューを経て公開するまでの開発を率いました。プレビューと公開の画面を実装し、Skillsの検索とMCPツールの紐付けも設計しました。"
     ],
     "impact": [
-      "X-Agent users can publish a price tracker and return the next day to add a chart. Even if the original environment is gone, they can build on the saved version without generating the app again from scratch.",
-      "用户今天用 X-Agent 发布行情看板，明天想加一张图表，即使原来的运行环境已经失效，也能在保存的版本上修改，省去从头生成应用的步骤。",
-      "X-Agentで価格ボードを公開した翌日にグラフを追加したくなっても、最初から作り直す手間が省けます。元の実行環境がなくなっていても、保存したバージョンを編集できます。"
+      "Customers can test, revise and publish their own changes in X-Agent without waiting for engineering each time. Zihao designed recovery from saved source, so even after an E2B sandbox expires, customers can continue without starting over.",
+      "X-Agent 让客户自己改应用、试用和发布，减少每次改动都要找研发排期的等待。肖子浩设计了从已保存源码恢复的方案，E2B 沙箱到期后客户也能接着改。",
+      "X-Agent では利用者が自分で修正、確認、公開まで進められます。変更のたびに開発者を待つ必要がありません。肖子浩が設計したソース復元により、E2B の環境が終了しても保存済みの版から再開できます。"
     ]
   },
   "tavi": {
@@ -38,9 +38,9 @@ export default {
       "肖子浩さんはSilu ZhilianのTech Leadとして、TaviのTelegram連携、Mini App、アカウント、ウォレット機能の開発を率いました。チームはチャットでの依頼から確認画面に進めるようにしました。"
     ],
     "impact": [
-      "In the Tavi demo, people can check how much they would receive in a swap and stop there. They can review the quote before deciding whether to authorize a transaction.",
-      "在 Tavi 演示中，用户可以先查清楚能换到多少，再决定是否授权交易。只想了解价格的人看到报价就可以结束操作。",
-      "Taviのデモでは、ユーザーは交換で受け取れる金額を先に確認できます。見積もりを見てから取引を承認するか、そのまま終了するかを選べます。"
+      "Tavi lets customers compare swap quotes in Telegram without switching to a separate wallet just to check a price. Zihao led the wallet integration. A quote alone cannot authorize a trade. The customer must approve it in the Mini App.",
+      "肖子浩带队打通 Tavi 的 Telegram、Mini App 和钱包。用户在对话里就能比较报价，省去为了询价来回切换应用的步骤。询价不会触发交易，真正兑换时必须在 Mini App 单独确认。",
+      "肖子浩は Tavi のウォレット連携を主導しました。利用者は価格を調べるたびにアプリを切り替えず、Telegram で見積もりを比較できます。取引には Mini App で本人の承認が必要です。"
     ]
   },
   "xerpaai": {

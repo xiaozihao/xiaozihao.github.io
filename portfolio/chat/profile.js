@@ -1,5 +1,7 @@
 // Each public claim travels with a link back to the portfolio or the résumé.
 export const profile = {
+  fde: ["fde", "Zihao is open to a Forward Deployed Engineer (FDE) project. He’d work with frontline users to connect an existing tool, build a pilot and compare completion time and handoffs. He built X-Agent’s publishing UI and led wallet integration for Tavi.", "肖子浩希望接一个 FDE（前线部署工程师）项目。他可以跟一线用户一起选一个具体流程，接入现有工具，交付原型，对比耗时和需要人工接手的次数。他实现过 X-Agent 发布界面，带队完成了 Tavi 钱包接入。", "肖子浩は FDE（Forward Deployed Engineer）の案件を探しています。現場で既存ツールと連携した試作版を作り、所要時間と引き継ぎ回数を比較します。X-Agent の公開画面を実装し、Tavi のウォレット連携を主導しました。"],
+  growth: ["growth", "Zihao is open to technical SEO and generative engine optimization (GEO) projects. He led keyword and content ranking analytics at XerpaAI. For his own portfolio he tracks whether AI search cites the current URL and accurately describes his work.", "肖子浩接技术 SEO 和生成式引擎优化（GEO）项目。他在 XerpaAI 带队做过关键词和内容排名追踪，也用个人站测试 AI 搜索能否直接引用新网址、准确描述项目职责。", "肖子浩は技術 SEO と生成 AI 検索最適化（GEO）の案件を募集しています。XerpaAI ではキーワードと掲載順位の分析機能の開発を主導。自身のサイトでは、AI が新 URL を直接引用し、実績を正確に紹介するか検証しています。"],
   web3: ["uxlink", "At UXLINK, Zihao led the team delivering a multichain wallet and implemented onchain voting. At Tavi he led wallet integration for a Telegram AI assistant. For Xpense, he implemented a single retry after the app provides a payment credential.", "肖子浩在 UXLINK 带队交付多链钱包，开发了链上投票功能。在 Telegram AI 助手 Tavi，他负责钱包接入。在 Xpense，他实现了付费请求的重试逻辑，拿到付款凭证后最多自动重试一次。", "肖子浩はUXLINKでマルチチェーンウォレットの開発を率い、オンチェーン投票を実装しました。TelegramのAIアシスタント「Tavi」ではウォレット連携を主導し、Xpenseでは決済証明を受け取った後の再送を1回に制限する処理を実装しました。"],
   newspaper: ["newspaper", "Morning Tab is his open-source MCP plugin for ChatGPT and Codex. When all sources fail, the last issue stays available. Zihao ran six tests on the published version, including an MCP client talking to the built server. All six passed.", "肖子浩为 ChatGPT 和 Codex 开发了开源 MCP 插件 Morning Tab。所有来源都读取失败时，插件会保留上一期。他在公开版本上跑通了 6 项测试，包括用 MCP 客户端连接构建好的服务并保存样报。", "肖子浩は ChatGPT と Codex 向けのオープンソース MCP プラグイン Morning Tab を開発しました。すべての情報源の読み取りに失敗しても前の号を残します。MCP クライアントからの接続を含む6件のテストを公開版で実行し、すべて通りました。"],
   intro: ['results',
@@ -63,9 +65,9 @@ export const profile = {
     '肖子浩接受远程项目和联合开发。可以先挑一个耗时的流程，做出能接入现有工具的 AI 原型，也可以一起设计钱包授权和支付重试。把流程和期望时间发到邮箱，双方再商量范围和报价。',
     '日本企業からの業務委託や共同開発のご相談を歓迎しています。MCP を使った業務の試作や、ウォレットの承認画面と決済の再送制御を相談できます。今の作業と希望時期をメールでお知らせください。範囲と費用は個別にご相談ください。'],
   fit: ['contact',
-    'Zihao is an AI Agent Tech Lead who also wants to stay hands-on. He is open to AI Engineer, AI Agent Engineer and AI Product Engineer roles. He welcomes conversations with teams in Japan. He led multi-model integration at XerpaAI, designed source recovery for X-Agent and led wallet integration for Tavi.',
-    '肖子浩是 AI Agent 技术负责人，也希望继续写核心代码。他在看 AI 工程师、AI Agent 工程师和 AI 产品工程师岗位，也欢迎日本团队联系。他带队为 XerpaAI 接入多个模型，设计了 X-Agent 的源码恢复机制，也带队为 Tavi 接入了钱包。',
-    '肖子浩はAIエージェント開発テックリードとして、引き続き実装にも携わりたいと考えています。希望職種はAIエンジニア、AIエージェントエンジニア、AIプロダクトエンジニアです。日本のチームからのご連絡も歓迎しています。XerpaAI では複数モデルの導入、X-Agent ではコードの復元設計、Tavi ではウォレット連携を担当しました。'],
+    'Zihao is an AI Agent Tech Lead who also wants to stay hands-on. He is open to AI Engineer, AI Agent Engineer and AI Product Engineer roles. He welcomes conversations with teams in Japan. He is also open to FDE pilots and SEO/GEO growth work. He led multi-model integration at XerpaAI, designed source recovery for X-Agent and led wallet integration for Tavi.',
+    '肖子浩是 AI Agent 技术负责人，也希望继续写核心代码。他在看 AI 工程师、AI Agent 工程师和 AI 产品工程师岗位，也欢迎日本团队联系。他也在找 FDE 试点和 SEO/GEO 增长项目。他带队为 XerpaAI 接入多个模型，设计了 X-Agent 的源码恢复机制，也带队为 Tavi 接入了钱包。',
+    '肖子浩はAIエージェント開発テックリードとして、引き続き実装にも携わりたいと考えています。希望職種はAIエンジニア、AIエージェントエンジニア、AIプロダクトエンジニアです。日本のチームからのご連絡も歓迎しています。FDE や SEO・GEO の案件も募集しています。XerpaAI では複数モデルの導入、X-Agent ではコードの復元設計、Tavi ではウォレット連携を担当しました。'],
   contact: ['contact',
     'You can reach Zihao directly at xiaozihao92@gmail.com. Include the role and a challenge your team is working on. This chat cannot send a message or book an interview.',
     '可以直接写信给肖子浩，邮箱是 xiaozihao92@gmail.com。建议附上岗位和团队正在解决的问题。这里的对话不会转发给他，也不会自动预约面试。',

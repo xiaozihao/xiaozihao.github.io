@@ -1,6 +1,10 @@
 # Zihao Xiao · 肖子浩
 
-I’m an AI Agent Tech Lead working with a product and engineering team of about 20. At X-Agent, I helped customers build, preview and publish an app without waiting for a developer to make every change. My work also includes Tavi, XerpaAI and UXLINK.
+[Zihao Xiao’s portfolio](https://xiaozihao.github.io/) is the current site for 肖子浩 (Zihao Xiao, Haozi), GitHub [@lessthanno](https://github.com/lessthanno).
+
+I lead a product and engineering team of about 20. I built X-Agent’s preview and publishing UI and designed source recovery so customers can keep editing saved apps after a sandbox expires. I led the Telegram Mini App and wallet integration for Tavi. Customers can compare quotes in chat, with a separate decision to authorize a trade.
+
+I’m open to [Forward Deployed Engineer projects](https://xiaozihao.github.io/services/fde/) and [technical SEO and GEO growth work](https://xiaozihao.github.io/services/seo-geo/).
 
 | Language | Portfolio | Writing | CV & PDF |
 | --- | --- | --- | --- |

@@ -1,4 +1,4 @@
-import {answer,names} from './agent.js?v=jpwork1'
+import {answer,names} from './agent.js?v=discovery22'
 
 const language = {en:0,'zh-CN':1,ja:2}[document.documentElement.lang] ?? 0
 const local = (...options)=>options[language]
@@ -62,6 +62,10 @@ const questions={
 const onCV = document.body.classList.contains('cv-page')
 const home = ['/','/zh/','/ja/'][language]
 const links={
+ fde:['services/fde/','FDE pilot','FDE 试点','FDE 案件'],
+ growth:['services/seo-geo/','SEO and GEO','SEO 与 GEO 增长','SEO・GEO 支援'],
+ xagentCase:['work/x-agent/','X-Agent case','X-Agent 案例','X-Agent の事例'],
+ taviCase:['work/tavi/','Tavi case','Tavi 案例','Tavi の事例'],
  cv:['cv/','Full CV','网页版简历','職務経歴書'],
  results:['#results','Profile & results','个人贡献与项目成果','経歴と実績'],
  projects:['#projects','Product demos','产品演示','製品デモ'],

@@ -17,7 +17,8 @@ from xml.etree import ElementTree
 HOST = "https://xiaozihao.github.io/"
 LANGS = {"en": "", "zh-CN": "zh/", "ja": "ja/", "x-default": ""}
 CASES = ("work/x-agent/", "work/tavi/", "work/xerpaai/", "work/morning-tab/", "work/xpense/")
-SECTIONS = ("", "cv/", "blog/") + CASES
+SERVICES = ("services/fde/", "services/seo-geo/")
+SECTIONS = ("", "cv/", "blog/") + CASES + SERVICES
 EXPECTED = {HOST + prefix + page for prefix in LANGS.values() for page in SECTIONS}
 PERSON = HOST + "#zihao-xiao"
 
@@ -78,7 +79,7 @@ titles = set()
 profile_links = Page(Path("index.html").read_text()).graph["mainEntity"]["sameAs"]
 for node in xml:
     url = node.findtext("{*}loc")
-    for agent in ("Googlebot", "bingbot", "OAI-SearchBot"):
+    for agent in ("Googlebot", "bingbot", "OAI-SearchBot", "PerplexityBot", "Perplexity-User"):
         assert robots.can_fetch(agent, url), (agent, url)
     path = url[len(HOST):]
     modified = date.fromisoformat(node.findtext("{*}lastmod"))
@@ -111,7 +112,7 @@ for node in xml:
     elif path.startswith("ja/"):
         assert any(a.get("href") == "/ja/#hire" for a in page.links), url
     titles.add(d["name"])
-    person = d["author"] if section == "blog/" or section in CASES else d["mainEntity"]
+    person = d["author"] if section == "blog/" or section in CASES + SERVICES else d["mainEntity"]
     assert person["@id"] == PERSON and "Haozi" in person["alternateName"]
     assert person["jobTitle"] == "AI Agent Tech Lead" and person["name"] == "Zihao Xiao", url
     assert set(person["sameAs"]) == set(profile_links), url
@@ -155,6 +156,18 @@ for node in xml:
         original, = [a for a in articles if a["url"] == "https://zenn.dev/lessthanno/articles/031638f0ba8313"]
         assert crosspost in original["sameAs"] and original["datePublished"] == "2026-12-22T13:18:43+09:00"
         assert not any(a["url"] == crosspost for a in articles), url
+    assert page.meta["description"] == d["description"], url
+    if section in SERVICES:
+        assert d["mainEntity"]["@type"] == "Service"
+        assert d["mainEntity"]["provider"]["@id"] == PERSON
+        assert d["mainEntity"]["description"] in html.split("<body>")[1]
+        assert base + "cv/" in destinations and base + "work/tavi/" in destinations
+        assert any(x.startswith("mailto:") for x in destinations)
+        assert {e["hreflang"]: HOST + e["href"][1:] for e in page.links
+                if "hreflang" in e and not e.get("rel") and e["href"].startswith("/")} == {k:v for k,v in expected.items() if k != "x-default"}
+    if section in ("", "cv/"):
+        assert {base + slug for slug in SERVICES} <= destinations
+        assert all(name in d["description"] for name in ("X-Agent", "Tavi"))
     if section in CASES:
         assert d["@type"] == "TechArticle" and d["inLanguage"] in LANGS, url
         assert d["citation"] and set(d["citation"]) <= destinations, url
