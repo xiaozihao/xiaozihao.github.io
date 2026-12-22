@@ -770,3 +770,17 @@ dialog.reach::backdrop{background:#17120c64;backdrop-filter:blur(5px)}
 #roles dt{text-transform:none;letter-spacing:0;font-size:15px}
 #roles dl{grid-template-columns:minmax(160px,1fr) 2.6fr}
 .signal .roles{text-wrap:pretty}
+
+.opportunities{scroll-margin-top:var(--bar)}
+.opportunities>p{max-width:38em;font-size:clamp(18px,2vw,30px);line-height:1.65;margin:0 0 1.5em}
+.opportunities article{display:grid;grid-template-columns:1fr 1.5fr auto;align-items:baseline;gap:4vw;padding:28px 0;border-top:1px solid var(--rule)}
+.opportunities article h3{font-size:clamp(19px,1.65vw,29px);line-height:1.4;text-wrap:balance}
+.opportunities article p{font-size:17px;line-height:1.8;color:var(--dim)}
+.opportunities article div{display:flex;flex-direction:column;align-items:start;gap:12px;font-size:15px;font-weight:600}
+.opportunities article a:last-child{color:var(--accent)}
+.opportunities article a:hover,.opportunities article a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ .opportunities article{grid-template-columns:1fr;gap:12px;padding:22px 0}
+ .opportunities article div{flex-direction:row;flex-wrap:wrap;gap:4px 20px}
+ .opportunities article a{padding:10px 0}
+}

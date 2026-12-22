@@ -1,6 +1,6 @@
 import {classify,resolveTopic} from './intent.js?v=lead'
 import projects from './projects.js?v=analytics1'
-import {profile} from './profile.js?v=web322'
+import {profile} from './profile.js?v=jpwork1'
 
 export const names={'x-agent':'X-Agent',tavi:'Tavi',xerpaai:'XerpaAI',uxlink:'UXLINK'}
 const entities={
@@ -11,6 +11,7 @@ const entities={
 }
 const routes=[
  ['hire',/为什么.*(录用|雇|招|聘|用他|选他|值得面试)|招他|雇他|聘用他|录用他|值得.*(招|聘)|why.*(hir|recruit|choose (him|zihao)|bring .*on board)|should .*hire|採用.*(理由|メリット|すべき|価値)|なぜ.*(採用|雇)|雇う.*理由/],
+ ['collaboration',/業務委託|受託開発|共同開発|開発の依頼|開発を依頼|協業|副業|接单|接项目|外包|商务合作|项目合作|合作开发|freelanc|contract work|contract projects?|collaborat|work together/],
  ['judgment',/(哪些|什么)(业务|工作|环节|流程|任务|场景).*(ai|人工智能)|哪些.*用.*(ai|人工智能)|(怎么|如何)判断.*(ai|人工智能)|哪里.*用.*ai|重复(性|的|做|工作|劳动)|ai.*(适合做|值得用|用在哪|哪些业务)|\b(where|when|which|what|decide|choose|worth)\b.*\b(use ai|apply ai|automate|using ai|ai makes sense|for ai|ai can help|ai is worth|ai use cases)\b|repetitive (work|tasks)|ai.*(活用|導入|使う|使い|任せ|適し|向い)|どの.*(業務|仕事).*ai|繰り返す作業/],
  ['years',/多少年|哪年|哪一年|何年|工作多久|管理多久|年限|几年|从业时间|years of experience|how many years|how long|when did .*start/],
  ['intro',/自我介绍|介绍一下你$|介绍你自己|是谁|关于你|个人背景|履历概览|about yourself|about zihao|who are you|what can i ask|summarize his experience|professional background/],
@@ -83,7 +84,7 @@ export async function answer(input,previous={},language=0,signal){
  if(topic==='projects'&&found.length)topic='overview'
  if(topic==='overview'&&!context.length)topic='projects'
  if(topic==='skills' && (found.length || (context.length && /这个项目|这个产品|该项目|it uses|this project/.test(rest))))topic='tech'
- if(topic!=='unknown' && /mcp|skills 检索|skill retrieval|技能检索|技能注册|工具绑定/.test(rest) && (!context.length||context[0]==='x-agent') && !['oss','writing','contact'].includes(topic))topic='tools'
+ if(topic!=='unknown' && /mcp|skills 检索|skill retrieval|技能检索|技能注册|工具绑定/.test(rest) && (!context.length||context[0]==='x-agent') && !['oss','writing','contact','collaboration'].includes(topic))topic='tools'
  if(topic==='role'&&!context.length)topic='leadership'
  if(topic==='tech'&&!context.length)topic='example'
  if(topic==='leadership'&&found.length && !/多少|几人|人数|规模|何人|how many|team size/.test(rest))topic='role'
@@ -112,6 +113,7 @@ export async function answer(input,previous={},language=0,signal){
  } else {
    addProfile(topic)
    if(topic==='oss')sources.push('newspaper')
+   if(topic==='collaboration')sources.push('x-agent','paymentCase','mail')
    if(topic==='hire')sources.push('xerpaai','x-agent','cv')
    if(topic==='judgment')sources.push('tavi')
    if(topic==='leadership')sources.push('x-agent')

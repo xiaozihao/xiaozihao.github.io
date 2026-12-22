@@ -95,3 +95,8 @@ for (const [lang, text] of ['What is his crypto experience?', '做过哪些 Web3
 }
 await check('日本企業の採用担当です。希望職種は？', 'fit', undefined, 2)
 console.log('PASS Web3 evidence and Japanese hiring routes')
+
+for (const [text,lang] of [['業務委託でMCP開発を依頼できますか？',2],['Web3の共同開発は可能ですか？',2],['你接项目吗？',1],['Are you available for contract work?',0]]) {
+ const a=await check(text,'collaboration',{},lang)
+ assert(a.sources.includes('mail') && a.sources.includes('paymentCase'))
+}

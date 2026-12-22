@@ -102,6 +102,14 @@ for node in xml:
             if l.get("hreflang") and l.get("rel") == "alternate"} == expected
     for key, field in [("title", "name"), ("description", "description")]:
         assert d[field] == page.meta["og:" + key] == page.meta["twitter:" + key], url
+    assert "SocialMediaPosting" not in json.dumps(d), url
+    if path == "ja/":
+        bio = html.split('id="results">')[1].split('</section>')[0]
+        assert all(word in bio for word in ("AIエンジニア", "Web3エンジニア", "X-Agent", "Tavi", "Xpense"))
+        assert html.count('id="hire"') == 1
+        assert len([a for a in page.links if a.get("href","").startswith("mailto:xiaozihao92@gmail.com?subject=")]) == 3
+    elif path.startswith("ja/"):
+        assert any(a.get("href") == "/ja/#hire" for a in page.links), url
     titles.add(d["name"])
     person = d["author"] if section == "blog/" or section in CASES else d["mainEntity"]
     assert person["@id"] == PERSON and "Haozi" in person["alternateName"]
