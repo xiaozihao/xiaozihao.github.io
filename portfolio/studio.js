@@ -70,10 +70,13 @@ function printPlate(plate) {
       const amount=limit((1-luma)*(primary?1:1.5))
       const left=(idx/4%cols)*w, top=Math.floor(idx/4/cols)*h
       ctx.globalAlpha=alpha
-      ctx.fillStyle=primary?'#eae6da':'#e6dfce'
+      // Keep the green accents on the brightest edges of the armor.
+      const highlight=luma>.68 && rgb[idx]>rgb[idx+2]
+      const armor=highlight?'#baff68':luma>.46?'#e2d9ff':'#aa8aff'
+      ctx.fillStyle=primary?armor:'#ebe7fa'
       ctx.fillRect(left,top,w+.45,h+.45)
       ctx.globalAlpha=alpha*(.07+.46*amount)
-      ctx.fillStyle='#191319'
+      ctx.fillStyle=primary?'#231143':'#1c1730'
       ctx.fillRect(left,top,w+.16,h+.16)
       ctx.globalAlpha=alpha*(.46+.54*amount)
       ctx.fillText(symbols[Math.round(amount*(symbols.length-1))],left+w/2,top+h*.53)
@@ -441,7 +444,7 @@ function setupCompositor(){
   const active=new Map()
   const ease=t=>1-(1-limit(t))**3
   const compact=matchMedia('(max-width:740px)')
-  const layers=[['PRODUCT','#9b3224'],['DESIGN','#315773'],['BUILDER','#24231f']].map(([label,color])=>{
+  const layers=[['PRODUCT','#6235ce'],['DESIGN','#23705b'],['BUILDER','#211a34']].map(([label,color])=>{
     const cursor=document.createElement('span')
     cursor.className='collaborator'
     cursor.style.background=color

@@ -10,7 +10,7 @@
 .study-author{display:inline-flex;align-items:center;gap:12px;margin-top:28px;font-weight:600;font-size:16px}
 .study-author img{border-radius:50%;object-fit:cover}
 .study-author small{display:block;font-size:13px}
-.study figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);box-shadow:0 16px 38px #42372014;cursor:zoom-in}
+.study figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);box-shadow:0 16px 38px #22164014;cursor:zoom-in}
 .study figcaption{margin-top:16px}
 .study section,.study-end{border-top:1px solid var(--rule);padding:clamp(28px,3.4vw,55px) 0;align-items:start}
 .study h2{font-size:clamp(26px,2.6vw,42px);line-height:1.25}
@@ -30,9 +30,9 @@
 .study .paper-preview{max-width:390px;justify-self:center}
 .study .reproduce{margin-top:18px;border-block:1px solid var(--rule)}
 .study .reproduce summary{padding:15px 0;cursor:pointer;font-weight:600}
-.study .reproduce pre{font:14px/1.7 var(--mono);margin:0 0 16px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;background:#ded9ca;border-radius:8px}
+.study .reproduce pre{font:14px/1.7 var(--mono);margin:0 0 16px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;background:#e8e4f6;border-radius:8px}
 .study #tests>div{min-width:0}
-.study .payment-flow{margin:0;background:#e2dccb;border-radius:12px;padding:clamp(18px,3vw,46px)}
+.study .payment-flow{margin:0;background:#eae7f7;border-radius:12px;padding:clamp(18px,3vw,46px)}
 .study .payment-flow div{display:grid;grid-template-columns:3.5ch 1fr;align-items:center;gap:clamp(12px,2vw,32px);font:600 clamp(36px,5vw,72px)/1.2 var(--mono);padding:18px 0;color:var(--accent)}
 .study .payment-flow div+div{border-top:1px solid var(--rule)}
-.study .payment-flow dd{margin:0;font:500 clamp(16px,1.6vw,23px)/1.45 system-ui;color:#27241e}
+.study .payment-flow dd{margin:0;font:500 clamp(16px,1.6vw,23px)/1.45 system-ui;color:#241d36}
