@@ -139,6 +139,14 @@ for node in xml:
         if section == "blog/":
             matches = [x for x in articles if x["url"] == article_url]
             assert len(matches) == 1 and matches[0]["datePublished"].startswith("2026-12-22")
+    crosspost = "https://qiita.com/lessthanno/items/58e7d919e91a4449cb1c"
+    if section in ("", "blog/", "work/x-agent/"):
+        assert any(a.get("href") == crosspost and a.get("hreflang") == "ja" for a in page.links), url
+        assert crosspost in d.get("citation", d.get("relatedLink", [])), url
+    if section == "blog/":
+        original, = [a for a in articles if a["url"] == "https://zenn.dev/lessthanno/articles/3077a9ebb487f6"]
+        assert crosspost in original["sameAs"] and original["datePublished"] == "2026-12-22T13:18:53+09:00"
+        assert not any(a["url"] == crosspost for a in articles), url
     if section in CASES:
         assert d["@type"] == "TechArticle" and d["inLanguage"] in LANGS, url
         assert d["citation"] and set(d["citation"]) <= destinations, url
