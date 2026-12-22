@@ -115,9 +115,14 @@ for node in xml:
     if section in ("", "blog/", "cv/", "work/xpense/"):
         assert any(a.get("href") == qiita and a.get("hreflang") == "ja" for a in page.links), url
     if section == "blog/":
-        latest = d["mainEntity"]["itemListElement"][0]["item"]
-        assert latest["url"] == qiita and latest["inLanguage"] == "ja"
-        assert latest["author"]["@id"] == PERSON
+        items = d["mainEntity"]["itemListElement"]
+        assert [item["position"] for item in items] == list(range(1, len(items)+1))
+        articles = [item["item"] for item in items if item.get("item",{}).get("@type") == "TechArticle" and item["url"].startswith(("https://qiita.com/", "https://zenn.dev/"))]
+        assert qiita in {item["url"] for item in articles}
+        for item in articles:
+            assert item["inLanguage"] == "ja" and item["author"]["@id"] == PERSON
+            assert any(a.get("href") == item["url"] and a.get("hreflang") == "ja" for a in page.links), url
+    assert "https://zenn.dev/lessthanno" in person["sameAs"]
     if section in CASES:
         assert d["@type"] == "TechArticle" and d["inLanguage"] in LANGS, url
         assert d["citation"] and set(d["citation"]) <= destinations, url
