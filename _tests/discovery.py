@@ -7,7 +7,7 @@ import argparse
 import json
 import re
 import subprocess
-from datetime import date
+from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import HTTPRedirectHandler, build_opener
@@ -39,6 +39,21 @@ class Page(HTMLParser):
             self.links.append(a)
         if tag == "meta":
             self.meta[a.get("name") or a.get("property")] = a.get("content", "")
+
+
+def timestamp(value):
+    # A date alone passes ISO date parsing but is invalid for Google's ProfilePage.
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    assert "T" in value and parsed.utcoffset() is not None, value
+    return parsed
+
+
+def project_id(slug):
+    return HOST + "work/" + slug + "/#project"
+
+
+PROJECTS = {"X-Agent": "x-agent", "Tavi": "tavi", "XerpaAI": "xerpaai",
+            "Morning Tab": "morning-tab", "Xpense": "xpense"}
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -96,6 +111,14 @@ for node in xml:
     d = page.graph
     assert "noindex" not in page.meta.get("robots", "").lower()
     assert d["url"] == url
+    updated = timestamp(d["dateModified"])
+    assert updated.date() <= modified, url
+    if section in CASES:
+        assert timestamp(d["datePublished"]) <= updated, url
+        assert d["about"]["@id"] == project_id(section.split("/")[1]), url
+    if section in ("", "cv/"):
+        projects = {m["name"]: m.get("@id") for m in d["mentions"] if m["name"] in PROJECTS}
+        assert projects == {name: project_id(slug) for name, slug in PROJECTS.items()}, url
     assert [l["href"] for l in page.links if l.get("rel") == "canonical"] == [url]
     expected = {k: HOST + v + section for k, v in LANGS.items()}
     assert {e.get("hreflang"): e.get("href") for e in node.findall("{*}link")} == expected
@@ -118,6 +141,8 @@ for node in xml:
     assert set(person["sameAs"]) == set(profile_links), url
     assert "Haozi" in html.split("<body")[1], url
     base = "/" + (path[:-len(section)] if section else path)
+    if section in CASES or section == "blog/":
+        assert [a["href"] for a in page.links if a.get("rel") == "author"] == [HOST + base[1:]], url
     destinations = {a["href"] for a in page.links if not a.get("rel") and "href" in a}
     qiita = "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1"
     assert qiita.split("/items/")[0] in person["sameAs"]
@@ -128,7 +153,17 @@ for node in xml:
         assert [item["position"] for item in items] == list(range(1, len(items)+1))
         articles = [item["item"] for item in items if item.get("item",{}).get("@type") == "TechArticle" and item["url"].startswith(("https://qiita.com/", "https://zenn.dev/"))]
         assert qiita in {item["url"] for item in articles}
+        topics = {
+            qiita: "xpense",
+            "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44": "xpense",
+            "https://zenn.dev/lessthanno/articles/3077a9ebb487f6": "x-agent",
+            "https://zenn.dev/lessthanno/articles/031638f0ba8313": "tavi",
+        }
+        assert set(topics) <= {a["url"] for a in articles}, url
         for item in articles:
+            timestamp(item["datePublished"])
+            if item["url"] in topics:
+                assert item["about"]["@id"] == project_id(topics[item["url"]]), url
             assert item["inLanguage"] == "ja" and item["author"]["@id"] == PERSON
             assert any(a.get("href") == item["url"] and a.get("hreflang") == "ja" for a in page.links), url
     assert "https://zenn.dev/lessthanno" in person["sameAs"]
