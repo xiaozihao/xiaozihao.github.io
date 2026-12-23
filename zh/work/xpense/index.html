@@ -54,7 +54,7 @@
     "url": "https://xiaozihao.github.io/"
   },
   "datePublished": "2026-12-22T11:14:58+08:00",
-  "dateModified": "2026-12-22T12:32:06+08:00",
+  "dateModified": "2026-12-23T12:18:00+08:00",
   "image": "https://xiaozihao.github.io/share.jpg",
   "about": {
     "@type": "SoftwareSourceCode",
@@ -69,9 +69,9 @@
     "https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1",
     "https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/docs/adr/0001-safe-http-402-paid-call-loop.md",
     "https://onekey.so/blog/zh-CN/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/",
-    "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1",
     "https://github.com/xagentAI/xpense/commit/96f7a27cfaeaa1cd6ffaf3b51d4cc469c7e03206",
-    "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44"
+    "https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12",
+    "https://xagentai.medium.com/openrouter-is-not-enough-how-xpense-adds-a-settlement-runtime-to-ai-products-5b0487eabc1b"
   ]
 }</script>
 <script defer src="/portfolio/studio.js?v=eva1"></script>
@@ -91,11 +91,11 @@
 <section><h2>为什么只重试一次</h2><p>假设 Agent 请求一份付费数据。服务端返回 HTTP 402 后，应用通过回调检查付款条件。拿不到凭证，SDK 就把原来的 402 返回给调用方。拿到凭证，最多重试一次。服务端再要钱，SDK 会把响应交还给调用方，停止自动重试。</p></section>
 <section><h2>如果请求会创建订单呢？</h2><p>默认允许重试 GET 和 HEAD。如果是创建订单的 POST，调用方必须明确允许重发，并提供 Idempotency-Key，让服务端识别同一笔操作。服务端也要处理这个键。仅凭超时，无法判断付款是否已经完成。</p></section>
 <section><h2>代码与报道</h2><div><p>我的 GitHub 提交包括实现和设计记录。OneKey 的报道介绍了 Xpense 项目及其与 OKX 钱包的集成。</p>
-<div class="study-links"><a href="https://qiita.com/lessthanno/items/9455bd573e0f3582cf44" hreflang="ja">Qiita · USDC 精度换算 ↗</a> <a href="https://github.com/xagentAI/xpense/commit/96f7a27cfaeaa1cd6ffaf3b51d4cc469c7e03206">预算金额换算 · 96f7a27 ↗</a> <a href="https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1" hreflang="ja">Qiita · HTTP 402 重试 ↗</a> <a href="https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1">lessthanno · c382908 ↗</a> <a href="https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/docs/adr/0001-safe-http-402-paid-call-loop.md">ADR 0001 ↗</a> <a href="https://onekey.so/blog/zh-CN/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/">OneKey ↗</a></div></div></section>
+<div class="study-links"> <a href="https://github.com/xagentAI/xpense/commit/96f7a27cfaeaa1cd6ffaf3b51d4cc469c7e03206">预算金额换算 · 96f7a27 ↗</a> <a href="https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12" hreflang="en">Medium · 支付授权 ↗</a> <a href="https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1">lessthanno · c382908 ↗</a> <a href="https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/docs/adr/0001-safe-http-402-paid-call-loop.md">ADR 0001 ↗</a> <a href="https://onekey.so/blog/zh-CN/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/">OneKey ↗</a></div></div></section>
 </article>
 <div class="study-end">
 <a href="/zh/cv/#roles">简历 · AI 工程师</a>
-<a href="/zh/blog/#xpense">技术手记</a>
+<a href="https://xagentai.medium.com/openrouter-is-not-enough-how-xpense-adds-a-settlement-runtime-to-ai-products-5b0487eabc1b" hreflang="en">Medium · Xpense 结算 ↗</a>
 <a href="/zh/work/tavi/">Tavi · 钱包授权 →</a>
 </div>
 </main>

@@ -1,0 +1,63 @@
+
+.assembly{grid-column:1/-1;grid-row:1;position:relative;isolation:isolate;margin:0 calc(0px - var(--pad)) clamp(24px,2.3vw,48px);min-width:0;align-self:start}
+.viewport{position:relative;width:100%;aspect-ratio:3;overflow:hidden;scrollbar-width:none;user-select:none}
+.viewport::-webkit-scrollbar{display:none}
+.panorama{width:100%;position:relative;aspect-ratio:3}
+.panorama img,.panorama canvas{position:absolute;display:block;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+.panorama canvas,.flight{visibility:hidden}
+.assembly.running .panorama canvas,.running .flight{visibility:visible}
+.assembly:after{content:"";position:absolute;inset:auto 0 -1px;pointer-events:none;height:11%;background:linear-gradient(transparent,#100d1c9c)}
+.flight{position:absolute;z-index:2;bottom:14px;right:clamp(13px,2.4vw,54px);display:flex;align-items:center;gap:6px}
+.flight button{border:1px solid #f5efff61;background:#110d20c9;backdrop-filter:blur(7px);color:white;display:grid;place-items:center;border-radius:50%;width:40px;height:40px;padding:0;cursor:pointer}
+.flight button:hover,.flight button:focus-visible{color:#afff50;border-color:currentColor}
+.flight svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.assembly:not(.paused) .go,.paused .hold,.assembly:not(.big) .small,.big .bigger{display:none}
+.big .viewport{overflow:auto;cursor:grab;overscroll-behavior:contain}
+.big .viewport:active{cursor:grabbing}
+.big .panorama{width:185%}
+@media screen{
+.cover.cockpit{display:grid;grid-template-columns:26fr 35fr 34fr;column-gap:3vw;grid-template-rows:auto auto auto auto;height:auto;min-height:0;align-items:center;padding:var(--bar) var(--pad) clamp(27px,2.6vw,50px);background:radial-gradient(ellipse at 36% 48%,#301d51,transparent 75%),#100d1c}
+.cockpit:before{display:none}
+.cockpit .mast{position:relative;inset:auto;transform:none;z-index:1;grid-area:2/1/4/2;font-size:min(8.05vw,132px);line-height:1;margin:0;text-align:left;letter-spacing:-.056em}
+.cockpit .mast i{top:.1em;left:.01em;font-size:.32em}
+.cockpit .hero-lower{position:static;grid-area:4/1;margin:17px 0 0;flex-direction:row;align-items:center;justify-content:flex-start}
+.cockpit .hero-copy{display:contents}
+.cockpit .availability{grid-area:2/2;color:#d2c7ec;margin:0 0 8px;line-height:1.35;align-self:start}
+.cover.cockpit .hero-copy h1{grid-area:3/2;align-self:start;font-size:clamp(26px,2.87vw,49px);line-height:1.07;margin:0;text-align:left}
+.cover.cockpit .hero-copy h1:not(:lang(en)){font-size:clamp(23px,2.44vw,42px);letter-spacing:-.04em;line-height:1.22}
+.cockpit .hero-copy p{grid-area:2/3/4/4;font-size:clamp(15px,1.17vw,21px);line-height:1.52;margin:0;text-align:left;max-width:unset;align-self:center}
+.cockpit .hero-copy .actions{grid-area:4/2;gap:7px;margin-top:17px;justify-content:flex-start;flex-wrap:wrap}
+.cockpit .hero-copy .actions a{padding:9px clamp(10px,1vw,17px);font-size:clamp(11px,.84vw,14px)}
+.cover.cockpit>.direct{position:static;grid-area:4/3;margin-top:17px;padding:0;background:none;border:none;justify-content:flex-start}
+@media(max-width:1100px){
+.cover.cockpit{grid-template-columns:37fr 60fr;column-gap:4vw}
+.cockpit .mast{font-size:11.8vw;grid-area:2/1/4/2}
+.cockpit .hero-copy p{grid-area:4/2;margin-top:12px}
+.cockpit .hero-copy .actions{grid-area:5/2}
+.cover.cockpit>.direct{grid-area:5/1}
+.cockpit .hero-lower{align-self:start}
+.cover.cockpit .hero-copy h1{font-size:4vw}
+.cover.cockpit .hero-copy h1:not(:lang(en)){font-size:3.5vw}
+}
+@media(max-width:740px){
+.cover.cockpit{grid-template-columns:54fr 46fr;gap:0;align-content:start}
+.viewport{aspect-ratio:1.56;overflow:auto hidden;overscroll-behavior-x:contain}
+.panorama{width:193%}
+.big .panorama{width:345%}
+.flight{bottom:10px;right:12px}
+.flight button{height:37px;width:37px}
+.cockpit .mast{grid-area:2/1;font-size:15.8vw}
+.cockpit .hero-lower{grid-area:2/2;justify-self:end;font-size:10px;align-self:center;margin:0}
+.cockpit .availability{grid-area:3/1/4/3;margin:15px 0 7px}
+.cover.cockpit .hero-copy h1{grid-area:4/1/5/3;font-size:clamp(27px,7.7vw,40px)}
+.cover.cockpit .hero-copy h1:not(:lang(en)){font-size:clamp(23px,6.9vw,37px)}
+.cockpit .hero-copy p{grid-area:5/1/6/3;margin-top:11px;line-height:1.5}
+.cockpit .hero-copy .actions{grid-area:6/1/7/3;gap:6px}
+.cover.cockpit>.direct{grid-area:7/1/8/3}
+.cockpit .hero-copy .actions a{padding:10px 11px}
+}
+@media(max-width:425px){.viewport{aspect-ratio:1.38}.panorama{width:219%}.big .panorama{width:410%}}
+}
+@media print{.assembly{display:none}}
+.assembly{overflow-anchor:none}.panorama{cursor:inherit}.viewport{overscroll-behavior-x:contain}.assembly .flight button{scroll-margin-block:0}
+@media(max-width:740px){.viewport{cursor:grab}.viewport:active{cursor:grabbing}}

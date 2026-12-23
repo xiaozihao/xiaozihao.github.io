@@ -31,7 +31,20 @@ render(filters.dataset.all);
 
 function openNote() {
   const article = document.getElementById(location.hash.slice(1));
-  if (!article?.matches(".entries article[id]")) return;
+  if (!article?.matches(".entries article[id]")) {
+    // Preserve incoming links shared before articles were separated by language.
+    if (!document.querySelector(".journal-cover")) return;
+    const key = location.hash.slice(1);
+    const japanese = ["usdc-units", "react-retry", "wallet-retry", "x402-retry"];
+    const english = ["agent-security", "personal-assistant", "hackathon", "persistent-runtime", "agentic-execution", "xpense", "agent-payments", "mcp-marketplace"];
+    if (japanese.includes(key) && document.documentElement.lang !== "ja") {
+      location.replace("/ja/blog/" + location.search + location.hash);
+    } else if (english.includes(key) && document.documentElement.lang === "ja") {
+      location.replace("/blog/" + location.search + location.hash);
+    }
+    return;
+  }
+  expanded = true;
   render(filters.dataset.all);
   article.querySelector("details").open = true;
   for (const link of document.querySelectorAll(".lang a")) link.hash = location.hash;

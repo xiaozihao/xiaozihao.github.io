@@ -77,7 +77,7 @@ const links={
  work:['#work','Open source','开源作品','OSS'],
  blog:['blog/','Engineering notes','技术笔记','技術ノート'],
  paymentCase:['work/xpense/','Xpense · Payment retries','Xpense · 支付重试','Xpense · 決済の再試行'],
- xpense:['blog/#xpense','Xpense notes','Xpense 笔记','Xpense の記事'],
+ xpense:[language===2?'blog/#x402-retry':'blog/#xpense','Xpense notes','Xpense 笔记','Xpense の記事'],
  resume:['resume.pdf','Résumé PDF','简历 PDF','職務経歴書 PDF'],
  demo:['/portfolio/demo.mp4','Watch demo','播放演示','デモを見る'],
  mail:['mailto:xiaozihao92@gmail.com','Email','发送邮件','メール']

@@ -146,51 +146,82 @@ for node in xml:
     destinations = {a["href"] for a in page.links if not a.get("rel") and "href" in a}
     qiita = "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1"
     assert qiita.split("/items/")[0] in person["sameAs"]
-    if section in ("", "blog/", "cv/", "work/xpense/"):
-        assert any(a.get("href") == qiita and a.get("hreflang") == "ja" for a in page.links), url
-    if section == "blog/":
-        items = d["mainEntity"]["itemListElement"]
-        assert [item["position"] for item in items] == list(range(1, len(items)+1))
-        articles = [item["item"] for item in items if item.get("item",{}).get("@type") == "TechArticle" and item["url"].startswith(("https://qiita.com/", "https://zenn.dev/"))]
-        assert qiita in {item["url"] for item in articles}
-        topics = {
-            qiita: "xpense",
-            "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44": "xpense",
-            "https://zenn.dev/lessthanno/articles/3077a9ebb487f6": "x-agent",
-            "https://zenn.dev/lessthanno/articles/031638f0ba8313": "tavi",
-        }
-        assert set(topics) <= {a["url"] for a in articles}, url
-        for item in articles:
-            timestamp(item["datePublished"])
-            if item["url"] in topics:
-                assert item["about"]["@id"] == project_id(topics[item["url"]]), url
-            assert item["inLanguage"] == "ja" and item["author"]["@id"] == PERSON
-            assert any(a.get("href") == item["url"] and a.get("hreflang") == "ja" for a in page.links), url
     assert "https://zenn.dev/lessthanno" in person["sameAs"]
-    for project, slug in [("x-agent", "3077a9ebb487f6"), ("tavi", "031638f0ba8313"), ("xpense", "9455bd573e0f3582cf44")]:
-        article_url = ("https://qiita.com/lessthanno/items/" if project == "xpense" else "https://zenn.dev/lessthanno/articles/") + slug
-        if section in ("", "blog/", f"work/{project}/"):
-            assert any(a.get("href") == article_url and a.get("hreflang") == "ja" for a in page.links), url
-            assert article_url in d.get("citation", d.get("relatedLink", [])), url
+    links = {a.get("href", "") for a in page.links}
+    sources = set(d.get("citation", []) + d.get("relatedLink", []))
+    japanese = ("https://qiita.com/", "https://zenn.dev/")
+    medium = "https://xagentai.medium.com/"
+    if not section:
+        assert 'class="assembly"' in html and '/portfolio/assembly/shift.js' in html
+        for project, article in (("x-agent", "db08d5ef80e3"), ("tavi", "f91c5392e584")):
+            card, = (row for row in re.findall('<div class="refs">(.*?)</div>', html, re.S)
+                     if f'data-open-screen="{project}"' in row)
+            assert f'href="{base}work/{project}/"' in card and "data-open-screen" in card, url
+            if base == "/ja/":
+                assert "zenn.dev/lessthanno/" in card and "qiita.com/lessthanno/" in card, url
+            else:
+                assert medium in card and article in card and 'hreflang="en"' in card, url
+    if section == "cv/":
+        assert not any("/blog/#" in href for href in links | sources), url
+    if base != "/ja/":
+        assert not any(href.startswith(japanese) for href in links | sources), url
+        if section in ("", "cv/", "blog/", "work/x-agent/", "work/tavi/", "work/xpense/"):
+            originals = {href for href in links if href.startswith(medium)}
+            assert originals and originals <= sources, url
+            if section == "cv/":
+                assert len(originals) == 4
         if section == "blog/":
-            matches = [x for x in articles if x["url"] == article_url]
-            assert len(matches) == 1 and matches[0]["datePublished"].startswith("2026-12-22")
-    crosspost = "https://qiita.com/lessthanno/items/58e7d919e91a4449cb1c"
-    if section in ("", "blog/", "work/x-agent/"):
-        assert any(a.get("href") == crosspost and a.get("hreflang") == "ja" for a in page.links), url
-        assert crosspost in d.get("citation", d.get("relatedLink", [])), url
-    if section == "blog/":
-        original, = [a for a in articles if a["url"] == "https://zenn.dev/lessthanno/articles/3077a9ebb487f6"]
-        assert crosspost in original["sameAs"] and original["datePublished"] == "2026-12-22T13:18:53+09:00"
-        assert not any(a["url"] == crosspost for a in articles), url
-    crosspost = "https://qiita.com/lessthanno/items/23e9e72ace2afd47e19f"
-    if section in ("", "blog/", "work/tavi/"):
-        assert any(a.get("href") == crosspost and a.get("hreflang") == "ja" for a in page.links), url
-        assert crosspost in d.get("citation", d.get("relatedLink", [])), url
-    if section == "blog/":
-        original, = [a for a in articles if a["url"] == "https://zenn.dev/lessthanno/articles/031638f0ba8313"]
-        assert crosspost in original["sameAs"] and original["datePublished"] == "2026-12-22T13:18:43+09:00"
-        assert not any(a["url"] == crosspost for a in articles), url
+            items = d["mainEntity"]["itemListElement"]
+            assert [x["position"] for x in items] == list(range(1, 9))
+            assert all(x["item"]["isBasedOn"] in originals for x in items)
+    else:
+        assert not any("medium.com/" in href for href in links | sources), url
+        if section in ("cv/", "blog/"):
+            assert len({a for a in links if a.startswith(japanese) and "/lessthanno/" in a}) >= 4
+        if section in ("", "blog/", "cv/", "work/xpense/"):
+            assert any(a.get("href") == qiita and a.get("hreflang") == "ja" for a in page.links), url
+        if section == "blog/":
+            items = d["mainEntity"]["itemListElement"]
+            assert [item["position"] for item in items] == list(range(1, len(items)+1))
+            articles = [item["item"] for item in items if item.get("item",{}).get("@type") == "TechArticle" and item["url"].startswith(("https://qiita.com/", "https://zenn.dev/"))]
+            assert qiita in {item["url"] for item in articles}
+            topics = {
+                qiita: "xpense",
+                "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44": "xpense",
+                "https://zenn.dev/lessthanno/articles/3077a9ebb487f6": "x-agent",
+                "https://zenn.dev/lessthanno/articles/031638f0ba8313": "tavi",
+            }
+            assert set(topics) <= {a["url"] for a in articles}, url
+            for item in articles:
+                timestamp(item["datePublished"])
+                if item["url"] in topics:
+                    assert item["about"]["@id"] == project_id(topics[item["url"]]), url
+                assert item["inLanguage"] == "ja" and item["author"]["@id"] == PERSON
+                assert any(a.get("href") == item["url"] and a.get("hreflang") == "ja" for a in page.links), url
+        for project, slug in [("x-agent", "3077a9ebb487f6"), ("tavi", "031638f0ba8313"), ("xpense", "9455bd573e0f3582cf44")]:
+            article_url = ("https://qiita.com/lessthanno/items/" if project == "xpense" else "https://zenn.dev/lessthanno/articles/") + slug
+            if section in ("", "blog/", f"work/{project}/"):
+                assert any(a.get("href") == article_url and a.get("hreflang") == "ja" for a in page.links), url
+                assert article_url in d.get("citation", d.get("relatedLink", [])), url
+            if section == "blog/":
+                matches = [x for x in articles if x["url"] == article_url]
+                assert len(matches) == 1 and matches[0]["datePublished"].startswith("2026-12-22")
+        crosspost = "https://qiita.com/lessthanno/items/58e7d919e91a4449cb1c"
+        if section in ("", "blog/", "work/x-agent/"):
+            assert any(a.get("href") == crosspost and a.get("hreflang") == "ja" for a in page.links), url
+            assert crosspost in d.get("citation", d.get("relatedLink", [])), url
+        if section == "blog/":
+            original, = [a for a in articles if a["url"] == "https://zenn.dev/lessthanno/articles/3077a9ebb487f6"]
+            assert crosspost in original["sameAs"] and original["datePublished"] == "2026-12-22T13:18:53+09:00"
+            assert not any(a["url"] == crosspost for a in articles), url
+        crosspost = "https://qiita.com/lessthanno/items/23e9e72ace2afd47e19f"
+        if section in ("", "blog/", "work/tavi/"):
+            assert any(a.get("href") == crosspost and a.get("hreflang") == "ja" for a in page.links), url
+            assert crosspost in d.get("citation", d.get("relatedLink", [])), url
+        if section == "blog/":
+            original, = [a for a in articles if a["url"] == "https://zenn.dev/lessthanno/articles/031638f0ba8313"]
+            assert crosspost in original["sameAs"] and original["datePublished"] == "2026-12-22T13:18:43+09:00"
+            assert not any(a["url"] == crosspost for a in articles), url
     assert page.meta["description"] == d["description"], url
     if section in SERVICES:
         assert d["mainEntity"]["@type"] == "Service"
