@@ -67,24 +67,29 @@ export default {
   },
   "uxlink": {
     "overview": [
-      "UXLINK is a Web3 platform for communities and their members. It brings together community rewards, a multichain wallet, NFTs and staking, and lets members vote based on their stake.",
-      "UXLINK 是面向 Web3 社群及其成员的平台，提供社群激励、多链钱包、NFT 和质押功能。成员可以参与投票，投票权按质押数量计算。",
-      "UXLINKは、Web3コミュニティとその参加者向けのプラットフォームです。コミュニティ報酬、マルチチェーンウォレット、NFT、ステーキングに対応し、参加者はステーキング残高に応じた投票権を持ちます。"
+      "UXLINK is a SocialFi platform. A friend’s invitation creates a two-way connection, so a community can recognize referrals and reward contributions. Members can collect NFTs and stake tokens through a multichain wallet tied to one account. UXLINK reported that registrations grew from 15 million to 40 million.",
+      "UXLINK 是一个 SocialFi 平台。好友邀请形成双向社交关系，社群可以追踪谁推荐了新成员，按贡献发放激励。新成员用统一账户就能使用多链钱包、领取 NFT 和参与质押。项目方披露，注册用户从 1,500 万增至 4,000 万。",
+      "UXLINK は友人の紹介で広がる SocialFi プラットフォームです。招待を双方向の関係として記録し、貢献したメンバーに報酬を配れます。参加者は一つのアカウントでマルチチェーンウォレットを使い、NFT を受け取ったりステーキングしたりできます。運営元の発表では、登録者は 1,500 万人から 4,000 万人に増えました。"
     ],
     "tech": [
+      "The key design decision was to make invitations reusable. A two-way social graph records the relationship between referrer and invitee. Communities can use it for attribution and incentives. Unified accounts let the same members access a multichain wallet, claim NFTs and stake tokens.",
+      "关键设计是让邀请关系可以反复使用。邀请人和受邀人建立双向连接，形成社交图谱。社群能用这张图追踪推荐来源、识别贡献者并发放激励。统一账户把同一个人的社交身份和多链钱包关联起来，领取 NFT 和质押也能沿用这个账户。",
+      "招待を一度きりのイベントで終わらせず、紹介者と参加者の双方向の関係として記録した点です。コミュニティはこのソーシャルグラフから紹介元を特定し、貢献に応じて報酬を配れます。参加者は同じアカウントでウォレットを使い、NFT の受け取りやステーキングまで進めます。"
+    ],
+    "role": [
+      "Zihao led product and engineering for UXLINK and co-wrote its white paper. His team made friend referrals traceable through a social graph, so communities could reward the people who brought in new members. The team also shipped unified accounts, multichain wallets, NFTs and staking.",
+      "肖子浩负责 UXLINK 的产品与研发，参与撰写白皮书。他带队把好友邀请和双向社交关系做成社交图谱，解决社群拉新后难以追踪推荐来源、奖励贡献者的问题。同时带队交付统一账户、多链钱包、NFT 和质押功能，让新成员进群后能继续参与链上业务。",
+      "肖子浩は UXLINK の企画と開発を統括し、ホワイトペーパーを共同執筆しました。友人紹介を双方向の関係として記録し、誰の紹介で参加者が増えたかを把握して報酬を配る仕組みを開発しました。チームを率いて統合アカウント、マルチチェーンウォレット、NFT、ステーキングも提供しました。"
+    ],
+    "impact": [
+      "UXLINK reported growth from 15 million to 40 million registered users and from 100+ to 300+ ecosystem partners. The project raised $15 million. OKX, Bybit, Upbit and Bithumb listed UXLINK. The token’s fully diluted valuation (FDV) once exceeded $1 billion.",
+      "据 UXLINK 披露，注册用户从 1,500 万增至 4,000 万，生态合作伙伴从 100 多家增至 300 多家。 项目累计融资 1,500 万美元。代币上线 OKX、Bybit、Upbit 和 Bithumb，完全稀释估值（FDV）曾超 10 亿美元。",
+      "UXLINK の発表によると、登録者は1,500 万人から 4,000 万人に増え、提携先は100 社超から 300 社超に拡大しました。 累計調達額は 1,500 万米ドル。トークンは OKX、Bybit、Upbit、Bithumb に上場し、完全希薄化後評価額（FDV）は一時 10 億米ドルを超えました。"
+    ],
+    "vote": [
       "Staked balances can change while a UXLINK vote is open. Zihao implemented a snapshot rule that calculates every voter’s voting power from the balance at the same designated block.",
       "UXLINK 的投票期间，成员的质押余额可能一直在变。肖子浩实现了指定区块快照策略，用同一个区块对应的质押余额计算每个人的投票权。",
       "UXLINKでは投票期間中もステーキング残高が変動します。肖子浩さんは、指定したブロック時点の残高を記録し、全員の投票権を同じ時点のデータで計算する仕組みを実装しました。"
-    ],
-    "role": [
-      "As Tech Lead at Happy Fair, Zihao led product and engineering for UXLINK and co-wrote its white paper. His team delivered community incentives, a multichain wallet, NFTs, staking and unified accounts.",
-      "肖子浩在 Happy Fair 担任 Tech Lead，负责 UXLINK 的产品和技术研发，参与撰写白皮书。他带队交付了社群激励、多链钱包、NFT、质押和统一账户功能。",
-      "肖子浩さんはHappy FairのTech LeadとしてUXLINKの企画と開発を統括し、ホワイトペーパーの執筆に参加しました。チームを率いてコミュニティ報酬、マルチチェーンウォレット、NFT、ステーキング、共通アカウントを提供しました。"
-    ],
-    "impact": [
-      "UXLINK raised $15 million in total. OKX, Bybit, Upbit and Bithumb listed its token in 2024. UXLINK reported more than 40 million registered users by 2025. The token’s fully diluted valuation once exceeded $1 billion.",
-      "UXLINK 项目累计融资 1,500 万美元。2024 年，UXLINK 代币在 OKX、Bybit、Upbit 和 Bithumb 等交易所上线。据项目方披露，截至 2025 年注册用户已超过 4,000 万。代币的完全稀释估值（FDV）曾超过 10 亿美元。",
-      "UXLINKの累計調達額は1,500万米ドルです。2024年にUXLINKトークンはOKX、Bybit、Upbit、Bithumbなどに上場しました。プロジェクトの発表によると、2025年時点で登録ユーザー数は4,000万人を超えました。トークンの完全希薄化後評価額（FDV）は一時10億米ドルを超えました。"
     ]
   }
 }

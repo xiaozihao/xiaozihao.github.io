@@ -109,3 +109,18 @@ for(const [language, terms] of [['FDE pilot with MCP','Technical SEO and GEO'],[
 }
 assert((await check('Tavi 的商业价值是什么？','impact')).sources.includes('taviCase'))
 assert((await check('What was the business value of X-Agent?', 'impact')).sources.includes('xagentCase'))
+
+for(const [query,topic,match] of [
+ ['UXLINK 的社交裂变怎么做？','tech',/社交图谱/],
+ ['肖子浩在 UXLINK 负责什么？','role',/多链钱包/],
+ ['UXLINK 有什么大成果？','impact',/300 多家/],
+ ['How did UXLINK grow on Telegram?', 'tech',/social graph/],
+ ['What is SocialFi?', 'overview',/multichain wallet/],
+ ['UXLINK の仕組みを教えて','tech',/ソーシャルグラフ/],
+ ['UXLINK 的投票权怎么算？','tech',/区块/]
+]){
+ const result=await check(query,topic)
+ assert.match(result.facts[0],match)
+ if(!query.includes('投票'))assert.doesNotMatch(result.facts.join(' '),/投票|voting/i)
+}
+console.log('PASS UXLINK referrals, wallet, adoption and voting follow-ups')

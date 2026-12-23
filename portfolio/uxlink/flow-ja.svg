@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 960 540" role="img" aria-labelledby="title" lang="ja">
+<title id="title">友人の招待からマルチチェーンウォレットとステーキングまでの流れ</title>
+<defs>
+ <linearGradient id="paper" x2="1" y2=".8"><stop stop-color="#23163d"/><stop offset="1" stop-color="#100d1c"/></linearGradient>
+ <linearGradient id="side" x2="0" y2="1"><stop stop-color="#ae89ff"/><stop offset="1" stop-color="#6e41d6"/></linearGradient>
+ <pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#efe4ff" opacity=".13"/></pattern>
+ <g id="person"><circle r="26" fill="#291c45" stroke="#d8c7ff" stroke-width="3"/><circle cy="-6" r="8" fill="#deceff"/><path d="M-14 13a14 12 0 0 1 28 0" fill="#deceff"/></g>
+ <g id="coin"><path d="M-75 0v19a75 24 0 0 0 150 0V0" fill="url(#side)" stroke="#170f29" stroke-width="4"/><ellipse rx="75" ry="24" fill="#bf9aff" stroke="#170f29" stroke-width="4"/><ellipse rx="56" ry="16" stroke="#7843eb" fill="none" stroke-width="3"/></g>
+ <g id="arrow"><path d="M0 0H91m-15-15L91 0 76 15" fill="none" stroke="#b0ff55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<rect width="960" height="540" fill="url(#paper)"/><rect width="960" height="540" fill="url(#grid)"/>
+<g font-family="Helvetica Neue,Arial,PingFang SC,Hiragino Sans,sans-serif">
+<text x="42" y="70" font-size="47" fill="#f7f4ff" font-weight="800" letter-spacing="-2">UXLINK</text>
+<text x="916" y="68" font-size="34" font-weight="600" fill="#b0ff55" text-anchor="end">SocialFi</text>
+<path d="M43 98H917" stroke="#765b9e" stroke-width="1.6"/>
+<path d="M85 184L180 251 254 171M180 251L99 327M180 251L254 322M85 184L99 327M254 171L254 322" fill="none" stroke="#9163ef" stroke-width="4"/>
+<path d="M85 184L180 251 254 171M180 251L99 327M180 251L254 322" fill="none" stroke="#c3ff7d" stroke-width="4"/>
+<use href="#person" x="85" y="184"/><use href="#person" x="254" y="171"/><use href="#person" x="99" y="327"/><use href="#person" x="254" y="322"/>
+<circle cx="180" cy="251" r="42" fill="#b0ff55" stroke="#170e27" stroke-width="5"/><circle cx="180" cy="241" r="13" fill="#281543"/><path d="M157 274a23 20 0 0 1 46 0" fill="#281543"/>
+<use href="#arrow" x="271" y="251"/><use href="#arrow" x="599" y="251"/>
+<g transform="translate(480 257)">
+<rect x="-95" y="-68" width="186" height="148" rx="22" fill="#8351de" stroke="#ebdcff" stroke-width="4"/>
+<g transform="rotate(-15)"><rect x="-67" y="-95" width="143" height="90" rx="12" fill="#b0ff55" stroke="#180f28" stroke-width="4"/><path d="M-63-72H72" stroke="#261a36" stroke-width="16"/></g>
+<rect x="-95" y="-45" width="188" height="131" rx="20" fill="url(#side)" stroke="#e5d4ff" stroke-width="4"/>
+<path d="M-58 39L-35-4 -12 39Z" stroke="#f5eeff" fill="none" stroke-width="6" stroke-linejoin="round"/>
+<rect x="33" y="-1" width="72" height="47" rx="14" fill="#2d1b51" stroke="#d6baff" stroke-width="4"/><circle cx="56" cy="22" r="8" fill="#b0ff55"/>
+</g>
+<use href="#coin" x="777" y="304"/><use href="#coin" x="777" y="271"/><use href="#coin" x="777" y="238"/><use href="#coin" x="777" y="205"/>
+<path d="M786 206v-25a23 23 0 0 1 46 0v25" stroke="#ddffb7" stroke-width="12" fill="none"/>
+<rect x="765" y="196" width="88" height="71" rx="13" fill="#b0ff55" stroke="#1e1335" stroke-width="5"/><circle cx="809" cy="225" r="10" fill="#24143b"/><path d="M809 231v13" stroke="#24143b" stroke-width="8"/>
+<text x="175" y="424" text-anchor="middle" fill="#f5f1ff" font-size="34" font-weight="700">友人の招待</text><text x="175" y="472" text-anchor="middle" fill="#c4b2e2" font-size="26">双方向のつながり</text><text x="480" y="424" text-anchor="middle" fill="#f5f1ff" font-size="34" font-weight="700">ウォレット</text><text x="480" y="472" text-anchor="middle" fill="#c4b2e2" font-size="26">統合アカウント</text><text x="786" y="424" text-anchor="middle" fill="#f5f1ff" font-size="34" font-weight="700">ステーキング</text><text x="786" y="472" text-anchor="middle" fill="#c4b2e2" font-size="26">トークンの預け入れ</text></g></svg>

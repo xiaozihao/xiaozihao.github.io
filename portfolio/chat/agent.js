@@ -1,13 +1,13 @@
 import {classify,resolveTopic} from './intent.js?v=lead'
-import projects from './projects.js?v=discovery22'
-import {profile} from './profile.js?v=discovery22'
+import projects from './projects.js?v=socialfi1'
+import {profile} from './profile.js?v=socialfi1'
 
 export const names={'x-agent':'X-Agent',tavi:'Tavi',xerpaai:'XerpaAI',uxlink:'UXLINK'}
 const entities={
  'x-agent':/\bx[\s-]?agent\b|xagentai|e2b|沙箱|sandbox|サンドボックス|行情看板/,
  tavi:/tavi|telegram|mini app|询价|报价|兑换授权|swap quote/,
  xerpaai:/xerpa[\s-]?(?:ai)?|营销|选稿|多模型|marketing|compare drafts|マーケティング/,
- uxlink:/ux[\s-]?link|happy fair|staking|质押|空投|投票权|fdv|代币|上市交易所|ステーキング/
+ uxlink:/ux[\s-]?link|happy fair|social[ -]?fi|社交裂变|社交图谱|社交关系|好友邀请|多链钱包|social graph|friend referrals?|multichain wallet|友人紹介|ソーシャルグラフ|マルチチェーンウォレット|staking|质押|空投|投票权|fdv|代币|上市交易所|ステーキング/
 }
 const routes=[
  ['fde',/(?:^|[^a-z])fde(?![a-z])|forward[ -]deployed|前线部署|前置部署|客户现场工程|顧客先での導入/],
@@ -51,6 +51,8 @@ export async function answer(input,previous={},language=0,signal){
  const text=input.normalize('NFKC').toLowerCase().replace(/[!?？。，、：,.:;！]/g,' ').replace(/\s+/g,' ').trim()
  const lang=locale(text,previous.lang??language)
  const found=Object.keys(entities).filter(key=>entities[key].test(text))
+ // Telegram can refer to the UXLINK community or the Tavi assistant.
+ if(found.includes('uxlink') && found.includes('tavi') && !/tavi|swap quote|询价|报价/.test(text))found.splice(found.indexOf('tavi'),1)
  const rest=found.reduce((value,k)=>value.replace(entities[k],''),text).trim()
  const follow=more.test(rest)
  const context=found.length?found:[...(previous.activeProjects || previous.ids || [])]
@@ -75,6 +77,16 @@ export async function answer(input,previous={},language=0,signal){
  if(!topic && /(?:ai|人工智能) *agent|agent相关|智能体/.test(rest))topic='projects'
  if(!topic && found.length && /做了哪些|具体做|分管|实现了|how did .*build/.test(rest))topic='role'
  if(!topic && found.length && /看看|简单说|详谈|谈谈|聊聊|describe|talk about/.test(rest))topic='overview'
+ const ux=context.length===1 && context[0]==='uxlink'
+ const voting=ux && /投票|计票|快照|スナップショット|\b(vot(?:e|es|ing|ers?)|snapshot)\b/.test(text)
+ const uxInnovation=/创新|解决|社交裂变|产品设计|工夫|独自|仕組み|innovat|solve|approach/.test(text)
+ if(ux && (!topic || ['projects','tech','role','overview','impact','example','leadership'].includes(topic))){
+   if(voting)topic='tech'
+   else if(/规模|多少.*用户|增长数据|成果|实绩|融资|估值|商业价值|fdv|用户数|合作伙伴|実績|登録者|資金調達|results|business value|impact|how many users|metrics|funding/.test(text))topic='impact'
+   else if(/负责|带队|带团队|贡献|做了什么(?!创新)|担当|役割|responsib|his role|what did .* (build|do|lead)/.test(text))topic='role'
+   else if(/创新|解决|如何|怎么|思路|設計|工夫|仕組み|how |innovat|problem|challenge/.test(text))topic='tech'
+   else if(!topic || topic==='example')topic='overview'
+ }
  if(!topic) topic=classify(rest)
  if(!topic && found.length && /做什么|是什么|做啥|介绍|讲讲|说说|何ですか|教えて|what|about|explain|describe/.test(rest))topic='overview'
  if(restricted.test(text)||unsupported.test(text)||!text) topic='unknown'
@@ -101,7 +113,7 @@ export async function answer(input,previous={},language=0,signal){
  }
  if(ids.length) {
    for(const key of ids){
-     facts.push(projects[key][topic][lang])
+     facts.push(projects[key][voting && topic==='tech'?'vote':topic][lang])
      sources.push(key)
    }
    for(const key of ids) {
@@ -111,6 +123,8 @@ export async function answer(input,previous={},language=0,signal){
    if(ids.length===1) {
      const second=routes.find(([key,pattern])=>key!==topic&&['role','tech','impact'].includes(key)&&pattern.test(rest))
      if(second)facts.push(projects[ids[0]][second[0]][lang])
+     if(ux && uxInnovation && topic==='impact' && !second)facts.unshift(projects.uxlink.tech[lang])
+     if(ux && topic==='role' && !second && !/怎么带|如何带|lead the team|manage the team/.test(rest))facts.push(projects.uxlink.impact[lang].split(/。|\. /)[0]+(lang===0?'.':'。'))
      if(topic==='role' && /怎么带|如何带|lead the team|manage the team/.test(rest))addProfile('leadership')
      if(ids[0]==='x-agent')sources.push('demo')
      else sources.push('screen-'+ids[0])
