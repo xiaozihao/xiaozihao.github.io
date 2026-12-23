@@ -54,7 +54,7 @@
     "url": "https://xiaozihao.github.io/"
   },
   "datePublished": "2026-12-22T11:14:58+08:00",
-  "dateModified": "2026-12-23T12:18:00+08:00",
+  "dateModified": "2026-12-23T13:09:32+08:00",
   "image": "https://xiaozihao.github.io/share.jpg",
   "about": {
     "@type": "SoftwareSourceCode",
@@ -71,7 +71,37 @@
     "https://onekey.so/blog/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/",
     "https://github.com/xagentAI/xpense/commit/96f7a27cfaeaa1cd6ffaf3b51d4cc469c7e03206",
     "https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12",
-    "https://xagentai.medium.com/openrouter-is-not-enough-how-xpense-adds-a-settlement-runtime-to-ai-products-5b0487eabc1b"
+    "https://xagentai.medium.com/openrouter-is-not-enough-how-xpense-adds-a-settlement-runtime-to-ai-products-5b0487eabc1b",
+    "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44",
+    "https://zenn.dev/lessthanno/articles/176119b9f67840"
+  ],
+  "mentions": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44",
+      "url": "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44",
+      "headline": "0.1 USDC は何単位？ Web3ウォレットに渡す前に確かめたい bigint の桁数",
+      "description": "Xpense の予算計算は小数点以下18桁です。6桁の USDC に変換するとき、どんな金額で端数が消えるかを試しました。",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-22T13:29:49+09:00",
+      "author": {
+        "@id": "https://xiaozihao.github.io/#zihao-xiao"
+      },
+      "about": {
+        "@id": "https://xiaozihao.github.io/work/xpense/#project",
+        "name": "Xpense"
+      },
+      "sameAs": [
+        "https://zenn.dev/lessthanno/articles/176119b9f67840"
+      ],
+      "publication": {
+        "@type": "PublicationEvent",
+        "startDate": "2026-12-23T14:06:08+09:00",
+        "url": "https://zenn.dev/lessthanno/articles/176119b9f67840",
+        "name": "Zenn"
+      },
+      "name": "0.1 USDC は何単位？ Web3ウォレットに渡す前に確かめたい bigint の桁数"
+    }
   ]
 }</script>
 <script defer src="/portfolio/studio.js?v=eva1"></script>
@@ -91,7 +121,7 @@
 <section><h2>A limit on retries</h2><p>Suppose an agent requests a paid data feed. When the server returns HTTP 402, the app checks the terms through a callback. Without a credential, the caller gets the original 402. With one, the SDK can retry once. If the server asks for payment again, the SDK returns that response and stops.</p></section>
 <section><h2>What if the request creates an order?</h2><p>GET and HEAD are eligible by default. To replay a POST, the caller must opt in and supply an Idempotency-Key so the server can recognize the same operation. The server still needs to honor that key. A timeout alone cannot tell us whether a payment settled.</p></section>
 <section><h2>Code and coverage</h2><div><p>My GitHub commit includes the implementation and design notes. OneKey covers the wider Xpense project and its integration with OKX Wallet.</p>
-<div class="study-links"> <a href="https://github.com/xagentAI/xpense/commit/96f7a27cfaeaa1cd6ffaf3b51d4cc469c7e03206">Budget units · 96f7a27 ↗</a> <a href="https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12" hreflang="en">Medium · Agent payments ↗</a> <a href="https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1">lessthanno · c382908 ↗</a> <a href="https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/docs/adr/0001-safe-http-402-paid-call-loop.md">ADR 0001 ↗</a> <a href="https://onekey.so/blog/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/">OneKey ↗</a></div></div></section>
+<div class="study-links"> <a href="https://github.com/xagentAI/xpense/commit/96f7a27cfaeaa1cd6ffaf3b51d4cc469c7e03206">Budget units · 96f7a27 ↗</a> <a href="https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12" hreflang="en">Medium · Agent payments ↗</a> <a href="https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1">lessthanno · c382908 ↗</a> <a href="https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/docs/adr/0001-safe-http-402-paid-call-loop.md">ADR 0001 ↗</a> <a href="https://onekey.so/blog/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/">OneKey ↗</a></div><div class="study-links wallet-reading"><span>USDC precision · Japanese</span> <a href="https://qiita.com/lessthanno/items/9455bd573e0f3582cf44" hreflang="ja">Qiita · <time datetime="2026-12-22T13:29:49+09:00">2026.12.22</time> ↗</a> <a href="https://zenn.dev/lessthanno/articles/176119b9f67840" hreflang="ja">Zenn · <time datetime="2026-12-23T14:06:08+09:00">2026.12.23</time> ↗</a></div></div></section>
 </article>
 <div class="study-end">
 <a href="/cv/#roles">CV · AI Engineer</a>

@@ -163,8 +163,36 @@ for node in xml:
                 assert medium in card and article in card and 'hreflang="en"' in card, url
     if section == "cv/":
         assert not any("/blog/#" in href for href in links | sources), url
+    # A single Japanese wallet note was published on two platforms. The
+    # translated Medium reading lists stay intact; this is a separate reference.
+    wallet = "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44"
+    mirror = "https://zenn.dev/lessthanno/articles/176119b9f67840"
+    wallet_pages = section in ("", "blog/", "work/xpense/")
+    pair = {wallet, mirror} if wallet_pages else set()
+    if wallet_pages:
+        assert pair <= sources, url
+        for ref in pair:
+            link, = [a for a in page.links if a.get("href") == ref]
+            assert link.get("hreflang") == "ja", url
+        assert 'datetime="2026-12-23T14:06:08+09:00"' in html, url
+        if base == "/ja/" and section == "blog/":
+            collection = d["mainEntity"]["itemListElement"]
+            evidence, = [x["item"] for x in collection if x["url"] in pair]
+            card = html.split('id="usdc-units">', 1)[1].split('</article>', 1)[0]
+            assert all(f'href="{ref}"' in card for ref in pair), url
+        elif base != "/ja/":
+            evidence, = [x for x in d["mentions"] if x.get("url") in pair]
+            card = html.split(' wallet-reading"', 1)[1].split('</div>', 1)[0]
+            assert all(f'href="{ref}"' in card for ref in pair), url
+        else:
+            evidence = None
+        if evidence:
+            assert evidence["url"] == wallet and evidence["sameAs"] == [mirror], url
+            assert evidence["datePublished"] == "2026-12-22T13:29:49+09:00"
+            assert evidence["publication"]["startDate"] == "2026-12-23T14:06:08+09:00"
+            assert evidence["author"]["@id"] == PERSON and evidence["inLanguage"] == "ja"
     if base != "/ja/":
-        assert not any(href.startswith(japanese) for href in links | sources), url
+        assert {h for h in links | sources if h.startswith(japanese)} == pair, url
         if section in ("", "cv/", "blog/", "work/x-agent/", "work/tavi/", "work/xpense/"):
             originals = {href for href in links if href.startswith(medium)}
             assert originals and originals <= sources, url
