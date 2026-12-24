@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xpense · AIエージェントの暗号資産決済とx402｜肖子浩 Zihao Xiao</title>
 <link rel="author" href="https://xiaozihao.github.io/ja/">
-<meta name="description" content="AIエージェント向けのWeb3決済SDK「Xpense」で、HTTP 402を受け取った後の処理を実装しました。支払いの可否はアプリが判断し、SDKがリクエストを再送できる条件と回数を制御します。">
+<meta name="description" content="チームで開発したAIエージェント向けのWeb3決済SDK「Xpense」で、HTTP 402 の処理を実装しました。支払いはアプリが承認し、SDKは決済証明がある場合に限り最大1回だけ再送します。">
 <link rel="canonical" href="https://xiaozihao.github.io/ja/work/xpense/">
 <link rel="alternate" hreflang="en" href="https://xiaozihao.github.io/work/xpense/">
 <link rel="alternate" hreflang="zh-CN" href="https://xiaozihao.github.io/zh/work/xpense/">
@@ -13,13 +13,13 @@
 <link rel="alternate" hreflang="x-default" href="https://xiaozihao.github.io/work/xpense/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Xpense · AIエージェントの暗号資産決済とx402｜肖子浩 Zihao Xiao">
-<meta property="og:description" content="AIエージェント向けのWeb3決済SDK「Xpense」で、HTTP 402を受け取った後の処理を実装しました。支払いの可否はアプリが判断し、SDKがリクエストを再送できる条件と回数を制御します。">
+<meta property="og:description" content="チームで開発したAIエージェント向けのWeb3決済SDK「Xpense」で、HTTP 402 の処理を実装しました。支払いはアプリが承認し、SDKは決済証明がある場合に限り最大1回だけ再送します。">
 <meta property="og:url" content="https://xiaozihao.github.io/ja/work/xpense/">
 <meta property="og:image" content="https://xiaozihao.github.io/share.jpg">
 <meta property="og:image:alt" content="Zihao Xiao · 肖子浩">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Xpense · AIエージェントの暗号資産決済とx402｜肖子浩 Zihao Xiao">
-<meta name="twitter:description" content="AIエージェント向けのWeb3決済SDK「Xpense」で、HTTP 402を受け取った後の処理を実装しました。支払いの可否はアプリが判断し、SDKがリクエストを再送できる条件と回数を制御します。">
+<meta name="twitter:description" content="チームで開発したAIエージェント向けのWeb3決済SDK「Xpense」で、HTTP 402 の処理を実装しました。支払いはアプリが承認し、SDKは決済証明がある場合に限り最大1回だけ再送します。">
 <meta name="twitter:image" content="https://xiaozihao.github.io/share.jpg">
 <link rel="icon" href="/assets/avatar.jpg">
 <link rel="stylesheet" href="/site.css?v=eva1">
@@ -30,7 +30,7 @@
   "@id": "https://xiaozihao.github.io/ja/work/xpense/#article",
   "name": "Xpense · AIエージェントの暗号資産決済とx402｜肖子浩 Zihao Xiao",
   "headline": "ツールが決済を要求。再送は何回まで？",
-  "description": "AIエージェント向けのWeb3決済SDK「Xpense」で、HTTP 402を受け取った後の処理を実装しました。支払いの可否はアプリが判断し、SDKがリクエストを再送できる条件と回数を制御します。",
+  "description": "チームで開発したAIエージェント向けのWeb3決済SDK「Xpense」で、HTTP 402 の処理を実装しました。支払いはアプリが承認し、SDKは決済証明がある場合に限り最大1回だけ再送します。",
   "url": "https://xiaozihao.github.io/ja/work/xpense/",
   "inLanguage": "ja",
   "author": {
@@ -54,7 +54,7 @@
     "url": "https://xiaozihao.github.io/"
   },
   "datePublished": "2026-12-22T11:14:58+08:00",
-  "dateModified": "2026-12-23T13:09:32+08:00",
+  "dateModified": "2026-12-24T10:05:59+08:00",
   "image": "https://xiaozihao.github.io/share.jpg",
   "about": {
     "@type": "SoftwareSourceCode",
@@ -84,7 +84,7 @@
 <div class="study-intro">
 <div class="study-copy">
 <a class="study-mark" href="/ja/#work">Xpense · x402</a>
-<h1>ツールが決済を要求。<em>再送は何回まで？</em></h1><p>AIエージェント向けのWeb3決済SDK「Xpense」で、HTTP 402を受け取った後の処理を実装しました。支払いの可否はアプリが判断し、SDKがリクエストを再送できる条件と回数を制御します。</p>
+<h1>ツールが決済を要求。<em>再送は何回まで？</em></h1><p>チームで開発したAIエージェント向けのWeb3決済SDK「Xpense」で、HTTP 402 の処理を実装しました。支払いはアプリが承認し、SDKは決済証明がある場合に限り最大1回だけ再送します。</p>
 <a class="study-author" href="/ja/#results"><img src="/assets/avatar.jpg" alt="" width="42" height="42"><span>Zihao Xiao (Haozi) · 肖子浩<small>AI Agent Tech Lead</small></span></a>
 </div>
 <dl class="payment-flow"><div><dt>402</dt><dd>ツールが支払いを要求</dd></div><div><dt>0</dt><dd>決済証明がない場合の再送回数</dd></div><div><dt>1</dt><dd>決済証明があっても再送は1回まで</dd></div></dl>
@@ -96,7 +96,7 @@
 </article>
 <div class="study-end">
 <a href="/ja/#hire">採用・開発のご相談 →</a>
-<a href="/ja/cv/#roles">職務経歴書 · AIエンジニア</a>
+<a href="/ja/cv/#roles">職務経歴書 · Web3エンジニア</a>
 <a href="/ja/blog/">開発ノート →</a>
 <a href="/ja/work/tavi/">Tavi · ウォレット連携 →</a>
 </div>

@@ -8,6 +8,7 @@ import json
 import re
 import subprocess
 from datetime import date, datetime
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import HTTPRedirectHandler, build_opener
@@ -21,6 +22,12 @@ SERVICES = ("services/fde/", "services/seo-geo/")
 SECTIONS = ("", "cv/", "blog/") + CASES + SERVICES
 EXPECTED = {HOST + prefix + page for prefix in LANGS.values() for page in SECTIONS}
 PERSON = HOST + "#zihao-xiao"
+XPENSE_COMMIT = "https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1"
+ROLE_LABELS = {
+    "en": ("AI Engineer", "AI Agent Engineer", "AI Product Engineer", "Web3 Engineer"),
+    "zh-CN": ("AI 工程师", "AI Agent 工程师", "AI 产品工程师", "Web3 工程师"),
+    "ja": ("AIエンジニア", "AIエージェントエンジニア", "AIプロダクトエンジニア", "Web3エンジニア"),
+}
 
 
 class Page(HTMLParser):
@@ -28,6 +35,7 @@ class Page(HTMLParser):
         super().__init__()
         self.links = []
         self.meta = {}
+        self.anchor = None
         self.feed(source)
         self.graph = json.loads(re.search(
             r'<script type="application/ld\+json">(.*?)</script>', source, re.S
@@ -37,8 +45,19 @@ class Page(HTMLParser):
         a = dict(attrs)
         if tag in ("a", "link"):
             self.links.append(a)
+        if tag == "a":
+            self.anchor = a
+            self.anchor["text"] = ""
         if tag == "meta":
             self.meta[a.get("name") or a.get("property")] = a.get("content", "")
+
+    def handle_data(self, data):
+        if self.anchor is not None:
+            self.anchor["text"] += data
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.anchor = None
 
 
 def timestamp(value):
@@ -109,7 +128,11 @@ for node in xml:
     html = Path(path + "index.html").read_text()
     page = Page(html)
     d = page.graph
-    assert "noindex" not in page.meta.get("robots", "").lower()
+    title, = re.findall(r"<title>(.*?)</title>", html, re.S)
+    assert unescape(title) == d["name"], url
+    for key in ("robots", "googlebot"):
+        directives = page.meta.get(key, "").lower().replace(" ", "").split(",")
+        assert not {"noindex", "none", "nosnippet", "max-snippet:0"}.intersection(directives), url
     assert d["url"] == url
     updated = timestamp(d["dateModified"])
     assert updated.date() <= modified, url
@@ -269,6 +292,12 @@ for node in xml:
         assert {a["hreflang"]: HOST + a["href"][1:] for a in page.links
                 if "hreflang" in a and not a.get("rel") and a["href"].startswith("/")} == {k: v for k,v in expected.items() if k != "x-default"}, url
         assert base + "cv/#roles" in destinations and base + "#results" in destinations
+        if section == "work/xpense/":
+            assert d["about"]["contributor"]["@id"] == PERSON and "author" not in d["about"], url
+            assert XPENSE_COMMIT in d["citation"], url
+            label = ROLE_LABELS[d["inLanguage"]][-1]
+            assert any(a.get("href") == base + "cv/#roles" and label in a["text"]
+                       for a in page.links), url
         if section == "work/morning-tab/":
             assert 'id="tests"' in html and 'npm run check' in html
             revision = re.search(r'git checkout --detach ([a-f0-9]{40})', html)[1]
@@ -284,16 +313,34 @@ for node in xml:
             if project.get("name") == "Xpense":
                 assert project["contributor"]["@id"] == PERSON and "author" not in project
         assert "https://cryptorank.io/persons/zihao-xiao" in destinations
-        anchors = [a["href"] for a in page.links if a.get("class") == "role-case"]
-        assert anchors == ["#xerpaai", "#x-agent", "#tavi"], url
-        for anchor in anchors:
+        assert d["@type"] == "ProfilePage" and person["@type"] == "Person", url
+        assert d["name"].startswith(("Zihao Xiao", "肖子浩")), url
+        if section:
+            assert {"en": "CV", "zh-CN": "简历", "ja": "職務経歴書"}[d["inLanguage"]] in title, url
+            assert 'id="roles"' in html and XPENSE_COMMIT in sources, url
+        else:
+            assert all(p in title for p in ("X-Agent", "Tavi")), url
+            intro = html.split('<ul class="contributions">', 1)[1].split('</ul>', 1)[0]
+            assert re.findall(r'<a href="([^"]+)">', intro) == [
+                base + f"work/{project}/" for project in ("x-agent", "tavi", "xpense")
+            ], url
+            assert 'class="mobile-work" href="#projects"' in html, url
+            assert html.count('class="screen-purpose"') == 4, url
+        anchors = [(a["href"], a["text"].strip()) for a in page.links
+                   if "role-case" in a.get("class", "").split()]
+        expected_roles = zip(("#xerpaai", "#x-agent", "#tavi", "#xpense"), ROLE_LABELS[d["inLanguage"]])
+        assert anchors == list(expected_roles), url
+        for anchor, _ in anchors:
             assert html.count(f'id="{anchor[1:]}"') == 1, (url, anchor)
+        end = "</section>" if section else "</article>"
+        evidence = html.split('id="xpense"', 1)[1].split(end, 1)[0]
+        assert all(term in evidence for term in ("Xpense", "x402", XPENSE_COMMIT, f'href="{base}work/xpense/"')), url
     if not section:
         refs = {l["href"] for l in page.links if l.get("class") == "code-proof"}
         assert len(refs) == 4 and all(re.search(r"/commit/[0-9a-f]{40}$", r) for r in refs)
         assert refs == {e["hasPart"][0]["url"] for e in d["mentions"] if "hasPart" in e}
         assert "Zihao Xiao (Haozi) · 肖子浩" in html.split("<body")[1]
 assert len(titles) == len(EXPECTED)
-print("PASS two sitemaps, crawlers, localized metadata, identity and code links")
+print("PASS two sitemaps, crawlers, localized metadata, identity, role links and code evidence")
 if options.live:
     check_live()

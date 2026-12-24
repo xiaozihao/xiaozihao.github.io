@@ -1,6 +1,6 @@
 import {classify,resolveTopic} from './intent.js?v=lead'
 import projects from './projects.js?v=socialfi1'
-import {profile} from './profile.js?v=socialfi1'
+import {profile} from './profile.js?v=roles24'
 
 export const names={'x-agent':'X-Agent',tavi:'Tavi',xerpaai:'XerpaAI',uxlink:'UXLINK'}
 const entities={
@@ -10,6 +10,8 @@ const entities={
  uxlink:/ux[\s-]?link|happy fair|social[ -]?fi|社交裂变|社交图谱|社交关系|好友邀请|多链钱包|social graph|friend referrals?|multichain wallet|友人紹介|ソーシャルグラフ|マルチチェーンウォレット|staking|质押|空投|投票权|fdv|代币|上市交易所|ステーキング/
 }
 const routes=[
+ ['aiEngineer',/^ai\s*(?:engineer|工程师|エンジニア)$/],
+ ['agentEngineer',/^ai\s*(?:agent\s*(?:engineer|(?:开发\s*)?工程师)|智能体\s*(?:开发\s*)?工程师|エージェント\s*(?:開発\s*)?エンジニア)$/],
  ['fde',/(?:^|[^a-z])fde(?![a-z])|forward[ -]deployed|前线部署|前置部署|客户现场工程|顧客先での導入/],
  ['growth',/(?:^|[^a-z])(?:seo|geo)(?![a-z])|generative engine optimization|ai search visibility|生成式引擎优化|搜索增长|生成ai検索|生成 ai 検索|検索流入/],
  ['hire',/为什么.*(录用|雇|招|聘|用他|选他|值得面试)|招他|雇他|聘用他|录用他|值得.*(招|聘)|why.*(hir|recruit|choose (him|zihao)|bring .*on board)|should .*hire|採用.*(理由|メリット|すべき|価値)|なぜ.*(採用|雇)|雇う.*理由/],
@@ -44,6 +46,8 @@ const unique=items=>[...new Set(items)]
 
 function locale(text,last) {
   if(/[ぁ-んァ-ヶ]/.test(text))return 2
+  if(text.endsWith('工程师'))return 1
+  if(/^(?:ai(?: agent)?|web3) engineer$/.test(text))return 0
   if(/[\p{Script=Han}]/u.test(text))return last===2 && !/[吗么这团队个术简带的他你资多少学请问怎们业作发说]/.test(text)?2:1
   return /\b(the|and|what|why|who|did|does|show|hello|hi|how|tell|his|team|skills|can|is|compare|where|projects|leadership|which|give|explain|work|experience|funding|your|resume)\b/.test(text)?0:last
 }
@@ -57,6 +61,8 @@ export async function answer(input,previous={},language=0,signal){
  const follow=more.test(rest)
  const context=found.length?found:[...(previous.activeProjects || previous.ids || [])]
  let topic=routes.find(([,pattern])=>pattern.test(rest))?.[0]
+ // An explicit project takes precedence over the example for a job title.
+ if(found.length && (topic==='aiEngineer'||topic==='agentEngineer'))topic='role'
  if(!['fde','growth'].includes(topic) && /数据分析|关键词监控|内容排名|data analys[ie]s|(?:product|growth|content|marketing|data) analytics|データ分析/.test(text) && (!found.length || found[0]==='xerpaai')){
    context.splice(0,context.length,'xerpaai')
    topic='role'
@@ -143,7 +149,8 @@ export async function answer(input,previous={},language=0,signal){
    if(topic==='years'||topic==='tools')sources.push('cv','resume')
    if(topic==='skills')sources.push('x-agent','work')
    if(topic==='example')sources.push('paymentCase','xpense')
-   if(topic==='web3')sources.push('tavi','paymentCase')
+   if(topic==='web3')sources.push('tavi','paymentCase','taviCase')
+   if(topic==='aiEngineer'||topic==='agentEngineer')sources.push('cv')
    if(topic==='intro'||topic==='fit'||topic==='contact')sources.push('resume')
    if(topic==='contact'||topic==='unknown')sources.push('mail')
    if(topic==='writing')sources.push('xpense')
@@ -154,7 +161,8 @@ export async function answer(input,previous={},language=0,signal){
    if(topic==='leadership'&&/技术能力|技术栈|前端|technical skills|tech stack/.test(rest))addProfile('skills')
  }
  // A question about the team does not end a conversation about one product.
- const activeProjects = topic==='tools' ? ['x-agent'] : ids.length ? ids :
+ const activeProjects = topic==='aiEngineer' ? ['xerpaai'] :
+   topic==='tools'||topic==='agentEngineer' ? ['x-agent'] : ids.length ? ids :
    ['leadership','skills','unknown'].includes(topic) ? (previous.activeProjects || previous.ids || []) : []
  return {lang,topic,activeProjects,ids:topic==='unknown'?(previous.ids||[]):topic==='tools'?['x-agent']:ids,facts,sources:unique(sources)}
 }

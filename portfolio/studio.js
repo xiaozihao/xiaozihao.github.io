@@ -256,6 +256,31 @@ if (viewer?.showModal) {
       buttons.forEach((button,i) => button.addEventListener('click', () => select(i)))
       select(Math.max(0, buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true')))
     }
+    const strip = container.querySelector('.screens')
+    if (strip && shots.length > 1 && buttons.length === shots.length) {
+      let origin, suppressUntil = 0
+      strip.addEventListener('touchstart', event => {
+        origin = event.touches.length === 1 && matchMedia('(max-width:740px)').matches ? event.touches[0] : null
+        suppressUntil = 0
+      }, { passive: true })
+      strip.addEventListener('touchcancel', () => { origin = null })
+      strip.addEventListener('touchend', event => {
+        if (!origin || event.touches.length) return
+        const dx = event.changedTouches[0].clientX - origin.clientX
+        const dy = event.changedTouches[0].clientY - origin.clientY
+        origin = null
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+        const index = shots.findIndex(shot => !shot.hidden)
+        select((index + shots.length - Math.sign(dx)) % shots.length)
+        suppressUntil = performance.now() + 400
+      }, { passive: true })
+      strip.addEventListener('click', event => {
+        if (event.detail && performance.now() < suppressUntil) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+      }, true)
+    }
     shots.forEach((shot, index) => shot.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       event.preventDefault()
@@ -353,7 +378,7 @@ if(desk) {
     picker.append(button)
     return button
   })
-  desk.querySelector('.film').after(picker)
+  desk.querySelector('.film').before(picker)
   let activeGallery
   function chooseGallery(gallery){
     activeGallery=gallery
@@ -512,7 +537,7 @@ function setupCompositor(){
       {opacity:.22,translate:'0 '+distance+'px'}, {opacity:1,translate:'0 0'}
     ],{duration:ms,delay:wait,fill:'backwards',easing:'cubic-bezier(.18,.76,.24,1)'}))
     const feature=node.matches('h2,h3,.lead')
-    if(feature&&!tracing){
+    if(feature&&!tracing&&!compact.matches){
       const lineHeight=parseFloat(getComputedStyle(node).lineHeight)||rect.height
       const rows=limit(Math.round(rect.height/lineHeight),1,5)
       const duration=limit(node.innerText.length*13,380,780)

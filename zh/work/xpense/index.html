@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xpense · AI Agent 的 x402 加密货币支付｜肖子浩</title>
 <link rel="author" href="https://xiaozihao.github.io/zh/">
-<meta name="description" content="我在团队的 Web3 支付 SDK Xpense 里实现了 HTTP 402 处理流程。工具可以提出收费要求，应用决定是否授权，SDK 控制能不能重发请求、能重发几次。">
+<meta name="description" content="我在团队的 Web3 支付 SDK Xpense 中实现了 AI Agent 调用付费工具时的 HTTP 402 处理流程。应用决定是否授权付款，SDK 只有拿到支付凭证后才能重试，且最多重试一次。">
 <link rel="canonical" href="https://xiaozihao.github.io/zh/work/xpense/">
 <link rel="alternate" hreflang="en" href="https://xiaozihao.github.io/work/xpense/">
 <link rel="alternate" hreflang="zh-CN" href="https://xiaozihao.github.io/zh/work/xpense/">
@@ -13,13 +13,13 @@
 <link rel="alternate" hreflang="x-default" href="https://xiaozihao.github.io/work/xpense/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Xpense · AI Agent 的 x402 加密货币支付｜肖子浩">
-<meta property="og:description" content="我在团队的 Web3 支付 SDK Xpense 里实现了 HTTP 402 处理流程。工具可以提出收费要求，应用决定是否授权，SDK 控制能不能重发请求、能重发几次。">
+<meta property="og:description" content="我在团队的 Web3 支付 SDK Xpense 中实现了 AI Agent 调用付费工具时的 HTTP 402 处理流程。应用决定是否授权付款，SDK 只有拿到支付凭证后才能重试，且最多重试一次。">
 <meta property="og:url" content="https://xiaozihao.github.io/zh/work/xpense/">
 <meta property="og:image" content="https://xiaozihao.github.io/share.jpg">
 <meta property="og:image:alt" content="Zihao Xiao · 肖子浩">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Xpense · AI Agent 的 x402 加密货币支付｜肖子浩">
-<meta name="twitter:description" content="我在团队的 Web3 支付 SDK Xpense 里实现了 HTTP 402 处理流程。工具可以提出收费要求，应用决定是否授权，SDK 控制能不能重发请求、能重发几次。">
+<meta name="twitter:description" content="我在团队的 Web3 支付 SDK Xpense 中实现了 AI Agent 调用付费工具时的 HTTP 402 处理流程。应用决定是否授权付款，SDK 只有拿到支付凭证后才能重试，且最多重试一次。">
 <meta name="twitter:image" content="https://xiaozihao.github.io/share.jpg">
 <link rel="icon" href="/assets/avatar.jpg">
 <link rel="stylesheet" href="/site.css?v=eva1">
@@ -30,7 +30,7 @@
   "@id": "https://xiaozihao.github.io/zh/work/xpense/#article",
   "name": "Xpense · AI Agent 的 x402 加密货币支付｜肖子浩",
   "headline": "工具要求付费，Agent 能再试吗？",
-  "description": "我在团队的 Web3 支付 SDK Xpense 里实现了 HTTP 402 处理流程。工具可以提出收费要求，应用决定是否授权，SDK 控制能不能重发请求、能重发几次。",
+  "description": "我在团队的 Web3 支付 SDK Xpense 中实现了 AI Agent 调用付费工具时的 HTTP 402 处理流程。应用决定是否授权付款，SDK 只有拿到支付凭证后才能重试，且最多重试一次。",
   "url": "https://xiaozihao.github.io/zh/work/xpense/",
   "inLanguage": "zh-CN",
   "author": {
@@ -54,7 +54,7 @@
     "url": "https://xiaozihao.github.io/"
   },
   "datePublished": "2026-12-22T11:14:58+08:00",
-  "dateModified": "2026-12-23T13:09:32+08:00",
+  "dateModified": "2026-12-24T10:05:59+08:00",
   "image": "https://xiaozihao.github.io/share.jpg",
   "about": {
     "@type": "SoftwareSourceCode",
@@ -113,7 +113,7 @@
 <div class="study-intro">
 <div class="study-copy">
 <a class="study-mark" href="/zh/#work">Xpense · x402</a>
-<h1>工具要求付费，<em>Agent 能再试吗？</em></h1><p>我在团队的 Web3 支付 SDK Xpense 里实现了 HTTP 402 处理流程。工具可以提出收费要求，应用决定是否授权，SDK 控制能不能重发请求、能重发几次。</p>
+<h1>工具要求付费，<em>Agent 能再试吗？</em></h1><p>我在团队的 Web3 支付 SDK Xpense 中实现了 AI Agent 调用付费工具时的 HTTP 402 处理流程。应用决定是否授权付款，SDK 只有拿到支付凭证后才能重试，且最多重试一次。</p>
 <a class="study-author" href="/zh/#results"><img src="/assets/avatar.jpg" alt="" width="42" height="42"><span>Zihao Xiao (Haozi) · 肖子浩<small>AI Agent Tech Lead</small></span></a>
 </div>
 <dl class="payment-flow"><div><dt>402</dt><dd>工具要求付款</dd></div><div><dt>0</dt><dd>没有凭证时的重试次数</dd></div><div><dt>1</dt><dd>有凭证时最多重试一次</dd></div></dl>
@@ -124,7 +124,7 @@
 <div class="study-links"> <a href="https://github.com/xagentAI/xpense/commit/96f7a27cfaeaa1cd6ffaf3b51d4cc469c7e03206">预算金额换算 · 96f7a27 ↗</a> <a href="https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12" hreflang="en">Medium · 支付授权 ↗</a> <a href="https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1">lessthanno · c382908 ↗</a> <a href="https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/docs/adr/0001-safe-http-402-paid-call-loop.md">ADR 0001 ↗</a> <a href="https://onekey.so/blog/zh-CN/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/">OneKey ↗</a></div><div class="study-links wallet-reading"><span>USDC 精度换算 · 日文</span> <a href="https://qiita.com/lessthanno/items/9455bd573e0f3582cf44" hreflang="ja">Qiita · <time datetime="2026-12-22T13:29:49+09:00">2026.12.22</time> ↗</a> <a href="https://zenn.dev/lessthanno/articles/176119b9f67840" hreflang="ja">Zenn · <time datetime="2026-12-23T14:06:08+09:00">2026.12.23</time> ↗</a></div></div></section>
 </article>
 <div class="study-end">
-<a href="/zh/cv/#roles">简历 · AI 工程师</a>
+<a href="/zh/cv/#roles">简历 · Web3 工程师</a>
 <a href="https://xagentai.medium.com/openrouter-is-not-enough-how-xpense-adds-a-settlement-runtime-to-ai-products-5b0487eabc1b" hreflang="en">Medium · Xpense 结算 ↗</a>
 <a href="/zh/work/tavi/">Tavi · 钱包授权 →</a>
 </div>

@@ -34,11 +34,39 @@ for (const [lang,question] of ['What business value does he bring?', '他能带�
  assert.match(facts[0], [/reader feedback/,/读者反馈/,/読者の反応/][lang])
  assert.match(facts[0], /X-Agent/)
 }
+for(const [lang,queries] of [
+ ['AI engineer?', 'AI Agent Engineer', 'Web3 engineer'],
+ ['AI 工程师', 'AI Agent 工程师', 'Web3 工程师'],
+ ['AIエンジニア', 'AIエージェント開発エンジニア', 'Web3エンジニア']
+].entries()){
+ const previous=await check('Tavi','overview',undefined,lang)
+ const ai=await check(queries[0],'aiEngineer',previous,lang)
+ assert.equal(ai.lang,lang)
+ assert.deepEqual(ai.activeProjects,['xerpaai'])
+ assert.match(ai.facts[0],/XerpaAI.*(models|多个模型|複数のモデル)/)
+ assert.ok(ai.sources.includes('xerpaai'))
+ const agent=await check(queries[1],'agentEngineer',ai,lang)
+ assert.match(agent.facts[0],/X-Agent.*E2B/)
+ assert.deepEqual(agent.activeProjects,['x-agent'])
+ assert.ok(agent.sources.includes('xagentCase'))
+ const web3=await check(queries[2],'web3',agent,lang)
+ assert.match(web3.facts[0],/Tavi.*Xpense.*(once|一次|1回)/)
+ assert.ok(web3.sources.includes('paymentCase') && web3.sources.includes('taviCase'))
+}
+for(const text of ['AI Agent 开发工程师','AI智能体工程师','AIエージェントエンジニア','AI エージェント開発エンジニア']){
+ await check(text,'agentEngineer')
+}
+assert.equal((await check('AI 工程师','aiEngineer',{lang:2})).lang,1)
+assert.equal((await check('AI Agent Engineer','agentEngineer',{lang:1})).lang,0)
+assert.deepEqual((await check('Tavi AI 工程师','role')).ids,['tavi'])
+await check('AI 工程师的薪资是多少？','unknown')
+console.log('PASS short role queries, project evidence and private follow-ups')
+
 for (const [lang,title] of ['AI Agent Tech Lead', 'AI Agent 技术负责人', 'AIエージェント開発テックリード'].entries()){
  const intro=await check(['Who is Zihao?', '肖子浩是谁？', '自己紹介をお願いします'][lang], 'intro', undefined, lang)
  const fit=await check(['What role is he looking for?', '他想找什么职位？', '希望職種は？'][lang], 'fit', intro, lang)
  assert(intro.facts[0].includes(title) && fit.facts[0].includes(title))
- const roles = [["AI Engineer", "AI Agent Engineer", "AI Product Engineer"], ["AI 工程师", "AI Agent 工程师", "AI 产品工程师"], ["AIエンジニア", "AIエージェントエンジニア", "AIプロダクトエンジニア"]][lang]
+ const roles = [["AI Engineer", "AI Agent Engineer", "AI Product Engineer", "Web3 Engineer"], ["AI 工程师", "AI Agent 工程师", "AI 产品工程师", "Web3 工程师"], ["AIエンジニア", "AIエージェント開発エンジニア", "AIプロダクトエンジニア", "Web3エンジニア"]][lang]
  for(const role of roles) assert(fit.facts[0].includes(role), role)
  assert.match(intro.facts[0], /Tech Lead/)
  const previous=await check('X-Agent','overview',undefined,lang)
