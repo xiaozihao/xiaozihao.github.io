@@ -95,14 +95,14 @@
 #tape .cinema-page .film-drive{
  background:transparent;box-shadow:none;border:none;border-radius:0;
  display:grid;grid-template-columns:1fr;gap:.8cqw;height:auto;
- padding:0 0 .6cqw;align-items:stretch;counter-reset:slot
+ padding:0 0 .6cqw;align-items:stretch
 }
 #tape .cinema-page .film-drive button{
- counter-increment:slot;display:flex;align-items:center;gap:1.1cqw;min-height:4.5cqw;
+ display:flex;align-items:center;gap:1.1cqw;min-height:4.5cqw;
  padding:0 1cqw;background:#473786;color:#fff;font-weight:700;font-size:clamp(13px,1.8cqw,18px);
  border:2px solid #382d74;border-radius:.85cqw;box-shadow:0 .22cqw #33285c
 }
-#tape .cinema-page .film-drive button:before{content:counter(slot,decimal-leading-zero);opacity:.75;font:800 .8em/1 var(--mono)}
+#tape .cinema-page .film-drive button:before{display:none}
 #tape .cinema-page .film-drive button[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--ink)}
 #tape .cinema-page .film-drive.gallery-grid{grid-template-columns:repeat(3,1fr)}
 #tape .cinema-page .film-drive.gallery-grid button{justify-content:center;aspect-ratio:1;font-family:var(--mono)}
@@ -136,3 +136,39 @@
  #tape :is(.listen,.cinema-page) :is(.do,.film-caption a,.za-btn):hover{filter:brightness(1.05)}
 }
 #tape :is(.listen,.cinema-page) :is(.return-home,.close,.do,.wc-prompt,.za-btn,.film-keys button,.film-tools button,.film-caption a):active{transform:translateY(2px);box-shadow:none}
+
+#tape .extra .banner-head{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ background:linear-gradient(90deg,#142154a3,transparent 82%),#167fc0 url('./coast.png') center 74%/cover;
+ border:2px solid var(--ink);box-shadow:0 3px #302b54;border-radius:12px;
+ color:#fffde9;text-shadow:0 2px #1b163b,2px 0 #1b163b,-2px 0 #1b163b,0 -2px #1b163b,0 5px #1b163b;
+ padding:18px 20px 23px;margin:0 0 24px;min-height:115px;font-weight:900;line-height:1.22
+}
+#tape .extra .za-intro.banner-head{justify-content:start}
+#tape .extra .banner-head p{color:white;text-shadow:0 1px 3px #111132}
+#tape .extra .banner-head h2:before,#tape .extra .banner-head:before{display:none}
+#tape .extra .banner-head canvas{width:76px;height:72px;flex:none;align-self:flex-end;margin-bottom:-10px;image-rendering:pixelated}
+#tape .extra .reader-art{width:22px;height:22px;image-rendering:pixelated;vertical-align:middle;margin-right:8px}
+#tape .extra p{color:#434261;margin-top:16px}
+#tape .extra .za-address{border-block:2px dashed #ccc6e0;padding-block:19px;margin-bottom:12px}
+#tape .extra .za-repo img{border:2px solid var(--ink);box-shadow:0 3px #7566aa}
+#tape .cinema-page .film-drive button canvas,.gallery-play canvas{width:5.3cqw;height:3.3cqw;object-fit:cover;image-rendering:pixelated;border-radius:.4cqw;box-shadow:0 0 0 1px #13132a}
+#tape .cinema-page .film-drive button .reader-art{object-fit:contain;box-shadow:none}
+#tape .cinema-page .film-drive.gallery-grid button{overflow:hidden;padding:0;position:relative}
+#tape .cinema-page .film-drive.gallery-grid button img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+#tape .cinema-page .film-drive.gallery-grid [aria-pressed=true] img{border:.42cqw solid #ffde51}
+.gallery-actions{display:flex;gap:13px;flex-wrap:wrap}
+#tape .cinema-page .film-caption .gallery-play{background:#fffdf4}
+#tape .gallery-play canvas{width:42px;height:26px;border-radius:4px}
+@container (max-width:630px){
+ #tape .cinema-page .film-caption .gallery-actions{grid-column:1/-1;grid-row:3;gap:8px}
+ #tape .cinema-page .film-caption p{grid-row:2}
+ #tape .cinema-page .film-caption a{font-size:14px;padding:6px 10px}
+}
+@media(max-width:570px){
+ #tape .extra .banner-head{min-height:98px;gap:10px;padding:18px 10px;font-size:22px}
+ #tape .extra .banner-head canvas{width:57px;height:54px}
+ #tape .extra .banner-head .za-intro h2{font-size:20px}
+ #tape .extra .za-address{font-size:14px}
+ #tape .extra .za-address .reader-art{margin-right:0}
+}

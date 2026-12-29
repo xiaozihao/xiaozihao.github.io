@@ -1,3 +1,4 @@
+import {illustrate} from "./reader-art.js?v=projects3"
 import {drawHero} from './hero.js'
 
 const one=selector=>document.querySelector(selector)
@@ -31,7 +32,7 @@ drawHero(avatar.getContext('2d'),19,35,.3,'win')
 const close=panel.querySelector('button')
 close.append(t('Back','返回','戻る'))
 const entries=[
- ['',t('Game console','掌机首页','ゲーム機')],
+ ['',t('Portfolio','作品集首页','ポートフォリオ')],
  ['#media',t('Projects','项目','作品')],
  ['cv/',t('Résumé','个人简历','職務経歴書')],
  ['blog/',t('Writing','技术文章','技術記事')],
@@ -117,3 +118,14 @@ if(chat){
  clean()
  new MutationObserver(clean).observe(chat,{childList:true,subtree:true})
 }
+
+illustrate(home,t)
+// Only the screen stylesheet includes the console presentation.
+const print=matchMedia('print')
+function setPrint(){
+ for(const el of document.querySelectorAll('.reader-art,.reader-hero,.reader-play,.quest-select,.paper-title canvas')){
+  el.hidden=print.matches
+ }
+}
+print.addEventListener('change',setPrint)
+setPrint()

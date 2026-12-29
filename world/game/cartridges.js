@@ -21,7 +21,7 @@ export function rack(el,tracks,{hit,change,pause}){
  const list=tracks[0].parentElement
  const prompt=document.createElement('span')
  prompt.className='q-hint'
- prompt.textContent=t('Drag a cartridge into the console or tap to insert','把游戏卡拖进掌机，或轻点插卡','本体にドラッグ、またはタップして挿入')
+ prompt.textContent=t('Tap or drag a cartridge to see the project','点击或拖入卡带，查看项目介绍','カートリッジをタップまたはドラッグして実績を見る')
  list.before(prompt)
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  let loaded=-1,flight=null,drag=null,version=0

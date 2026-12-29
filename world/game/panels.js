@@ -1,9 +1,38 @@
-import {names} from '../shared/copy.js'
+import {drawHero} from './hero.js'
+import {paintLabel} from './label.js'
+import {icon} from './reader-art.js?v=projects3'
+import {names,t,base} from '../shared/copy.js'
 
 const root=document.getElementById('tape')
 const sections='.cinema-page,dialog.listen'
 const labels=['X-Agent','Tavi','XerpaAI','UXLINK','Xpense']
-const number=n=>String(n).padStart(2,'0')
+const number=n=>String(n)
+const shots=['/assets/portrait.webp','/world/classic/scrap.webp','/portfolio/studio.webp','/world/classic/film.webp','/world/classic/desk-scene.webp','/portfolio/models.webp','/portfolio/discover.webp','/portfolio/tavi.webp','/portfolio/morning.webp']
+const carts=['x-agent','tavi','xpense']
+function stamp(i){
+ const image=document.createElement('canvas')
+ image.width=96;image.height=56;image.setAttribute('aria-hidden','true')
+ paintLabel(image,i)
+ return image
+}
+function styleExtra(panel){
+ const page=panel.querySelector('.extra')
+ if(!page||page.dataset.styled)return
+ page.dataset.styled='1'
+ const head=page.querySelector('.za-head h2,.za-intro')
+ if(head){
+  head.classList.add('banner-head')
+  if(!head.matches('.za-intro')){
+   const sprite=document.createElement('canvas')
+   sprite.width=38;sprite.height=36
+   sprite.setAttribute('aria-hidden','true')
+   drawHero(sprite.getContext('2d'),19,34,.5,'win')
+   head.append(sprite)
+  }
+ }
+ for(const title of page.querySelectorAll('h3'))title.prepend(icon(page.classList.contains('za-lab')?'bolt':'flag'))
+ page.querySelector('.za-address a svg')?.replaceWith(icon('letter'))
+}
 
 // The gallery owns history, swipe handling and zoom. Its slide event updates
 // the caption, so all selection controls follow one source of truth.
@@ -21,7 +50,14 @@ function gallery(panel){
   for(let i=0;i<size;i++){
    const key=document.createElement('button')
    key.type='button'
-   key.textContent=photos?number(i+1):labels[i]
+   if(photos){
+    const img=new Image()
+    img.alt='';img.src=shots[i];key.append(img)
+    key.ariaLabel=t('Photo ','照片 ','写真 ')+number(i+1)
+   }else{
+    const pic=[0,1,-1,-1,2][i]
+    key.append(pic<0?icon(i===2?'bolt':'shield'):stamp(pic),labels[i])
+   }
    key.onclick=()=>{
     const distance=i-Number(drive.dataset.current)
     const direction=distance>0?1:-1
@@ -48,10 +84,23 @@ function gallery(panel){
   mark.querySelector('strong').textContent=number(index+1)+' / '+number(size)
   Array.from(drive.children).forEach((key,i)=>key.setAttribute('aria-pressed',String(index===i)))
  }
+ const idInRack=[0,1,-1,-1,2][index]
+ const info=panel.querySelector('.film-caption')
+ if(!photos&&idInRack>=0&&!info.querySelector('.gallery-play')){
+  const row=document.createElement('div')
+  row.className='gallery-actions'
+  const play=document.createElement('a')
+  play.className='gallery-play'
+  play.href=base+'?tape='+carts[idInRack]
+  play.append(stamp(idInRack),t('Project card','项目介绍','概要を見る'))
+  info.querySelector('h2').after(row)
+  row.append(play,info.querySelector('a'))
+ }
  const play=panel.querySelector('.film-start:has(svg)')
  if(play)play.textContent=play.getAttribute('aria-label')
 }
 function decorate(panel){
+ styleExtra(panel)
  // Strip link decorations only. User messages and source material stay intact.
  for(const link of panel.querySelectorAll('a,button.wc-link')){
   for(const chunk of link.childNodes){

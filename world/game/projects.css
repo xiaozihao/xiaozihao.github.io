@@ -1,0 +1,36 @@
+/* Project details stay readable on the handheld's small screen. */
+#tape .lcd-game .cart-boot{--shine:#9de5ff;--night:#102557;background:var(--night);display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:4cqw 5cqw 4.5cqw;isolation:isolate}
+#tape .lcd-game .cartridge-1{--shine:#97ffdf;--night:#07434c}
+#tape .lcd-game .cartridge-2{--shine:#ffdd88;--night:#581932}
+#tape .lcd-game .cart-boot canvas{position:absolute;right:0;top:-5%;width:46%;height:auto;filter:none;mask-image:linear-gradient(90deg,transparent 8%,#000 47%),linear-gradient(0deg,transparent 5%,#000 37%);mask-composite:intersect;z-index:-1}
+#tape .lcd-game .cart-boot header{display:grid;gap:1cqw}
+#tape .lcd-game .cart-boot h2{position:static;font:italic 950 8cqw/.98 Tight,Arial,sans-serif;letter-spacing:-.045em;text-shadow:0 .65cqw #11122a;text-align:left}
+#tape .cart-boot strong{font-size:3.8cqw;line-height:1.15;color:var(--shine)}
+#tape .cart-boot p{font:550 4.04cqw/1.32 Tight,Arial,sans-serif;color:#fff;text-wrap:pretty}
+#tape .cart-boot p:lang(en){font-size:3.84cqw}
+#tape .cart-boot p:lang(ja){font-size:3.86cqw}
+#tape .lcd-game .cart-boot footer{margin:0;width:auto;display:flex;gap:4cqw;justify-content:flex-start;padding:0;flex-wrap:nowrap}
+#tape .lcd-game .cart-boot footer :is(a,button){min-width:36cqw;text-align:center;padding:1.85cqw 3cqw;border:.55cqw solid #191733;border-radius:1.65cqw;color:#191733;background:#ffda54;box-shadow:0 .9cqw #191733;font:800 3.9cqw/1.18 Tight,Arial,sans-serif;text-decoration:none}
+#tape .lcd-game .cart-boot footer a{background:#fffdf6;pointer-events:auto}
+#tape .lcd-game .cart-boot footer :is(a,button):hover{filter:brightness(1.09);transform:translateY(-.35cqw)}
+#tape .lcd-game .cart-boot footer :is(a,button):active{transform:translateY(.65cqw)}
+#tape .lcd-game .cart-boot footer :focus-visible{outline:2px solid white;outline-offset:1px}
+#tape .game-ui .insert{font-size:4.5cqw;letter-spacing:0}
+
+@media (orientation:landscape) and (max-height:390px){
+ #tape.arcade .collection{width:min(95%,200svh)}
+ .pocket{height:44cqw}
+ .mold{border-radius:17% 17% 22% 22%/43% 43% 53% 53%}
+ .bezel{left:19.3%;width:61.4%;top:3.4%;height:92.9%}
+ .lcd-game{top:5.65%;left:3.65%;width:92.7%}
+ .inscription{font-size:2.3cqw}
+ .dpad{top:30%;width:16%;left:1.6%}
+ .indicator{top:16%;left:7%;font-size:1.1cqw}
+ .indicator i{width:1.4cqw}
+ .ab{top:36%;right:1.4%;width:16.4%;height:8.25cqw;padding:0 .7cqw}
+ .ab button{font-size:3.2cqw}
+ .system{left:5.4%;top:68%;gap:1cqw;transform:rotate(-14deg)}
+ .system button{width:5.4cqw;height:4.7cqw;font-size:1.1cqw}
+ #tape.arcade .grille{right:8%;bottom:16%;gap:.62cqw}
+ #tape .q-slot{width:15%;left:42.5%;bottom:-2.3%}
+}

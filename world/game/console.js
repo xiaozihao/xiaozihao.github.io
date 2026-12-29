@@ -1,22 +1,34 @@
-import {rack,eject} from './cartridges.js'
-import {paintLabel} from './label.js'
+import {rack,eject} from './cartridges.js?v=projects3'
 import {t,base,names} from '../shared/copy.js'
-import {createScene,stops,floor} from './scene.js'
+import {createScene,stops} from './scene.js'
 import {createSound} from './sound.js'
-import {newRun,step} from './run.js'
+import {newRun} from './run.js'
+import {paintLabel} from './label.js'
 
 const slugs=['x-agent','tavi','xpense']
+const projects=[
+ [t('AI app builder','AI 应用开发','AIアプリ開発'),
+  t('I led editor development and built the tools customers use to preview and publish their own changes.',
+    '我带队开发编辑器，负责预览和发布。客户说出想改的地方，确认效果后就能自己上线。',
+    'エディタ開発を主導し、プレビューと公開機能を実装。利用者自身で修正を確認し、公開できます。')],
+ [t('Telegram AI assistant','Telegram AI 助手','Telegram AIアシスタント'),
+  t('I led wallet integration. Users compare quotes in chat and approve each trade separately.',
+    '我带队把钱包接入 Telegram。用户在聊天里查余额、比较报价，交易前再由本人确认。',
+    'ウォレット連携を主導。チャットで残高やレートを確認し、取引は本人が別途承認します。')],
+ [t('Agent payment SDK','Agent 支付 SDK','AIエージェント決済SDK'),
+  t('I built HTTP 402 handling. The SDK retries a paid request just once, and only with proof of payment.',
+    '我在支付 SDK 里实现了 HTTP 402 处理。Agent 拿到支付凭证后，最多重试一次。',
+    'HTTP 402の処理を実装。決済の証明を受け取った場合に限り、リクエストを一度だけ再送します。')]
+]
+const swap=t('Swap','换卡','切替'), demoLabel=t('Demo','演示','デモ')
+const view=t('View projects','查看项目','実績を見る')
 const words={
- a:t('Jump','跳跃','ジャンプ'),b:t('Demo','试玩','デモ'),start:t('Start / pause','开始或暂停','スタート・一時停止'),
+ a:t('Insert','插卡','挿入'),b:t('All','全部','一覧'),start:view,
  select:t('Menu','菜单','メニュー'),left:t('Left','向左','左'),right:t('Right','向右','右'),
- up:t('Jump','跳跃','ジャンプ'),down:t('Drop down','跳下平台','降りる'),
- l:t('Previous project','上一款游戏','前の作品'),r:t('Next project','下一款游戏','次の作品')
+ up:t('Up','向上','上'),down:t('Down','向下','下'),
+ l:t('Previous project','上一个项目','前の作品'),r:t('Next project','下一个项目','次の作品')
 }
-const next=t('Continue','继续','続ける'),again=t('Play again','再来一局','もう一度')
 const lists=[names.products,names.cv,names.notes,names.ask,names.contact,names.lab]
-const facts=[t('Build an app from a prompt.','用一句话做出应用，预览后发布。','一言でアプリを作って公開。'),
- t('Set up a wallet in a chat.','在聊天里开通钱包，换设备也能接着用。','チャットからウォレットを作成。'),
- t('Retry a paid request safely.','有支付凭证才重试，避免重复付款。','支払いの証明を添えて一度だけ再試行。')]
 const button=(id,label='')=>`<button type="button" data-key="${id}" aria-label="${words[id]}" title="${words[id]}">${label}</button>`
 const soundLabel=t('Sound','声音','サウンド')
 
@@ -27,15 +39,16 @@ export function mountGame(el,tracks,launch){
  mute.querySelector('span').textContent=soundLabel
  const sound=createSound()
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
- let state=newRun(),index=0,menu=false,item=0,visible=true
+ const state=newRun()
+ let index=0,menu=false,item=0,visible=true
  const keys=new Map()
  const hit=name=>sound.hit(name)
- el.innerHTML=`<div class="pocket" role="group" aria-label="Zihao Quest">
+ el.innerHTML=`<div class="pocket" role="group" aria-label="${names.folder}">
   ${button('l','L')+button('r','R')}
   <div class="mold"></div>
   <div class="indicator"><i></i>POWER</div>
   <div class="bezel"><div class="lcd-game">
-   <canvas width="384" height="216" aria-label="Zihao Quest" tabindex="0"></canvas>
+   <canvas width="384" height="216" aria-label="${names.folder}" tabindex="0"></canvas>
    <div class="game-ui" aria-live="polite"></div>
   </div><div class="inscription">ZIHAO <b>ADVANCE</b></div></div>
   <div class="dpad"><div class="cross"></div>${['up','left','right','down'].map(k=>button(k)).join('')}</div>
@@ -70,42 +83,40 @@ export function mountGame(el,tracks,launch){
   pad.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'))
  }
  function drawMenu(){
-  const mode=state.mode
+  const loaded=carts.loaded>=0
   const labels=menu?[t('Select','选择','選択'),t('OK','确定','決定'),names.back]
-    :carts.loaded>=0?[t('Swap','换卡','交換'),words.b,eject]
-    :[t('Move','移动','移動'),mode==='paused'||mode==='station'?next:['won','lost'].includes(mode)?again:words.a,words.b]
+    :loaded?[swap,demoLabel,eject]:[t('Select','选卡','選択'),words.a,words.b]
   el.querySelectorAll('.legend span').forEach((s,i)=>s.lastChild.data=' '+labels[i])
+  el.querySelector('.legend span').hidden=!labels[0]
   for(const [n,k] of ['a','b'].entries()){
    keyEl(k).ariaLabel=k.toUpperCase()+' · '+labels[n+1]
    keyEl(k).title=labels[n+1]
   }
-  pad.dataset.mode=menu?'menu':carts.loaded>=0?'card':mode
-  sound.music(mode==='run'&&!menu&&visible)
+  pad.dataset.mode=menu?'menu':loaded?'card':'title'
+  keyEl('start').title=keyEl('start').ariaLabel=loaded||menu?labels[1]:view
+  canvas.tabIndex=loaded||menu?-1:0
+  canvas.ariaLabel=loaded?stops[carts.loaded]:view
   if(menu){
    ui.innerHTML=`<div class="game-box"><b>${words.select}</b><div class="choices">${lists.map((v,i)=>`<button data-item="${i}">${v}</button>`).join('')}</div><button data-act="b">B · ${names.back}</button></div>`
    mark();return
   }
-  const ended=['won','lost'].includes(mode)
-  const at=['station','won'].includes(mode)
-  if(carts.loaded>=0){
-   const i=carts.loaded
-   ui.innerHTML='<div class="cart-boot"><canvas width="96" height="56"></canvas><h2>'+stops[i]+'</h2><div><button data-act="a">A · '+words.b+'</button><button data-act="b">B · '+eject+'</button></div></div>'
-   paintLabel(ui.querySelector('canvas'),i)
+  if(!loaded){
+   ui.innerHTML=`<button class="insert" data-act="start">${view}</button>`
    return
   }
-  if(mode==='title')ui.innerHTML='<button class="insert" data-act="start">PRESS START</button>'
-  else if(mode==='run')ui.innerHTML=`<button class="hold" data-act="start" aria-label="${words.start}">Ⅱ</button>`
-  else ui.innerHTML=`<div class="game-box">
-   <b>${at?(mode==='won'?'★ ':'')+stops[state.cleared-1]:mode==='lost'?'GAME OVER':t('Paused','暂停','ポーズ')}</b>
-   <small>${at?facts[state.cleared-1]:t('Move, jump and find all three games.','收集金币，跳过螃蟹，找到三台游戏机。','コインを集め、3つのゲーム機を探そう。')}</small>
-   <div><button data-act="a">A · ${ended?again:next}</button><button data-act="b">B · ${words.b}</button></div>
-   </div>`
+  const i=carts.loaded,[kind,summary]=projects[i]
+  ui.innerHTML=`<article class="cart-boot cartridge-${i}">
+    <canvas width="96" height="56" aria-hidden="true"></canvas>
+    <header><h2>${stops[i]}</h2><strong>${kind}</strong></header>
+    <p>${summary}</p>
+    <footer><button type="button" data-act="a">A · ${t('View demo','产品演示','デモを見る')}</button>
+     <a href="${base}work/${slugs[i]}/">${t('Case study','完整案例','開発事例')}</a></footer>
+  </article>`
+  paintLabel(ui.querySelector('canvas'),i)
  }
  function pause(){
   reset()
-  if(state.mode==='run')state.mode='paused'
-  menu=false
-  drawMenu()
+  if(menu){menu=false;drawMenu()}
  }
  function demo(i){
   select(i);pause();hit('select');launch(index)
@@ -122,7 +133,7 @@ export function mountGame(el,tracks,launch){
  }
  function act(k){
   if(el.hasAttribute('aria-busy'))return
-  if(!menu&&state.mode!=='run'&&k!=='b'){
+  if(!menu&&k!=='b'){
    const box=pad.getBoundingClientRect()
    if(box.top<0||box.bottom>innerHeight)pad.scrollIntoView({block:'center'})
   }
@@ -137,26 +148,13 @@ export function mountGame(el,tracks,launch){
    item=(item+({down:2,up:-2,left:-1,l:-1}[k]||1)+6)%6;mark();hit('select')
    return
   }
-  if(k==='r'||k==='l')return carts.swap(carts.loaded===-1?(k==='r'?0:2):(carts.loaded+(k==='r'?1:2))%3)
-  if(carts.loaded>=0){
-   if(k==='b')return carts.swap(-1)
-   if(k==='a'||k==='start')return demo(carts.loaded)
-   if(k==='right'||k==='left')return act(k==='right'?'r':'l')
-   return act('select')
+  if(['right','left','l','r'].includes(k)){
+   const forward=k==='right'||k==='r'
+   return carts.swap(carts.loaded<0?(forward?0:2):(carts.loaded+(forward?1:2))%3)
   }
-  if(k==='b')return demo(index)
-  if(state.mode==='run'){
-   if(k==='start'){hit('pause');pause()}
-   else if(k==='up'||k==='a')state.jump=.15
-   else if(k==='down'&&state.y<floor)state.drop=.22
-   return
-  }
-  if(k==='down')return act('select')
-  if(['lost','won'].includes(state.mode))state=newRun()
-  if(state.mode==='title')hit('start')
-  else hit('select')
-  canvas.focus({preventScroll:true})
-  state.mode='run';drawMenu()
+  if(k==='up'||k==='down')return act('select')
+  if(k==='b')return carts.loaded<0?visit(0):carts.swap(-1)
+  if(k==='a'||k==='start')return carts.loaded<0?carts.swap(index):demo(carts.loaded)
  }
  function press(id,k){
   if(keys.has(id))return
@@ -166,7 +164,9 @@ export function mountGame(el,tracks,launch){
  }
  function release(id){
   const k=keys.get(id);keys.delete(id)
-  if(k&&![...keys.values()].includes(k))keyEl(k)?.classList.remove('pressed')
+  if(k&&![...keys.values()].includes(k)){
+   keyEl(k)?.classList.remove('pressed')
+  }
  }
  for(const btn of pad.querySelectorAll('[data-key]')){
   btn.onpointerdown=e=>{
@@ -177,11 +177,11 @@ export function mountGame(el,tracks,launch){
    press(e.pointerId,btn.dataset.key)
   }
   btn.onpointerup=btn.onlostpointercapture=btn.onpointercancel=e=>release(e.pointerId)
-  btn.onclick=e=>{if(!e.detail)act(btn.dataset.key)}
+  btn.onclick=e=>{if(!e.detail){act(btn.dataset.key)}}
   btn.oncontextmenu=e=>e.preventDefault()
  }
  el.querySelector('[data-menu]').onclick=()=>{canvas.focus({preventScroll:true});act('select')}
- canvas.onclick=()=>act('a')
+ canvas.onclick=()=>{if(carts.loaded<0)act('a')}
  ui.onclick=e=>{
   const b=e.target.closest('button')
   if(!b)return
@@ -192,11 +192,11 @@ export function mountGame(el,tracks,launch){
  const blocked=()=>!visible||root.querySelector('dialog[open]')||el.closest('main').hidden
  window.addEventListener('keydown',e=>{
   if(blocked()||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input,select,textarea,[contenteditable]'))return
-  if(e.key==='Escape'){if(menu)act('select');else pause();return}
+  if(e.key==='Escape'){if(menu||carts.loaded>=0)act('b');return}
   if((e.code==='Enter'||e.code==='Space')&&e.target.closest('a,button'))return
   const k=map[e.code]
   if(!k)return
-  if(!menu&&state.mode!=='run'&&['up','down'].includes(k)&&!el.contains(document.activeElement))return
+  if(!menu&&['up','down'].includes(k)&&!el.contains(document.activeElement))return
   e.preventDefault()
   if(!e.repeat)press(e.code,k)
  })
@@ -210,29 +210,15 @@ export function mountGame(el,tracks,launch){
   sound.enable(on)
   if(on)hit('coin')
  }
- let last=0,time=0,frame=0,painted=null
+ let last=0,time=0,frame=0
  function loop(ms){
   frame=0
   if(!visible)return
   frame=requestAnimationFrame(loop)
-  if(carts.loaded>=0&&!menu){painted=null;return}
-  const still=state.mode!=='run'&&state.mode!=='title'
-  if(still&&painted===state.mode)return
-  if(ms-last<15||(state.mode!=='run'&&ms-last<40))return
-  let dt=Math.min(.06,(ms-last)/1000);last=ms
-  if(!menu&&state.mode==='run'){
-   const held=[...keys.values()]
-   const move=Number(held.includes('right'))-Number(held.includes('left'))
-   while(dt>0){
-    const d=Math.min(1/120,dt);step(state,d,move,hit);dt-=d;time+=d
-   }
-   if(state.mode!=='run'){
-    if(state.mode!=='lost')select(state.cleared-1)
-    reset();drawMenu()
-   }
-  }else if(state.mode==='title'&&!reduced.matches)time+=dt
+  if(carts.loaded>=0||menu||ms-last<40)return
+  if(!reduced.matches)time+=Math.min(.06,(ms-last)/1000)
+  last=ms
   paint(state,time)
-  painted=state.mode
  }
  new IntersectionObserver(([entry])=>{
   visible=entry.isIntersecting

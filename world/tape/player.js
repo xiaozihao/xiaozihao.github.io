@@ -1,7 +1,7 @@
 import {base,t,names,lang} from '../shared/copy.js'
 import {renderChat} from '../conversation/chat.js?v=nav1'
 import {startDemo} from './demo.js?v=nav1'
-import {mountGame} from '../game/console.js'
+import {mountGame} from '../game/console.js?v=projects3'
 
 const root=document.querySelector('#tape')
 const $=sel=>root.querySelector(sel)
@@ -27,7 +27,7 @@ if(legacy()){
  home.searchParams.set('home','tape')
  window.addEventListener('mixtape-home',()=>location.replace(home.href),{once:true})
  await import('../classic/classic.js?v=nav1')
- document.querySelectorAll('[data-scene]').forEach(btn=>btn.textContent=t('Arcade','游戏厅','ゲーム'))
+ document.querySelectorAll('[data-scene]').forEach(btn=>btn.textContent=t('Projects','作品集','作品一覧'))
  document.addEventListener('click',e=>{
   if(e.target.closest('[data-scene]')){e.stopPropagation();location.assign(home.href)}
  },true)
@@ -64,7 +64,7 @@ if(legacy()){
    projector=renderApp(page,{lang,base,open:openLegacy})
    projector.classList.add('extra')
   }else{
-   const {cinema}=await import('./cinema.js?v=nav1')
+   const {cinema}=await import('./cinema.js?v=projects3')
    if(id!==routeId)return
    const mode=['pins','photos'].includes(match[1])?'photos':'media'
    projector=cinema(mode,match[2])
@@ -72,7 +72,7 @@ if(legacy()){
   const back=document.createElement('a')
   back.href=location.pathname+location.search
   back.className='return-home'
-  back.textContent=t('Back to game','回到掌机','ゲームに戻る')
+  back.textContent=t('Back to portfolio','回到掌机','ポートフォリオに戻る')
   back.onclick=e=>{
    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
    e.preventDefault()
