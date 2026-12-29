@@ -1,9 +1,10 @@
-import {createScene} from './entry.js'
+import {installReturnGestures} from './return.js'
+import {createScene} from './entry.js?v=interaction1'
 import {base,lang,t,names,gh,li,mail} from '../shared/copy.js'
 import {physics} from './gravity.js'
 import {icon} from '../shared/icons.js'
-import {renderApp} from '../apps/apps.js'
-import {renderChat} from '../conversation/chat.js'
+import {renderApp} from '../apps/apps.js?v=interaction1'
+import {renderChat} from '../conversation/chat.js?v=interaction1'
 
 const $=sel=>document.querySelector(sel)
 const world=$('#world'), mobile=matchMedia('(max-width:700px)'), motion=matchMedia('(prefers-reduced-motion:reduce)')
@@ -15,7 +16,7 @@ const labels={
 }
 const all=['about','products','lab','notes','moments','work','cv','blog','xagent','tavi','xpense','photos','ask','contact','github','linkedin']
 const href={cv:base+'cv/',blog:base+'blog/',xagent:base+'work/x-agent/',xpense:base+'work/xpense/',github:gh,linkedin:li}
-const target=id=>href[id]?`href="${href[id]}"${href[id].startsWith('https')?' target="_blank" rel="noopener"':''}`:`href="#${id}" data-open="${id}"`
+const target=id=>href[id]?`href="${href[id]}"${href[id].startsWith('https')?' target="_blank" rel="noopener"':''}`:`href="#${id==='tavi'?'try-tavi':id}" data-open="${id}"`
 function image(id){
  const n=all.indexOf(id)
  return `<span class="tile" aria-hidden="true" style="background-position:${n%4*100/3}% ${Math.floor(n/4)*100/3}%"></span>`
@@ -33,11 +34,14 @@ function search(){
  const items=area.querySelector('div')
  function update(){
  const q=input.value.trim().toLowerCase()
- const results=all.filter(id=>[id,labels[id],smallLabel(id),names[id],id==='ask'?'AI Agent 聊天 问答 chat':null].join(' ').toLowerCase().includes(q))
- items.innerHTML=results.map(id=>`<a ${target(id)}>${image(id)}${smallLabel(id)}<span>›</span></a>`).join('')||`<p>${t('No matches','没有匹配项','見つかりません')}</p>`
+ const normalize=v=>v.toLowerCase().replace(/[ ._-]/g,'')
+ const results=all.filter(id=>[id,labels[id],smallLabel(id),names[id],id==='ask'?'AI Agent 聊天 问答 chat':null].some(v=>v&&normalize(v).includes(normalize(q))))
+ const screens=['UXLINK','XerpaAI'].filter(name=>normalize(name).includes(normalize(q)))
+ const projects=screens.map(name=>`<a href="#media/${name.toLowerCase()}" data-screen="${name.toLowerCase()}">${image('products')}${name}<span>›</span></a>`).join('')
+ items.innerHTML=projects+results.map(id=>`<a ${target(id)}>${image(id)}${smallLabel(id)}<span>›</span></a>`).join('')||`<p>${t('No matches','没有匹配项','見つかりません')}</p>`
  }
  input.oninput=update
- input.onkeydown=e=>{if(e.key==='Enter')items.querySelector('a')?.click()}
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();items.querySelector('a')?.click()}}
  update()
  return area
 }
@@ -48,7 +52,7 @@ world.innerHTML=`<main class="desktop">
 <nav class="menu"><button class="showdesk" title="${names.desktop}" aria-label="${names.desktop}">${icon('PanelsTopLeft',18,2.4)}</button><b id="current"></b><button class="to-desk" data-scene>${t('desk','书桌','デスク')}</button>
 <a href="${li}" target="_blank" rel="noopener">linkedin</a><a href="${gh}" target="_blank" rel="noopener">github</a><a href="${base}blog/">${lower('blog')}</a><a href="${base}cv/">${lower('cv')}</a><a href="${mail}">email</a><div></div>
 ${selector}<button data-open="search" aria-label="${searchLabel}">${icon('Search',17,2.4)}</button><time></time></nav>
-<button data-open="about" class="user"><img src="/assets/avatar.jpg" alt=""><b>${profileName.toLowerCase()}</b></button>
+<button data-open="about" class="user" aria-label="${names.about}"><img src="/assets/avatar.jpg" alt=""><b>${profileName.toLowerCase()}</b></button>
 <section class="phone-home"><header class="status"><button data-scene>${t("‹ desk","‹ 书桌","‹ デスク")}</button>${icon('Wifi',16,2.8)}<time></time>${selector}</header>
 <button class="identity" data-open="about"><img src="/assets/avatar.jpg" alt=""><span>${profileName}<small>${names.role}</small></span>${icon('ChevronRight',19,3)}</button>
 <div class="grid">${icons(all.slice(0,12))}</div><button class="find" data-open="search">${icon('Search',15,3)}${searchLabel}</button>
@@ -102,7 +106,14 @@ function preview(i){
  const [src,caption]=pictures[pos]
  light.querySelector('img').src=src;light.querySelector('img').alt=caption
  light.querySelector('span').textContent=caption
- if(!light.open)light.showModal()
+ if(!light.open){
+   light.showModal()
+   history.pushState({...history.state,photo:pos},'',location.href)
+ }else if(history.state?.photo!==pos)history.replaceState({...history.state,photo:pos},'',location.href)
+}
+light.onclose=()=>{
+ opened.get('photos')?.querySelector('.gallery')?.syncPicture(pos)
+ if(history.state?.photo!=null)history.back()
 }
 $('.cross').onclick=()=>light.close()
 $('.prev').onclick=()=>preview(pos-1);$('.next').onclick=()=>preview(pos+1)
@@ -128,6 +139,7 @@ function photos(){
   })
   footer.querySelector('strong').textContent=pictures[selected][1]
  }
+ node.syncPicture=i=>{if(flow)pick(i);else selected=i}
  function switchMode(value){
   flow=value==='flow';node.classList.toggle('flow',flow);footer.hidden=!flow
   node.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===value))
@@ -198,7 +210,7 @@ function body(id){
      picker.children[j].setAttribute('aria-pressed',String(i===j))
     })
     el.closest('.contents').scrollTop=0
-    writeURL()
+    if(!restoring)writeURL()
    }
    picker.append(btn)
    item.hidden=i!==0
@@ -215,8 +227,14 @@ function body(id){
  return el
 }
 function move(w,x,y){
- w.style.left=Math.min(layer.clientWidth-Math.min(w.offsetWidth,165),Math.max(Math.min(125-w.offsetWidth,0),x))+'px'
- w.style.top=Math.max(0,Math.min(layer.clientHeight-56,y))+'px'
+ // Leave all controls reachable even after the host pane is narrowed.
+ w.style.left=Math.max(0,Math.min(layer.clientWidth-w.offsetWidth,x))+'px'
+ w.style.top=Math.max(0,Math.min(layer.clientHeight-w.offsetHeight,y))+'px'
+}
+function fit(w){
+ if(w.hidden||mobile.matches||w.classList.contains('expanded'))return
+ if(w.dataset.moved)move(w,w.offsetLeft,w.offsetTop)
+ else place(w)
 }
 function place(w){
  const id=w.dataset.id
@@ -243,18 +261,18 @@ function make(id){
  w.addEventListener('pointerdown',()=>{if(front!==id)focusWindow(id)},true)
  bar.onclick=e=>{
  const act=e.target.closest('button')?.dataset.act
- if(act==='max')w.classList.toggle('expanded')
+ if(act==='max'){w.classList.toggle('expanded');fit(w)}
+ if(act==='min'&&mobile.matches){home();return}
  if(act==='close'||act==='min')hide(w,act==='close')
  }
- bar.ondblclick=e=>{if(!mobile.matches&&!e.target.closest('button'))w.classList.toggle('expanded')}
+ bar.ondblclick=e=>{if(!mobile.matches&&!e.target.closest('button')){w.classList.toggle('expanded');fit(w)}}
  bar.onpointerdown=e=>{
- if(mobile.matches||w.classList.contains('expanded')||e.target.closest('button'))return
+ if(!e.isPrimary||e.button!==0||mobile.matches||w.classList.contains('expanded')||e.target.closest('button'))return
  const x=w.offsetLeft-e.clientX,y=w.offsetTop-e.clientY
  bar.setPointerCapture(e.pointerId)
  bar.onpointermove=ev=>{move(w,x+ev.clientX,y+ev.clientY);w.dataset.moved='1'}
- bar.onlostpointercapture=()=>bar.onpointermove=null
+ bar.onpointerup=bar.onpointercancel=bar.onlostpointercapture=()=>bar.onpointermove=null
  }
- place(w)
  return w
 }
 function update(){
@@ -263,11 +281,18 @@ function update(){
  for(const a of document.querySelectorAll('.dock .app'))a.classList.toggle('lit',opened.has(a.dataset.open))
  $('.phone-home').inert=mobile.matches&&!!front
 }
-function writeURL(push=false){
+let restoring=false
+function writeURL(push=false,closing=false){
+ if(restoring)return
  const project=$('.project-picker [aria-pressed=true]')?.dataset.project
  const media=project&&project!=='x-agent'?'media/'+project:'media'
- const url=base+location.search+'#'+(front==='products'?media:front==='tavi'?'try-tavi':front||'desktop')
- if(location.pathname+location.search+location.hash!==url)history[push?'pushState':'replaceState']({},'',url)
+ const key=front==='products'?media:front==='tavi'?'try-tavi':front||'desktop'
+ const current=location.hash.slice(1)
+ const prev=history.state?.previous
+ if(closing&&key===prev){history.back();return}
+ const insert=push&&current!==key
+ const state={windows:order.slice(),previous:insert?current:prev}
+ history[insert?'pushState':'replaceState'](state,'',base+location.search+'#'+key)
 }
 function focusWindow(id,sync=true){
  if(front && front!==id)opened.get(front)?.querySelectorAll('video').forEach(v=>v.pause())
@@ -275,11 +300,12 @@ function focusWindow(id,sync=true){
  const w=opened.get(id)
  order=order.filter(k=>k!==id)
  if(w){w.hidden=false;w.style.zIndex=++z;order.push(id)}
- if(sync)writeURL()
  update()
+ if(w)fit(w)
+ if(sync)writeURL()
 }
 function animate(w,reverse=false,close=false){
- if(motion.matches)return
+ if(motion.matches||!w.animate)return
  const key=w.dataset.id,button=$(`${mobile.matches?'.phone-home':'.dock'} [data-open="${key}"]`)
  const box=w.getBoundingClientRect(),b=button?.getBoundingClientRect()
  const x=b?b.left+b.width/2:innerWidth/2,y=b?b.top+b.height/2:innerHeight
@@ -292,33 +318,56 @@ function openApp(id,sync=true,instant=false){
  if(!all.includes(id)&&id!=='search')return
  const prev=opened.get(id)
  const w=prev||make(id),slide=!prev||w.hidden
- w.getAnimations().forEach(a=>a.cancel())
+ w.getAnimations?.().forEach(a=>a.cancel())
+ w.removeAttribute('data-hiding')
  focusWindow(id,false);if(sync)writeURL(true)
  if(slide&&!instant)animate(w)
- else if(!instant&&!motion.matches&&w.dataset.id!=='search')w.animate([{scale:'.985'},{scale:'1'}],{duration:185})
+ else if(w.animate&&!instant&&!motion.matches&&w.dataset.id!=='search')w.animate([{scale:'.985'},{scale:'1'}],{duration:185})
  if(!instant)(id==='search'?w.querySelector('input'):w).focus({preventScroll:true})
 }
 function hide(w,close=false){
+ if(!w||w.dataset.hiding)return
+ w.dataset.hiding='1'
+ w.getAnimations?.().forEach(a=>a.cancel())
  const id=w.dataset.id
  const done=()=>{
  w.querySelectorAll('video').forEach(v=>v.pause());w.hidden=true
  if(close){w.querySelector(".contents").firstElementChild?.dispose?.();w.remove();opened.delete(id)}
  order=order.filter(k=>k!==id)
- if(front===id)focusWindow(mobile.matches?'':order.at(-1)||'')
- else update()
+ if(front===id){
+   focusWindow(order.at(-1)||'',false)
+   writeURL(false,true)
+   opened.get(front)?.focus({preventScroll:true})
+ }else{update();writeURL()}
  if(!front)document.querySelector((mobile.matches?'.phone-home':'.dock')+' [data-open="'+id+'"]')?.focus({preventScroll:true})
  }
  const effect=animate(w,true,close)
  if(effect)effect.onfinish=done;else done()
 }
 function home(sync=true){
- saved=order.slice()
- for(const w of opened.values()){w.hidden=true;w.querySelectorAll('video').forEach(v=>v.pause())}
- order=[];focusWindow('',sync)
+ if(order.length)saved=order.slice()
+ for(const w of opened.values()){w.getAnimations?.().forEach(a=>a.cancel());w.hidden=true;w.querySelectorAll('video').forEach(v=>v.pause())}
+ order=[];focusWindow('',false);if(sync)writeURL(false,true)
 }
-$('.showdesk').onclick=()=>{if(front)home();else for(let id of saved.length?saved:['about'])openApp(id,false);writeURL()}
+$('.showdesk').onclick=()=>{
+ if(front){home();return}
+ for(const id of saved.length?saved:['about'])openApp(id,false)
+ writeURL(true)
+}
+function showProject(key){
+ openApp('products',false)
+ const btn=$('.project-picker [data-project="'+key+'"]')
+ writeURL(true)
+ if(btn?.getAttribute('aria-pressed')==='false')btn.click()
+}
 world.onclick=e=>{
- if(e.target.closest('[data-scene]')){home(false);history.pushState({},'',base+location.search);scene.present();return}
+ if(e.target.closest('[data-scene]')){
+  if(history.state?.previous===''){history.back();return}
+  home(false);history.pushState({windows:[]},'',base+location.search);scene.present();return
+ }
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ const screen=e.target.closest('[data-screen]')
+ if(screen){e.preventDefault();showProject(screen.dataset.screen);return}
  const go=e.target.closest('[data-open]')
  if(go&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openApp(go.dataset.open)}
 }
@@ -329,6 +378,9 @@ window.addEventListener('keydown',e=>{
  if(!$('.desk-stage').hidden)return
  if(light.open){if(e.key==='ArrowLeft')preview(pos-1);if(e.key==='ArrowRight')preview(pos+1);return}
  if(e.key==='Escape'&&front)hide(opened.get(front))
+ else if(e.key==='Escape'||(e.key==='PageUp'&&!e.target.closest('input,textarea,select')&&!($('.sheet.top .wc-feed')||$('.sheet.top .contents')||$('.phone-home'))?.scrollTop)){
+  e.preventDefault();stepBack()
+ }
  if((e.key==='k'||e.key==='K')&&(e.metaKey||e.ctrlKey)){e.preventDefault();openApp('search')}
 })
 const legacyCases={'x-agent':'work/x-agent/',xerpaai:'work/xerpaai/',uxlink:'cv/#uxlink',tavi:'work/tavi/',xpense:'work/xpense/'}
@@ -345,7 +397,7 @@ function route(first=false){
    return
  }
  scene.hide()
- if(key==='media'&&!mobile.matches&&innerWidth>=970&&!opened.size)openApp('about',false,true)
+ if(key==='media'&&!mobile.matches&&innerWidth>=970&&!opened.size&&!restoring)openApp('about',false,true)
  if(id==='desktop'||id==='desk')home(false)
  else if(all.includes(id)||id==='search')openApp(id,false,first)
  else openApp('about',false,true)
@@ -360,12 +412,46 @@ function clock(){
  const time=new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit'})
  document.querySelectorAll('.menu time,.status time').forEach(el=>el.textContent=time)
 }
-window.addEventListener('hashchange',()=>route())
-window.addEventListener('resize',()=>{update();for(let w of opened.values())if(!w.hidden&&!mobile.matches&&!w.classList.contains('expanded')){if(w.dataset.moved)move(w,w.offsetLeft,w.offsetTop);else place(w)}})
+// Restore the actual window stack, not just the active window.
+function restore(){
+ const state=history.state
+ if(light.open&&state?.photo==null)light.close()
+ restoring=true
+ try{
+  const ids=state?.windows
+  if(Array.isArray(ids)){
+   home(false)
+   for(const id of ids)if((all.includes(id)&&!href[id])||id==='search')openApp(id,false,true)
+  }
+  route(true)
+  if(front==='photos'&&Number.isInteger(state?.photo))preview(state.photo)
+ }finally{restoring=false}
+}
+window.addEventListener('popstate',restore)
+function stepBack(){
+ if(light.open||!$('.desk-stage').hidden)return
+ // Only traverse a same-document entry that we created ourselves.
+ if(typeof history.state?.previous==='string'){
+  history.back()
+ }else if(order.length>1){
+  hide(opened.get(front))
+ }else{
+  home(false)
+  history.replaceState({windows:[]},'',base+location.search)
+  scene.present()
+ }
+}
+installReturnGestures($('.desktop'),stepBack)
+window.addEventListener('resize',()=>{update();for(const w of opened.values())fit(w)})
 window.addEventListener('pageshow',()=>{world.querySelectorAll('select').forEach(s=>s.value=lang)})
-physics($('.phone-home .grid'),'.app')
+if(window.ResizeObserver&&window.IntersectionObserver)physics($('.phone-home .grid'),'.app')
 const scene=createScene({world,image,profileName,open:openApp,motion,mobile,desktop:home,selector})
-clock();setInterval(clock,15000);route(true)
+clock();setInterval(clock,15000)
+if(history.state?.windows)restore()
+else{
+ route(true)
+ history.replaceState({windows:order.slice()},'',location.href)
+}
 
 
 let startX,startY

@@ -136,10 +136,16 @@ export function renderApp(id, ctx) {
   if(play){
     const video = play.previousElementSibling
     video.addEventListener('ended',()=>{ video.controls=false;play.hidden=false })
+    const label = play.innerHTML
     play.onclick = () => {
+      play.innerHTML = label
       play.hidden=true
       video.controls=true
-      video.play().catch(()=>{ play.hidden=false;video.controls=false })
+      video.play().catch(error=>{
+        play.hidden=false
+        video.controls=false
+        if(error.name!=='AbortError')play.textContent=i18n(ctx.lang)('Retry video','重新播放','再生を再試行')
+      })
     }
   }
   const copy = root.querySelector('[data-za-copy]')

@@ -111,3 +111,19 @@ body.classic .desk-stage:before{background:radial-gradient(ellipse at 52% 61%,#e
  .classic .sheet[data-id=products] .za-project .za-actions .za-link{white-space:nowrap}
  .classic .sheet[data-id=products] .za-project .case-more{margin-top:10px}
 }
+
+@media(min-width:701px){
+ .lights button{position:relative}
+ .lights button::before{content:'';position:absolute;inset:-7px -4px}
+ .classic .sheet.expanded{width:98%;height:100%;max-height:100%}
+ .classic .sheet.expanded .contents{flex:1}
+}
+@media(max-width:700px){
+ .classic .sheet .bar>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%;pointer-events:none}
+ .classic .sheet .bar button{min-height:44px}
+}
+
+body.classic,.classic .phone-home{overscroll-behavior-y:none}
+@media(max-width:700px){
+ .classic .sheet .bar{touch-action:pan-y}
+}

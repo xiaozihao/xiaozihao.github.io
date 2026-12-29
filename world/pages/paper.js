@@ -18,7 +18,9 @@
     const current = [...document.querySelectorAll('main section[id], main article[id]')]
       .reverse().find(item => !item.hidden && item.getBoundingClientRect().top < innerHeight * .3)
     for (const link of lang.querySelectorAll('a')) {
-      link.hash = current?.id || (scrollY ? location.hash : '')
+      const differentCatalog = document.querySelector('.journal-cover') &&
+        (link.hreflang==='ja') !== (document.documentElement.lang==='ja')
+      link.hash = differentCatalog ? '' : current?.id || (scrollY ? location.hash : '')
       link.search = location.search
     }
   })
@@ -32,7 +34,7 @@
       for (const link of chat.querySelectorAll('a[href*="#"]')) {
         if (link.origin !== location.origin || link.pathname !== home) continue
         const key = link.hash.slice(1)
-        const target = targets[key] || (key.startsWith('screen-') ? 'products' : '')
+        const target = targets[key] || (key.startsWith('screen-') ? key : '')
         if (target) link.href = home + (target.includes('/') ? target : '#' + target)
       }
     }).observe(chat, {childList:true, subtree:true})

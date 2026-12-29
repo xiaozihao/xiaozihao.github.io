@@ -1,5 +1,3 @@
-import {answer, names} from '../../portfolio/chat/agent.js?v=roles24'
-
 const locales = ['en', 'zh', 'ja']
 const questions = {
   projects: ['Which projects?', '做过哪些项目？', '代表作は？'],
@@ -49,7 +47,12 @@ function sources(ids, ctx, t) {
   }
   const row = el('div','sources')
   for (const key of new Set(ids.map(id => aliases[id] || id))) {
-    if (apps[key]) {
+    if (['screen-uxlink','screen-xerpaai','screen-x-agent'].includes(key)) {
+      const link = el('a','link',t('View interface','查看界面','画面を見る')+' ↗')
+      link.dataset.screen = key.slice(7)
+      link.href = '#media/' + link.dataset.screen
+      row.append(link)
+    } else if (apps[key]) {
       const button = el('button','link', apps[key] + ' ↗')
       button.onclick = () => ctx.open(key)
       row.append(button)
@@ -65,7 +68,7 @@ function sources(ids, ctx, t) {
   return row
 }
 
-function profileSuggestions(state, t) {
+function profileSuggestions(state, t, names) {
   if (state?.topic === 'projects') return Object.values(names)
   const topics = state?.activeProjects?.length
     ? ['role', 'tech', 'impact', 'projects']
@@ -94,9 +97,12 @@ function demoReply(question, previous, t) {
       start, null, previous.value, previous.amount + ' USDC → Binance-Peg ETH')
   }
   const amounts = text.match(/[+-]?(?:\d*\.)?\d+/g) || []
-  if (/usdt|btc|sol\b|bnb\s*(?:to|换)|\d\s*eth|eth\s*(?:to|换|→)\s*usdc|transfer|send|转账|送金/.test(text) || amounts.length > 1)
+  // The simulated quote supports a single direction only.
+  const request = text.trim().replace(/[?？。!！]+$/,'').trim()
+  const valid = /^(?:(?:swap|quote|how about|what about|exchange|convert|swap for|换|兑换|用)\s*)?[+-]?(?:\d*\.)?\d+\s*(?:usdc)?\s*(?:呢|は|(?:(?:to|for|into|→|->|能换多少|能换|换成|兑换为|换|兑换|は何|を)\s*)eth(?:に交換)?)?$/.test(request)
+  if (amounts.length && (!valid || amounts.length > 1))
     return reply(t('Try one USDC amount at a time for an ETH quote.', '演示支持 USDC 换 ETH，每次输入一个金额。', 'USDC から ETH への見積もりです。金額は一度に一つ入力してください。'))
-  if (amounts.length === 1 && (/usdc|eth|swap|quote|换|見積|兑换|what about|how about/.test(text) || /^[+\-\d.\s?呢は]+$/.test(text))) {
+  if (amounts.length === 1) {
     const amount = Number(amounts[0])
     if (amount < 0.01 || amount > 1000 || !/^\d*(?:\.\d{1,2})?$/.test(amounts[0]))
       return reply(t('Enter 0.01 to 1,000 USDC, up to two decimal places.', '请输入 0.01 到 1,000 USDC，最多两位小数。', '0.01〜1,000 USDC の範囲で小数第2位まで入力してください。'))
@@ -195,13 +201,15 @@ export function renderChat(id, ctx) {
         if (state.value) bubble.append(el('strong','value',state.value),el('span','detail',state.detail))
         suggest(state.prompts)
       } else {
+        const {answer,names} = await import('../../portfolio/chat/agent.js?v=roles24')
+        if (job !== task || task.signal.aborted) throw new Error('Cancelled')
         const result = await answer(question, state, lang, task.signal)
         if (job !== task) return
         state = result
         const local = (...words) => words[state.lang]
         bubble.lang = prompts.lang = locales[state.lang]
         bubble.replaceChildren(...state.facts.map(fact => el('p','fact',fact)), sources(state.sources,ctx,local))
-        suggest(profileSuggestions(state, local))
+        suggest(profileSuggestions(state, local, names))
         document.dispatchEvent(new Event('portfolio-answer'))
       }
     } catch {
@@ -218,6 +226,10 @@ export function renderChat(id, ctx) {
         if (matchMedia('(pointer: fine)').matches && root.contains(document.activeElement)) input.focus({preventScroll:true})
       }
     }
+  }
+  root.dispose = () => {
+    job?.abort()
+    job = undefined
   }
   clear.onclick = reset
   find('form').onsubmit = event => { event.preventDefault(); ask(input.value) }

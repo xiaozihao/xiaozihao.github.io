@@ -24,10 +24,11 @@ export function createScene({world,image,profileName,open,motion,mobile,desktop,
  const screen=room.querySelector('.display'),desk=world.querySelector('.desktop')
  let ready=true,startY,animation,lastZoom=0
  function present(){
-  if(!room.hidden&&!ready)return
+  for(const n of room.querySelectorAll('.welcome,.hint'))n.getAnimations?.().forEach(a=>a.cancel())
   animation?.cancel()
   desk.inert=true;room.hidden=false;room.inert=false;ready=true
-  if(!motion.matches)room.animate([{opacity:0},{opacity:1}],{duration:310})
+  if(lastZoom)lastZoom=performance.now()
+  if(!motion.matches&&room.animate)room.animate([{opacity:0,transform:'scale(1.06)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'})
  }
  function enter(id){
   if(!ready||room.hidden)return
@@ -43,7 +44,7 @@ export function createScene({world,image,profileName,open,motion,mobile,desktop,
    const w=world.querySelector('.sheet.top:not([hidden])')
    w?.focus({preventScroll:true})
   }
-  if(motion.matches){finished();return}
+  if(motion.matches||!Number.isFinite(scale)||!room.animate){finished();return}
   room.querySelectorAll('.welcome,.hint').forEach(n=>n.animate([{opacity:1},{opacity:0}],{duration:210,fill:'forwards'}))
   animation=room.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${scale})`}],{duration:680,easing:'cubic-bezier(.66,.01,.2,1)'})
   animation.onfinish=()=>{
@@ -51,19 +52,32 @@ export function createScene({world,image,profileName,open,motion,mobile,desktop,
    for(const el of room.querySelectorAll('.welcome,.hint'))el.getAnimations().forEach(a=>a.cancel())
   }
  }
+ // Retain useful links until the window manager has initialized.
+ for(const link of welcome.querySelectorAll('a[data-enter]')){
+  link.setAttribute('href','#'+(link.dataset.enter==='products'?'media':link.dataset.enter))
+ }
  room.onclick=e=>{
   const item=e.target.closest('[data-enter]')
   if(!item||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
   e.preventDefault()
   enter(item.dataset.enter)
  }
- room.addEventListener('wheel',e=>{if(!e.ctrlKey&&e.deltaY>8)enter('about')},{passive:true})
+ let dy=0,lastWheel=0
+ room.addEventListener('wheel',e=>{
+  if((lastZoom&&performance.now()-lastZoom<330)||e.ctrlKey||e.target.closest('select')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return
+  if(e.timeStamp-lastWheel>180||e.deltaY<=0)dy=0
+  lastWheel=e.timeStamp
+  dy+=Math.max(e.deltaY,0)*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
+  if(dy>=16){dy=0;enter('about')}
+ },{passive:true})
  room.addEventListener('touchstart',e=>{startY=e.touches.length===1?e.touches[0].clientY:null},{passive:true})
  room.addEventListener('touchend',e=>{if(startY!=null&&startY-e.changedTouches[0].clientY>48)enter('about')},{passive:true})
  window.addEventListener('keydown',e=>{
   if(room.hidden||e.target.closest('button,a,select'))return
   if(['Enter',' ','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();enter('about')}
  })
- window.addEventListener('wheel',e=>{if(lastZoom&&performance.now()-lastZoom<230)e.preventDefault()},{passive:false})
- return {present,hide(){animation?.cancel();room.hidden=true;desk.inert=false;for(const n of room.querySelectorAll('.welcome,.hint'))n.getAnimations().forEach(a=>a.cancel())}}
+ window.addEventListener('wheel',e=>{
+  if(!e.ctrlKey&&e.deltaY>0&&lastZoom&&performance.now()-lastZoom<130)e.preventDefault()
+ },{capture:true,passive:false})
+ return {present,hide(){animation?.cancel();room.hidden=true;desk.inert=false;for(const n of room.querySelectorAll('.welcome,.hint'))n.getAnimations?.().forEach(a=>a.cancel())}}
 }
