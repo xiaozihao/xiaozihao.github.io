@@ -150,5 +150,14 @@ export function mountDeck(host,tabs,launch){
  })
  render(index)
  select(index)
- return {step,play:run,stop,get slug(){return tracks[index][0]}}
+ // Restoring browser history must not rewrite the entry we just visited.
+ function sync(slug){
+  const target=Math.max(0,tracks.findIndex(([id])=>id===slug))
+  if(target===index)return
+  stop()
+  index=target
+  select(index)
+  render(index)
+ }
+ return {step,play:run,stop,sync,get slug(){return tracks[index][0]}}
 }

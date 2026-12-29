@@ -19,7 +19,7 @@ export function installGestures(world, zoom, motion, canZoomOut, back) {
  function settle(group){
   if(!group)return
   const p=zoom.value,dir=group.sign
-  if(group.nested){
+  if(group.fromDesk){
    if(group.total<=-42)giveBack()
    return
   }
@@ -54,7 +54,9 @@ export function installGestures(world, zoom, motion, canZoomOut, back) {
    if(!ctx){wheel=null;return}
    const inside=zoom.atDesk
    const reading=inside&&(dy>0||!ctx.top)
-   wheel={...ctx,reading,sign,steps:0,total:0,nested:inside&&!reading&&!canZoomOut(),time:e.timeStamp}
+   // Only start the exit animation after the gesture commits. A partial
+   // zoom makes the desktop inert, including all keyboard controls.
+   wheel={...ctx,reading,sign,steps:0,total:0,fromDesk:inside,time:e.timeStamp}
   }
   const g=wheel
   g.time=e.timeStamp
@@ -68,7 +70,7 @@ export function installGestures(world, zoom, motion, canZoomOut, back) {
   if(zoom.value===0&&dy<0&&!zoom.moving)return
   e.preventDefault()
   g.steps++;g.total+=dy
-  if(!g.nested){
+  if(!g.fromDesk){
    const range=Math.max(480,Math.min(1100,innerHeight*1.05))
    zoom.nudge(dy/range)
   }

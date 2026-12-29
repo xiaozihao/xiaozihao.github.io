@@ -36,8 +36,8 @@
 .film-caption p,.film-caption small{grid-column:1/-1;color:#555551;text-wrap:pretty}
 .film-caption small{font-size:12px}
 .projector .film-light{padding:0;border:0;margin:auto;width:100%;height:100%;max-width:none;max-height:none;background:#09090a;color:white}
-.film-light[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-.film-large .film-frame{cursor:zoom-out}
+.film-light[open]{overscroll-behavior:contain;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.film-large .film-frame{cursor:zoom-out;touch-action:pinch-zoom}
 .film-tools{width:200px;margin:12px auto max(15px,env(safe-area-inset-bottom))}
 .film-tools button{height:44px;color:white;background:#303032;box-shadow:none;font-size:27px;border-radius:9px}
 .film-flow{height:100%;display:grid;align-content:center;gap:2.5em;padding:0 12%;font:500 min(3.3cqw,4vh)/1.25 Tight,sans-serif;row-gap:.7em;color:#dff9df;background:radial-gradient(ellipse,#243932,#121919)}

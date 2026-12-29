@@ -63,7 +63,9 @@ export function cinema(mode,slug=''){
   index=(index+step+items.length)%items.length
   const {id,title,body,src}=items[index]
   if(step){
-   history.replaceState(history.state,'','#'+mode+'/'+id)
+   if(light.open)history.replaceState({...history.state,slide:id},'')
+   else history.replaceState(history.state,'','#'+mode+'/'+id)
+   frame.getAnimations?.().forEach(animation=>animation.cancel())
    if(!motion.matches){
     frame.animate([{transform:'translateY('+Math.sign(step)*85+'%)',filter:'blur(6px)'},{transform:'translateY(-1%)',offset:.8},{transform:'none'}],{duration:260,easing:'ease-out'})
     for(const reel of drive.querySelectorAll('i')) reel.style.rotate=(parseFloat(reel.style.rotate||0)+Math.sign(step)*145)+'deg'
@@ -78,27 +80,63 @@ export function cinema(mode,slug=''){
    const video=frame.firstChild
    const play=$('.film-start')
    play.onclick=()=>{video.controls=true;video.play().catch(()=>{play.hidden=false})}
-   video.onplaying=()=>{play.hidden=true;drive.classList.add('rolling')}
-   video.onended=()=>{play.hidden=false;video.controls=false}
+   video.onplaying=()=>{if(video.isConnected){play.hidden=true;drive.classList.add('rolling')}}
+   video.onended=()=>{if(video.isConnected){drive.classList.remove('rolling');play.hidden=false;video.controls=false}}
    video.onpause=()=>{if(video.isConnected)drive.classList.remove('rolling')}
    video.onerror=()=>{if(video.isConnected)frame.innerHTML='<img src="'+src+'" alt="X-Agent">'}
   }else{
    frame.innerHTML=src?`<img draggable="false" alt="${title}" src="${src}">`:paymentFlow
   }
  }
- function expand(){
+ // Keep one history entry for the enlarged view. Swiping through slides
+ // updates that entry instead of consuming another press of Back each time.
+ function setZoom(zoomed){
+  if(zoomed===light.open)return
   const video=frame.querySelector('video')
   const playing=video&&!video.paused
-  if(light.open){slot.append(frame);light.close()}
-  else{large.append(frame);light.showModal();$('.film-close').focus()}
+  if(zoomed){
+   large.append(frame)
+   light.showModal()
+   $('.film-close').focus({preventScroll:true})
+  }else{
+   slot.append(frame)
+   light.close()
+   $('.film-zoom').focus({preventScroll:true})
+  }
   if(playing)video.play().catch(()=>{})
  }
+ function expand(){
+  if(light.open){
+   if(history.state?.zoom===mode)history.back()
+   else setZoom(false)
+  }else{
+   history.pushState({...history.state,zoom:mode,slide:items[index].id},'')
+   setZoom(true)
+  }
+ }
+ node.restoreZoom=()=>{
+  if(history.state?.zoom!==mode)return
+  const target=items.findIndex(item=>item.id===history.state.slide)
+  if(target>=0&&target!==index){index=target;show(0)}
+  setZoom(true)
+ }
+ function restore(){
+  if(history.state?.zoom===mode)node.restoreZoom()
+  else if(light.open){
+   setZoom(false)
+   // On return keep the slide the visitor last selected in the enlarged view.
+   if(location.hash.startsWith('#'+mode)&&items[index].id!==(location.hash.split('/')[1]||items[0].id))
+    history.replaceState(history.state,'','#'+mode+'/'+items[index].id)
+  }
+ }
+ window.addEventListener('popstate',restore)
  light.oncancel=e=>{e.preventDefault();expand()}
  $('.film-close').onclick=$('.film-zoom').onclick=expand
  frame.onclick=e=>{if(!e.target.closest('video,button'))expand()}
  node.querySelectorAll('[data-shift]').forEach(button=>button.onclick=()=>show(Number(button.dataset.shift)))
  let touch
- node.addEventListener('touchstart',e=>{touch=e.target.closest('.film-gate,.film-large')&&e.touches.length===1?e.touches[0]:null},{passive:true})
+ node.addEventListener('touchstart',e=>{touch=!e.target.closest('video[controls]')&&e.target.closest('.film-gate,.film-large')&&e.touches.length===1?e.touches[0]:null},{passive:true})
+ node.addEventListener('touchcancel',()=>{touch=null},{passive:true})
  node.addEventListener('touchend',e=>{
   if(!touch)return
   const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY
@@ -115,6 +153,7 @@ export function cinema(mode,slug=''){
  window.addEventListener('keydown',keys)
  node.dispose=()=>{
   window.removeEventListener('keydown',keys)
+  window.removeEventListener('popstate',restore)
   frame.querySelector('video')?.pause()
   light.close()
  }

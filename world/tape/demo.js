@@ -1,5 +1,5 @@
 import {base,t,lang} from '../shared/copy.js'
-import {renderChat} from '../conversation/chat.js?v=deck2'
+import {renderChat} from '../conversation/chat.js?v=nav1'
 
 export function startDemo(index,open){
  const view=document.createElement('section')

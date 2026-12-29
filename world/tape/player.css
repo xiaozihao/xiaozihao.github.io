@@ -90,7 +90,8 @@ body:has(#tape){margin:0;background:#f6f5f1;color:#222323}
 #tape .listen[open]{animation:showDemo .25s cubic-bezier(.22,.81,.24,1)}
 @keyframes showDemo{from{opacity:0;transform:translateY(15px) scale(.95)}}
 #tape .listen::backdrop{background:#1c19156b;backdrop-filter:blur(6px)}
-body:has(.listen[open]){overflow:hidden}
+html:has(#tape :is(.listen,.film-light)[open]){overflow:hidden;overscroll-behavior:none}
+#tape .listen .demo,#tape .wc-feed{overscroll-behavior:contain}
 #tape .bar{padding:9px 14px 9px 22px;background:#efefed;justify-content:space-between}
 #tape .close{font-size:26px;width:40px;height:40px;line-height:1;border-radius:50%}
 #tape .close:hover{background:#1111}
@@ -197,7 +198,6 @@ body:has(.listen[open]){overflow:hidden}
 #tape .credit-link a{color:var(--blue);font-weight:540}
 #tape .credit-link a:hover{text-decoration:underline}
 @media screen and (prefers-reduced-motion:no-preference) and (min-width:901px){
-  @view-transition{navigation:auto}
   ::view-transition-old(root){animation-duration:.14s}
   ::view-transition-new(root){animation-duration:.2s}
 }

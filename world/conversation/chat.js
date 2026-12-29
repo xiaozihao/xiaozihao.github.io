@@ -221,7 +221,11 @@ export function renderChat(id, ctx) {
       if (job === task) {
         job = null
         resize()
-        if (feed.scrollHeight > feed.clientHeight) feed.scrollTop = user.offsetTop - 12
+        if (feed.scrollHeight > feed.clientHeight) {
+          // Short landscape views may have room for only the reply.
+          const fits = bubble.offsetTop + bubble.offsetHeight - user.offsetTop + 18 <= feed.clientHeight
+          feed.scrollTop = fits ? user.offsetTop - 12 : bubble.offsetTop - 5
+        }
         if (keyboardPrompt && document.activeElement === document.body) prompts.firstElementChild?.focus({preventScroll:true})
         if (matchMedia('(pointer: fine)').matches && root.contains(document.activeElement)) input.focus({preventScroll:true})
       }

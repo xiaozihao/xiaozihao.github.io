@@ -1,15 +1,17 @@
 import {base,t,names,lang} from '../shared/copy.js'
-import {renderChat} from '../conversation/chat.js?v=deck2'
-import {startDemo} from './demo.js'
-import {mountDeck} from './deck.js?v=deck2'
+import {renderChat} from '../conversation/chat.js?v=nav1'
+import {startDemo} from './demo.js?v=nav1'
+import {mountDeck} from './deck.js?v=nav1'
 
 const root=document.querySelector('#tape')
 const $=sel=>root.querySelector(sel)
 const theatre=()=>location.hash.match(/^#(photos|media|projects|products|stages|pins|screen-)(?:\/)?([a-z0-9-]*)$/)
 const pages=new Map(Object.entries({hire:'work',work:'work',results:'about',about:'about',lab:'lab',contact:'contact'}))
 const extra=()=>pages.get(location.hash.slice(1))
-const legacy=()=>location.hash && !['#credits','#zihao-xiao'].includes(location.hash)&&!theatre()&&!extra()
+const legacy=()=>new URLSearchParams(location.search).get('home')==='classic'||
+ Array.isArray(history.state?.windows)||location.hash && !['#credits','#zihao-xiao'].includes(location.hash)&&!theatre()&&!extra()
 if(legacy()){
+ if(!location.hash)history.replaceState(history.state,'','#desktop')
  root.remove()
  const tpl=document.querySelector('#legacy')
  tpl.replaceWith(tpl.content)
@@ -20,16 +22,19 @@ if(legacy()){
   link.onload=link.onerror=resolve
   document.head.append(link)
  })))
- await import('../classic/classic.js?v=deck2')
+ const home=new URL(location.href)
+ home.hash=''
+ home.searchParams.set('home','tape')
+ window.addEventListener('mixtape-home',()=>location.replace(home.href),{once:true})
+ await import('../classic/classic.js?v=nav1')
  document.querySelectorAll('[data-scene]').forEach(btn=>btn.textContent=t('Mixtape','作品集','作品集'))
  document.addEventListener('click',e=>{
-  if(e.target.closest('[data-scene]')){e.stopPropagation();location.assign(base+'?home=tape')}
+  if(e.target.closest('[data-scene]')){e.stopPropagation();location.assign(home.href)}
  },true)
- const stage=document.querySelector('.desk-stage')
- new MutationObserver(()=>{if(!stage.hidden)location.replace(base+'?home=tape')}).observe(stage,{attributes:true,attributeFilter:['hidden']})
 }else{
  const dialog=$('dialog'),demo=$('.demo')
 
+ let chatScroll=0,returnFocus=null
  const main=$('main')
  const room=document.createElement('main')
  room.className='cinema-page'
@@ -45,6 +50,8 @@ if(legacy()){
   if(!match&&!page){
    room.hidden=true;main.hidden=false
    room.replaceChildren()
+   if(returnFocus?.isConnected) returnFocus.focus({preventScroll:true})
+   returnFocus=null
    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)main.animate?.([{opacity:.55,transform:'translateY(-7px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})
    return
   }
@@ -56,7 +63,7 @@ if(legacy()){
    projector=renderApp(page,{lang,base,open:openLegacy})
    projector.classList.add('extra')
   }else{
-   const {cinema}=await import('./cinema.js')
+   const {cinema}=await import('./cinema.js?v=nav1')
    if(id!==routeId)return
    const mode=['pins','photos'].includes(match[1])?'photos':'media'
    projector=cinema(mode,match[2])
@@ -74,16 +81,29 @@ if(legacy()){
   room.replaceChildren(back,projector)
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)room.animate?.([{opacity:.3,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:235,easing:'ease-out'})
   main.hidden=true;room.hidden=false
+  back.focus({preventScroll:true})
+  projector.restoreZoom?.()
   window.scrollTo(0,0)
  }
  root.addEventListener('click',e=>{
-  const a=e.target.closest('a[href*="#media"],a[href*="#photos"]')
-  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  const a=e.target.closest('a[href]')
+  if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target||a.download)return
+  if(a.origin!==location.origin||a.pathname!==location.pathname)return
+  if(a.hash==='#desktop'){
+   const target=new URL(location.href)
+   target.hash=a.hash
+   target.searchParams.set('home','classic')
+   e.preventDefault()
+   location.assign(target.href)
+   return
+  }
+  if(!/^#(media|photos)(\/|$)/.test(a.hash)&&!pages.has(a.hash.slice(1)))return
+  if(!main.hidden&&!dialog.open)returnFocus=a
   e.preventDefault()
   const inDialog=dialog.open
   if(inDialog)dismiss(false)
   if(main.hidden)history.replaceState(history.state,'',a.hash)
-  else history.pushState({fromDeck:!inDialog},'',a.hash)
+  else history.pushState({fromDeck:true},'',a.hash)
   route()
  })
  const chat=renderChat('ask',{base,lang,portrait:'/assets/avatar.jpg',open:openLegacy})
@@ -101,6 +121,7 @@ if(legacy()){
   if(!history.state?.listening)history.pushState({...history.state,listening:node===chat?'ask':deck.slug},'',location.href)
   dialog.showModal()
   demo.scrollTop=0
+  if(node===chat)chat.querySelector('.wc-feed').scrollTop=chatScroll
  }
  function play(index){
   const product=['X-Agent','Tavi','Xpense'][index]
@@ -114,6 +135,7 @@ if(legacy()){
  // Tear down synchronously before the next demo can start.
  function dismiss(pop){
   if(!dialog.open)return
+  if(demo.firstChild===chat)chatScroll=chat.querySelector('.wc-feed').scrollTop
   dialog.close()
   if(demo.firstChild!==chat)demo.firstChild?.dispose?.()
   demo.replaceChildren()
@@ -122,6 +144,7 @@ if(legacy()){
  }
  function restore(){
   const key=history.state?.listening
+  deck.sync(key&&key!=='ask'?key:new URLSearchParams(location.search).get('tape'))
   if(key&&!dialog.open){
    if(key==='ask')present(names.ask,chat)
    else deck.play()

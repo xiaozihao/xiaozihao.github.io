@@ -244,7 +244,6 @@
   @keyframes paper-veil{from{opacity:0}}
 }
 @media screen and (prefers-reduced-motion:no-preference) and (min-width:901px){
-  @view-transition{navigation:auto}
   ::view-transition-old(root){animation-duration:.14s}
   ::view-transition-new(root){animation-duration:.2s}
 }

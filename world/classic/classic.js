@@ -1,10 +1,10 @@
-import {installGestures} from './return.js?v=motion1'
+import {installGestures} from './return.js?v=nav1'
 import {createScene} from './entry.js?v=motion1'
 import {base,lang,t,names,gh,li,mail} from '../shared/copy.js'
 import {physics} from './gravity.js?v=motion1'
 import {icon} from '../shared/icons.js'
 import {renderApp} from '../apps/apps.js?v=deck2'
-import {renderChat} from '../conversation/chat.js?v=deck2'
+import {renderChat} from '../conversation/chat.js?v=nav1'
 
 const $=sel=>document.querySelector(sel)
 const world=$('#world'), mobile=matchMedia('(max-width:700px)'), motion=matchMedia('(prefers-reduced-motion:reduce)')
@@ -264,7 +264,11 @@ function make(id){
  layer.append(w);opened.set(id,w)
  if(id==='products')w.dispatchEvent(new Event('portfolio-projects',{bubbles:true}))
  const bar=w.firstElementChild
- w.addEventListener('pointerdown',()=>{if(front!==id)focusWindow(id)},true)
+ function raise(){
+  if(front!==id&&!w.hidden&&!w.dataset.hiding&&!restoring)focusWindow(id)
+ }
+ w.addEventListener('pointerdown',raise,true)
+ w.addEventListener('focusin',raise)
  function expand(){
   if(mobile.matches||w.dataset.hiding)return
   const before=w.getBoundingClientRect()
@@ -428,7 +432,11 @@ world.onclick=e=>{
  if(go&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openApp(go.dataset.open)}
 }
 world.onchange=e=>{
- if(e.target.matches('.language select'))location.assign((e.target.value==='en'?'/':'/'+e.target.value+'/')+location.search+location.hash)
+ if(!e.target.matches('.language select'))return
+ const dest=new URL(location.href)
+ dest.pathname=e.target.value==='en'?'/':'/'+e.target.value+'/'
+ dest.searchParams.set('home','classic')
+ location.assign(dest.href)
 }
 window.addEventListener('keydown',e=>{
  if(!$('.desk-stage').hidden)return
@@ -442,10 +450,9 @@ window.addEventListener('keydown',e=>{
 const legacyCases={'x-agent':'work/x-agent/',xerpaai:'work/xerpaai/',uxlink:'cv/#uxlink',tavi:'work/tavi/',xpense:'work/xpense/'}
 const aliases={'try-tavi':'tavi',media:'products',pins:'photos','brain-dumps':'notes',projects:'products',stages:'products',results:'about',earlier:'about',approach:'about',activity:'moments',engineering:'lab',leadership:'about',links:'contact'}
 function route(first=false,forward=false){
- const key=location.hash.slice(1)
+ const key=location.hash.slice(1)||'desktop'
  const project=key.match(/^(?:media\/|screen-)(x-agent|tavi|xerpaai|uxlink)$/)?.[1]
  const id=project?'products':Object.hasOwn(aliases,key)?aliases[key]:key
- if(!key){scene.present();return}
  if(Object.hasOwn(legacyCases,key)){
    const dest=new URL(base+legacyCases[key],location.origin)
    dest.search=location.search
@@ -469,13 +476,19 @@ function clock(){
  const time=new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit'})
  document.querySelectorAll('.menu time,.status time').forEach(el=>el.textContent=time)
 }
+function focusFront(prior){
+ const w=opened.get(front)
+ const fallback=prior?world.querySelector((mobile.matches?'.phone-home':'.dock')+' [data-open="'+prior+'"]'):null
+ const target=front==='search'&&!mobile.matches?w.querySelector('input'):w||fallback
+ target?.focus({preventScroll:true})
+}
 // Restore the actual window stack, not just the active window.
-function restore(){
+function restore(initial=false){
  clearGesture()
  const state=history.state
- const returning=!scene.zoom.atDesk
+ const returning=!initial&&!scene.zoom.atDesk
  const prior=front
- if(!location.hash){
+ if(!location.hash&&!state?.windows){
   if(light.open)light.close()
   scene.present()
   return
@@ -495,9 +508,10 @@ function restore(){
      {duration:185,easing:'cubic-bezier(.21,.83,.23,1)'})
   }
   if(front==='photos'&&Number.isInteger(state?.photo))preview(state.photo)
+  else if(!light.open&&!returning)focusFront(prior)
  }finally{restoring=false}
 }
-window.addEventListener('popstate',restore)
+window.addEventListener('popstate',()=>restore())
 function canZoomOut(){
  const previous=history.state?.previous
  return previous===''||(previous==null&&order.length<=1)
@@ -520,17 +534,16 @@ const scene=createScene({world,open:openApp,motion,selector,
  leave(){
   visited=true
   world.querySelectorAll('video').forEach(v=>v.pause())
-  if(!location.hash)return
-  if(history.state?.previous==='')history.back()
-  else history.pushState({windows:[]},'',base+location.search)
+  window.dispatchEvent(new Event('mixtape-home'))
  }
 })
 const clearGesture=installGestures(world,scene.zoom,motion,canZoomOut,stepBack)
 clock();setInterval(clock,15000)
-if(history.state?.windows)restore()
+if(history.state?.windows)restore(true)
 else{
  route(true)
  history.replaceState({windows:order.slice()},'',location.href)
+ focusFront()
 }
 
 
