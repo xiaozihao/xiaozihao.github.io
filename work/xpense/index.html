@@ -104,17 +104,27 @@
     }
   ]
 }</script>
-<script defer src="/portfolio/studio.js?v=eva1"></script>
+
+<link rel="stylesheet" href="/world/pages/paper.css"/>
+<script defer src="/world/pages/paper.js"></script>
 </head>
 <body>
-<header><nav aria-label="Main navigation" class="wrap"><a aria-label="Zihao Xiao" class="brand" href="/"><img alt="" height="34" src="/assets/avatar.jpg" width="34"/><span><i>zihao</i>xiao</span></a><div class="menu" id="links"><a href="/#results">Impact</a><a href="/#projects">Work</a><a href="/#approach">Approach</a><a href="/#work">Open source</a><a href="/#stages">Decisions</a><a href="/blog/">Writing</a><a href="/#contact">Contact</a><a class="nav-cv" href="/cv/">CV</a></div><a class="pdf" href="/cv/">CV</a><details class="lang"><summary aria-label="Choose language · EN">EN</summary><div class="languages"><a aria-current="page" href="/work/xpense/" hreflang="en" lang="en">English</a><a href="/zh/work/xpense/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/ja/work/xpense/" hreflang="ja" lang="ja">日本語</a></div></details><button aria-controls="links" aria-expanded="false" aria-label="Navigation" class="menu-toggle" hidden="" type="button"><span></span><span></span></button></nav></header>
+<header class="paper-bar">
+<nav aria-label="Navigation">
+  <a class="brand" href="/#desktop" aria-label="Home"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M11 5 4 12l7 7M4 12h16"/></svg><b>Home</b></a>
+  <span class="paper-title">Xpense</span>
+  <div class="paper-tools"><details class="lang"><summary aria-label="Choose language · EN">EN</summary><div class="languages"><a aria-current="page" href="/work/xpense/" hreflang="en" lang="en">English</a><a href="/zh/work/xpense/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/ja/work/xpense/" hreflang="ja" lang="ja">日本語</a></div></details>
+    <button type="button" class="paper-size" hidden aria-label="Expand window" title="Expand window" data-max="Expand window" data-min="Restore window"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/><path d="M8 3v5H3m14 0h-5V3m0 14v-5h5M3 12h5v5"/></svg></button>
+  </div>
+</nav>
+</header>
 <main class="study">
 <article>
 <div class="study-intro">
 <div class="study-copy">
-<a class="study-mark" href="/#work">Xpense · x402</a>
+<a class="study-mark" href="/#lab">Xpense · x402</a>
 <h1>A tool asks for payment. <em>What happens next?</em></h1><p>I implemented the HTTP 402 flow in Xpense, our Web3 payments SDK for AI agents. The app authorizes payment. The SDK retries at most once and only with a payment credential.</p>
-<a class="study-author" href="/#results"><img src="/assets/avatar.jpg" alt="" width="42" height="42"><span>Zihao Xiao (Haozi) · 肖子浩<small>AI Agent Tech Lead</small></span></a>
+<a class="study-author" href="/#about"><img src="/assets/avatar.jpg" alt="" width="42" height="42"><span>Zihao Xiao (Haozi) · 肖子浩<small>AI Agent Tech Lead</small></span></a>
 </div>
 <dl class="payment-flow"><div><dt>402</dt><dd>Tool requests payment</dd></div><div><dt>0</dt><dd>Retries without a credential</dd></div><div><dt>1</dt><dd>Retry at most with a credential</dd></div></dl>
 </div>

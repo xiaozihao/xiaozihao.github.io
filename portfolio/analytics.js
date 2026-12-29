@@ -84,12 +84,23 @@
   const observer = new IntersectionObserver(entries=>{
     for(const {target,isIntersecting} of entries){
       clearTimeout(timers.get(target))
+      timers.delete(target)
       if(isIntersecting) timers.set(target,setTimeout(()=>{
-        if(!document.hidden) {count('project_'+target.id);observer.unobserve(target)}
+        if(!document.hidden && target.isConnected) {
+          count('project_'+(target.dataset.projectId||target.id))
+          observer.unobserve(target)
+        }
+        timers.delete(target)
       },1500))
     }
   },{rootMargin:'-15% 0px -15% 0px'})
-  for(const id of ['xerpaai','tavi','x-agent','uxlink']){
+  const projects=['xerpaai','tavi','x-agent','uxlink']
+  document.addEventListener('portfolio-projects',e=>{
+    for(const panel of e.target.querySelectorAll('[data-project-id]')){
+      if(projects.includes(panel.dataset.projectId)) observer.observe(panel)
+    }
+  })
+  for(const id of projects){
     const node=document.getElementById(id)
     if(node) observer.observe(node)
   }

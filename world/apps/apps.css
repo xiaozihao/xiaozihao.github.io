@@ -1,0 +1,282 @@
+.za {
+  --za-pad: clamp(10px, 3.5cqi, 23px);
+  --za-inset: clamp(12px, 3cqi, 18px);
+  --za-rule: #a8afb9;
+  --za-ink: #142338;
+  --za-blue: #254f88;
+  --za-pressed: linear-gradient(#5aafff, #0c79ef 53%, #0054d7);
+  min-height: 100%;
+  padding: var(--za-pad);
+  background: repeating-linear-gradient(90deg, #cdd4df 0 2px, #c5ceda 2px 3px, #cbd3de 3px 6px);
+  color: var(--za-ink);
+  font: 15px/1.48 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.za :is(h2,h3,figure,p) {margin: 0}
+.za :is(h2,h3) {line-height: 1.25; color: #101822; font-weight: bold}
+.za h2 {font-size: clamp(20px, 4.1cqi, 24px); letter-spacing: -.025em}
+.za h2 em {font-style: normal}
+.za h3 {font-size: 17px}
+.za p {color: #333f50; text-wrap: pretty}
+.za :is(h2,h3,p) + p {margin-top: .45em}
+.za :is(a,button) {color: inherit; font: inherit; text-decoration: none; cursor: pointer; text-align: inherit}
+.za button {border: 0; padding: 0; background: none}
+.za :is(a,button):focus-visible {outline: 3px solid #045bbd; outline-offset: 1px}
+.za svg {flex-shrink: 0}
+.za .za-actions {display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; margin: 14px 0}
+.za :is(.za-btn,.za-link) {
+  display: inline-flex; gap: 6px; align-items: center; justify-content: center;
+  font-size: 14px; line-height: 1.32; font-weight: bold;
+  min-height: 38px; color: var(--za-blue);
+}
+.za .za-btn {
+  border: 1px solid #88929e; border-radius: 9px; color: #25364c;
+  padding: 8px 15px; background: linear-gradient(#fff,#f7f9fc 47%,#e3e8ef 51%,#f5f8fa);
+  box-shadow: inset 0 1px 1px white, 0 1px 1px #fff9, 0 1px 2px #14273840;
+  text-shadow: 0 1px white;
+}
+.za .za-dark, .za .za-launch {
+  border-color: #214982; border-radius: 9px; color: white; text-shadow: 0 -1px #002b6a;
+  background: linear-gradient(#91b4e0,#5386c5 48%,#3566aa 51%,#427cc8);
+  box-shadow: inset 0 1px 1px #fffa, 0 1px 1px #fff8;
+}
+.za .za-btn:is(:hover,:active), .za .za-launch:hover {background: var(--za-pressed); color: white; text-shadow: 0 -1px #004f9c}
+.za .za-link:hover {text-decoration: underline; text-underline-offset: 3px}
+.za h3 a.za-link {font: inherit; min-height: 28px; color: inherit}
+.za-head {margin: 3px 4px 14px; text-shadow: 0 1px #fffe}
+.za-head h2 {color: #394d66}
+.za :is(.za-letter,.za-cases,.za-project,.za-repo,.za-event,.za-service) {
+  background: white;
+  padding: var(--za-inset);
+  border-radius: 11px;
+  border: 1px solid var(--za-rule);
+  box-shadow: inset 0 1px 2px #31486418, 0 1px 1px #fff9;
+}
+.za-intro {display: flex; align-items: center; gap: var(--za-inset); padding: 3px 4px; text-shadow: 0 1px #fff}
+.za-intro figure {
+  flex-shrink: 0; padding: 3px;
+  background: linear-gradient(#fff,#e2e6ef); border: 1px solid #8996a7;
+  border-radius: 11px; box-shadow: 0 1px 2px #1c2d4355;
+}
+.za-intro figure img {display: block; width: clamp(64px, 17cqi, 84px); height: auto; border-radius: 7px}
+.za-intro p {color: #465675; font-size: 14px; margin: 3px 0}
+.za-intro strong {font-size: 14px; display: block}
+.za-letter {margin-top: 13px}
+.za .za-cases {padding: 0; overflow: hidden}
+.za .za-case {
+  display: grid; grid-template-columns: 5em 1fr auto; align-items: center; gap: 10px;
+  padding: 11px var(--za-inset); min-height: 46px;
+}
+.za-cases a + a {border-top: 1px solid #c6c9cd}
+.za-cases a:focus-visible {outline-offset: -3px}
+.za-cases b {color: #385383}
+.za-cases svg {color: #78828c; stroke-width: 2.5px}
+.za-cases .za-case:is(:hover,:active) {background: var(--za-pressed); color: white}
+.za-cases .za-case:is(:hover,:active) * {color: white}
+.za-project + .za-project {margin-top: 15px}
+.za-project h2 {margin-top: 9px}
+.za-project :is(video,.za-shot,img) {display: block; width: 100%; border-radius: 6px}
+.za-project :is(video,img) {box-shadow: 0 0 0 1px #17273538}
+.za-project video {background: #10141d}
+.za-demo {position: relative}
+.za .za-launch:not([hidden]) {
+  display: flex; align-items: center; gap: 7px; position: absolute; left: 4%; bottom: 8%;
+  padding: 7px 13px; border: 1px solid #002357; font-size: 14px; font-weight: bold;
+}
+.za-launch span {font-size: 12px}
+.za-project .za-shot {cursor: zoom-in}
+.za-project small {font-size: 12px; display: block; margin-top: 7px; color: #505e71}
+.za-project .za-actions, .za-repo .za-actions {margin: 5px 0 0}
+.za-repo {
+  display: grid; grid-template-columns: clamp(54px, 17cqi, 90px) minmax(0,1fr);
+  align-items: start; gap: var(--za-inset);
+}
+.za-repo :is(code,img) {
+  width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top;
+  border-radius: 10px; box-shadow: 0 0 0 1px #26384c44, 0 1px 3px #19253533;
+}
+.za-repo code {display: grid; place-items: center; background: linear-gradient(#67798c,#1f334e); color: white; font-size: clamp(15px, 4cqi, 24px)}
+.za-repo p,.za-event p,.za-service p {font-size: 14px; margin: 4px 0}
+.za :is(.za-repo,.za-event,.za-service):has(+ article) {border-bottom: none; border-bottom-left-radius: 0; border-bottom-right-radius: 0; box-shadow: none}
+.za article + :is(.za-repo,.za-event,.za-service) {border-top-left-radius: 0; border-top-right-radius: 0; border-top-color: #c8cdd3}
+.za-lab > .za-btn {margin-top: 15px}
+.za-work .za-head p {margin-top: 10px}
+.za-contact {display: grid; align-content: center}
+.za-paper {padding: clamp(16px,5cqi,32px); background: #fffefa; box-shadow: 0 2px 6px #21314548; border-radius: 3px}
+.za-paper::before {
+  content: ""; display: block; height: 6px; margin-bottom: 20px;
+  background: repeating-linear-gradient(-55deg,#bb4440 0 12px,transparent 12px 23px,#436495 23px 35px,transparent 35px 46px);
+}
+.za-paper .za-head {margin-inline: 0}
+.za-address, .za-address a {display: flex; align-items: center; gap: 8px; flex-wrap: wrap}
+.za-address {padding-block: 8px; border-block: 1px solid #ccd4de}
+.za-address a {font-size: clamp(15px,3cqi,18px); font-weight: bold; color: var(--za-blue); min-height: 38px}
+.za-address a:hover {text-decoration: underline}
+.za-address button {padding: 7px 11px; font-size: 13px}
+.za-paper footer {text-align: right; margin-top: 12px; color: #344d74; font: italic 25px Georgia,serif}
+
+/* Each line of text sits in a single 24px rule on the notepad. */
+.za-notes {
+  --za-margin: clamp(26px,7cqi,44px);
+  padding: 0 0 24px;
+  background:
+    linear-gradient(90deg,transparent calc(var(--za-margin) - 11px),#ca635986 0 calc(var(--za-margin) - 10px),transparent 0),
+    repeating-linear-gradient(transparent 0 11px,#94a4a688 11px 12px,transparent 12px 24px),linear-gradient(#fff0a7,#fff8c9);
+  color: #3d3015;
+}
+.za-notes .za-head {margin: 0; padding: 0 var(--za-margin); text-shadow: 0 1px #fff9}
+.za-notes h2 {color: #5c4223; line-height: 48px}
+.za-notes .za-case {padding: 12px var(--za-pad) 12px var(--za-margin); grid-template-columns: 6em 1fr auto; line-height: 24px; font-weight: 600}
+.za-notes small {color: #73562e; font-weight: normal; font-size: 13px; font-variant-numeric: tabular-nums}
+.za-notes .za-case:hover {background: #c798222a}
+.za-notes .za-btn {margin: 18px var(--za-margin) 0; border-color: #ad8956; color: #674115; background: linear-gradient(#fffbdc,#ebcb80)}
+@container (max-width: 470px) {
+  .za-intro h2 {font-size: clamp(18px, 5.3cqi, 21px)}
+  .za-intro strong {font-size: 13px}
+  .za .za-case {grid-template-columns: 1fr auto; gap: 0 8px}
+  .za .za-case svg {grid-column: 2; grid-row: 1 / 3}
+  .za .za-actions {gap: 5px 9px}
+  .za .za-btn {padding-inline: 11px; gap: 4px}
+  .za .za-repo .za-actions {row-gap: 0}
+  .za-address a svg {display: none}
+}
+@container (max-width: 359px) {
+  .za-about .za-btn {padding-inline: 10px; font-size: 13px}
+  .za-about .za-btn svg {display: none}
+}
+
+/* Classic windows. Keep the grouped list background continuous in zoomed windows. */
+.sheet:is([data-id=work],[data-id=moments],[data-id=contact]) .contents {
+  background: repeating-linear-gradient(90deg,#cbd3df 0 2px,#c4cdd9 2px 3px,#ced5df 3px 6px);
+}
+.sheet:is([data-id=work],[data-id=moments],[data-id=contact]) .za {
+  background: transparent;
+  --za-rule: #999faa;
+  --za-blue: #315482;
+  --za-inset: clamp(12px,3.6cqi,20px);
+  padding-block: clamp(18px,5cqi,32px);
+}
+.sheet:is([data-id=work],[data-id=moments]) .za-head h2 {
+  color: #3e526d; font-size: clamp(18px,4cqi,22px); text-shadow: 0 1px 0 #fff;
+}
+.sheet:is([data-id=work],[data-id=moments]) .za article {
+  position: relative; padding-right: calc(var(--za-inset) + 19px);
+  border-color: var(--za-rule); box-shadow: inset 0 1px 2px #1529431c;
+}
+.sheet:is([data-id=work],[data-id=moments]) .za article + article {
+  border-top-color: #c0c5cd; box-shadow: none;
+}
+.sheet:is([data-id=work],[data-id=moments]) .za article:last-child {box-shadow: 0 1px 1px #fffd}
+.sheet:is([data-id=work],[data-id=moments]) .za article p {margin: 5px 0 0; font-size: 15px; color: #465064}
+.sheet:is([data-id=work],[data-id=moments]) .za article a::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+}
+.sheet:is([data-id=work],[data-id=moments]) .za article::after {
+  content: ""; width: 8px; height: 8px; border: solid #818995; border-width: 3px 3px 0 0;
+  position: absolute; right: var(--za-inset); top: 50%; transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+.sheet:is([data-id=work],[data-id=moments]) .za article a:hover {text-decoration: none}
+.sheet:is([data-id=work],[data-id=moments]) .za article:has(a:is(:hover,:active)) {
+  background: var(--za-pressed); text-shadow: 0 -1px #064393;
+}
+.sheet:is([data-id=work],[data-id=moments]) .za article:has(a:is(:hover,:active)) :is(h3,p,a) {color: white}
+.sheet:is([data-id=work],[data-id=moments]) .za article:has(a:is(:hover,:active))::after {border-color: white}
+.sheet[data-id=work] .za-head p {color: #2f3f54; line-height: 1.6}
+.sheet[data-id=work] .za-actions {gap: 10px; margin: 18px 0 24px}
+.sheet[data-id=work] .za-btn {flex: 1; min-height: 44px; font-size: 16px}
+.sheet[data-id=work] h3 a {min-height: 0}
+.sheet[data-id=work] h3 svg {display: none}
+
+/* Use the same artwork as the SpringBoard links to the event, LinkedIn and GitHub. */
+.sheet[data-id=moments] .za-event {
+  display: grid; grid-template-columns: clamp(39px,10cqi,55px) minmax(0,1fr);
+  column-gap: clamp(10px,3cqi,18px);
+}
+.sheet[data-id=moments] .za-event::before,
+.sheet[data-id=contact] .za-paper > a::before {
+  content: ""; aspect-ratio: 1; background: url(../classic/icons.webp) 0 33.333% / 400% 400%;
+  grid-row: 1 / 4; width: 100%; filter: drop-shadow(0 1px 1px #15253544);
+}
+.sheet[data-id=moments] .za-event:has(a[href*="linkedin.com"])::before,
+.sheet[data-id=contact] .za-paper > a::before {background-position: 100% 100%}
+.sheet[data-id=moments] .za-event:has(a[href*="github.com"])::before {background-position: 66.667% 100%}
+.sheet[data-id=moments] .za-event a {justify-self: start; min-height: 0; margin-top: 8px; font-size: 13px}
+.sheet[data-id=moments] .za-event svg {width: 13px; height: 13px}
+
+/* Address Book portrait and contact methods. */
+.sheet[data-id=contact] .za-contact {align-content: start}
+.sheet[data-id=contact] .za-paper {
+  background: none; box-shadow: none; padding: 0; display: grid;
+  grid-template-columns: clamp(68px,18cqi,94px) minmax(0,1fr); gap: 0 16px;
+  width: min(100%,540px); margin-inline: auto;
+}
+.sheet[data-id=contact] .za-paper::before {
+  grid-area: 1 / 1 / 3; width: 100%; height: auto; aspect-ratio: 1; margin: 0; align-self: center;
+  background: url(/assets/avatar.jpg) center / cover; border: 3px solid white; border-radius: 10px;
+  box-shadow: 0 0 0 1px #8895a6,0 2px 4px #22364e44;
+}
+.sheet[data-id=contact] .za-paper footer {
+  grid-area: 1 / 2; align-self: end; margin: 0; text-align: left; color: #101925;
+  text-shadow: 0 1px white; font: bold clamp(23px,6cqi,29px)/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+.sheet[data-id=contact] .za-head {grid-area: 2 / 2; margin: 3px 0 0}
+.sheet[data-id=contact] .za-head h2 {font-size: 16px; letter-spacing: 0}
+.sheet[data-id=contact] .za-head p {margin-top: 4px; color: #39495e; font-size: 14px}
+.sheet[data-id=contact] :is(.za-address,.za-paper > a) {
+  grid-column: 1 / -1; padding: 6px var(--za-inset); border: 1px solid var(--za-rule);
+  min-height: 54px; background: #fff; gap: 6px 10px;
+}
+.sheet[data-id=contact] .za-address {
+  border-radius: 11px 11px 0 0; border-bottom: 0; margin-top: 24px;
+  box-shadow: inset 0 1px 2px #1424401a;
+}
+.sheet[data-id=contact] .za-address a {color: #1d385d; font-size: clamp(15px,3.6cqi,17px); min-width: 0}
+.sheet[data-id=contact] .za-address button {margin-left: auto; min-height: 34px; border-radius: 7px}
+.sheet[data-id=contact] .za-paper > a {
+  justify-content: start; border-radius: 0 0 11px 11px; border-top-color: #c6c9ce;
+  box-shadow: 0 1px 1px white; font-size: 16px; color: #1d385d;
+}
+.sheet[data-id=contact] .za-paper > a::before {width: 25px}
+.sheet[data-id=contact] .za-paper > a svg {margin-left: auto}
+.sheet[data-id=contact] .za-paper > a:is(:hover,:active) {color: white; text-decoration: none; background: var(--za-pressed)}
+
+/* Project library with a ruled blueprint header and alternating source rows. */
+.sheet[data-id=lab] .contents {background: #dee5ee}
+.sheet[data-id=lab] .za-lab {background: transparent; padding: 0 0 14px; text-align: center}
+.sheet[data-id=lab] .za-head {
+  margin: 0; padding: 11px var(--za-pad); text-align: left; border-bottom: 1px solid #173652;
+  background: repeating-linear-gradient(90deg,#ffffff12 0 1px,transparent 1px 12px),
+    repeating-linear-gradient(#ffffff12 0 1px,transparent 1px 12px),linear-gradient(#548acc,#255584);
+  box-shadow: inset 0 1px #e2f3ff77;
+}
+.sheet[data-id=lab] .za-head h2 {font-size: 18px; color: white; text-shadow: 0 -1px 1px #162d51}
+.sheet[data-id=lab] .za .za-repo {
+  grid-template-columns: clamp(55px,15cqi,88px) minmax(0,1fr); text-align: left; align-items: center;
+  padding: 10px var(--za-pad); border: none; border-bottom: 1px solid #bac8d8; border-radius: 0;
+  box-shadow: inset 0 1px #fff; background: #fff;
+}
+.sheet[data-id=lab] .za-repo:nth-of-type(even) {background: #edf3fa}
+.sheet[data-id=lab] .za-repo :is(code,img) {
+  border: 3px solid white; border-radius: 4px; box-shadow: 0 0 0 1px #8799ae,0 2px 3px #142d4c44;
+}
+.sheet[data-id=lab] .za-repo code {font-family: Menlo,monospace; color: #bbefac; font-size: clamp(15px,3.8cqi,22px)}
+.sheet[data-id=lab] .za-repo p {margin: 2px 0; line-height: 1.4}
+.sheet[data-id=lab] h3 a {min-height: 22px}
+.sheet[data-id=lab] h3 svg {color: #517094}
+.sheet[data-id=lab] .za-actions {margin: 2px 0 0; gap: 0 16px}
+.sheet[data-id=lab] .za-actions a {min-height: 26px; font-size: 13px; gap: 4px}
+.sheet[data-id=lab] .za-actions svg {width: 13px; height: 13px}
+.sheet[data-id=lab] .za-btn {border-radius: 6px; min-height: 32px; padding: 6px 14px}
+@container (max-width: 470px) {
+  .sheet[data-id=lab] .za-repo {align-items: start}
+  .sheet[data-id=lab] .za-actions a {min-height: 36px}
+  .sheet[data-id=contact] .za-address button {min-height: 38px}
+  .sheet[data-id=contact] .za-paper {column-gap: 12px}
+}
+@container (max-width: 359px) {
+  .sheet[data-id=contact] .za-address button {width: 100%; margin-bottom: 4px}
+  .sheet[data-id=work] .za-btn {font-size: 14px}
+}

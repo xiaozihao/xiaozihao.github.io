@@ -1,0 +1,19 @@
+/* Photo library */
+.classic .gallery{padding:0;min-height:100%;background:linear-gradient(#38393d,#212225);color:#fff}
+.classic .gallery .albumhead{display:flex;gap:9px;align-items:center;justify-content:space-between;position:sticky;z-index:12;top:0;padding:10px 16px;background:linear-gradient(#55565b,#36373b);border-bottom:1px solid #191919;box-shadow:0 1px #fff2}
+.classic .albumhead h2{font-size:19px;font-weight:550;color:#fff;text-shadow:0 -1px #000;letter-spacing:0}
+.classic .albumhead .mode{display:flex}
+.classic .mode button,.classic .gallery footer button{border:1px solid #202123;width:auto;margin:0;padding:5px 12px;font:600 13px/1.32 Helvetica,Arial;color:#222;background:var(--chrome);text-shadow:0 1px #fff;border-radius:5px}
+.classic .mode button:first-child{border-radius:6px 0 0 6px}
+.classic .mode button+button{border-radius:0 6px 6px 0;border-left:none}
+.classic .gallery .prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:17px}
+.classic .prints button{display:block;position:relative;width:100%;aspect-ratio:1.48;margin:0;box-shadow:0 3px 8px #0007;border:4px solid #fff;border-radius:1px;background:white;overflow:hidden}
+.classic .prints button img{display:block;object-fit:cover;width:100%;height:100%;border-radius:0;min-height:0;max-height:none}
+.classic .prints button[data-picture="0"] img{object-position:50% 43%}
+.classic .gallery.flow{background:linear-gradient(#141418,#0b0b0d 68%,#343438 69%,#070708)}
+.classic .flow .prints{display:flex;align-items:center;justify-content:center;position:relative;perspective:130cqi;height:clamp(215px,46cqi,425px);overflow:hidden;touch-action:pan-y}
+.classic .flow .prints button{position:absolute;width:48%;transform:translateX(var(--offset)) rotateY(var(--angle)) scale(var(--zoom));transition:transform .44s cubic-bezier(.24,.9,.19,1);-webkit-box-reflect:below 4px linear-gradient(transparent 51%,#0005)}
+.classic .flow .prints button img{object-fit:contain}
+.classic .gallery footer{display:flex;align-items:center;justify-content:center;gap:18px;padding:0 16px 20px}
+.classic .gallery footer strong{font-size:15px;min-width:126px;text-align:center}
+.classic .gallery footer button{padding:6px;border-radius:50%}
