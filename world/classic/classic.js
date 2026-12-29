@@ -3,8 +3,8 @@ import {createScene} from './entry.js?v=motion1'
 import {base,lang,t,names,gh,li,mail} from '../shared/copy.js'
 import {physics} from './gravity.js?v=motion1'
 import {icon} from '../shared/icons.js'
-import {renderApp} from '../apps/apps.js?v=interaction1'
-import {renderChat} from '../conversation/chat.js?v=interaction1'
+import {renderApp} from '../apps/apps.js?v=deck2'
+import {renderChat} from '../conversation/chat.js?v=deck2'
 
 const $=sel=>document.querySelector(sel)
 const world=$('#world'), mobile=matchMedia('(max-width:700px)'), motion=matchMedia('(prefers-reduced-motion:reduce)')
@@ -80,7 +80,7 @@ function about(){
  <nav class="social">${channels.map(([url,title,mark])=>`<a ${url==='ask'?target('ask'):'href="'+url+'"'} ${url.startsWith('https')?'target="_blank" rel="noopener"':''}><span>${mark}</span>${title}</a>`).join('')}</nav>
  <section class="letter">
  <h2>${t('hi, i’m zihao','你好，我是子浩','こんにちは、肖子浩です。')}</h2>
- <p>${t('I lead a team of about 20 people across product and engineering. I still write code.','我带着一支约 20 人的产品和研发团队，自己也写代码。','約20人のプロダクト・開発チームを率いながら、自分でもコードを書いています。')}</p>
+ <p>${t('I lead a team of about 10 people across product and engineering. I still write code.','我带着一支约 10 人的产品和研发团队，自己也写代码。','約10人のプロダクト・開発チームを率いながら、自分でもコードを書いています。')}</p>
  <p>${t('At','在','')} <a href="${base}work/x-agent/">X-Agent</a>${t(', I built the preview and publishing tools so customers could change an app and ship it themselves.','，我做了预览和发布工具。客户改完应用，自己就能上线。',' では、利用者が自分でアプリを編集して公開できるように、プレビューと公開機能を作りました。')}</p>
  <p>${t('For','做','')} <a data-open="tavi" href="#try-tavi">Tavi</a>${t(', my team connected Telegram to a wallet. You can ask for a quote in chat and decide whether to trade.',' 时，我带队把 Telegram 和钱包接起来。你在聊天里问价，确认后才会交易。',' では Telegram とウォレットをつなぎ、チャットで見積もりを取り、確認後に取引できるようにしました。')}</p>
  <button data-open="products">${t('see my projects','看看我做的产品','プロジェクトを見る')} →</button></section>

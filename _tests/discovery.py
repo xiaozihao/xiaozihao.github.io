@@ -175,7 +175,17 @@ for node in xml:
     japanese = ("https://qiita.com/", "https://zenn.dev/")
     medium = "https://xagentai.medium.com/"
     if not section:
-        assert 'class="assembly"' in html and '/portfolio/assembly/shift.js' in html
+        # The interactive entry point is the cassette deck. The older assembly
+        # is reserved for the static, script-free version.
+        active = html.split('<div id="tape">',1)[1].split('<template',1)[0]
+        assert 'class="assembly"' in html and '/world/tape/player.js' in html, url
+        assert 'id="player"' in active and 'class="cinema-link"' in active, url
+        assert re.findall(r'href="([^"]+)" data-track="\d+"', active) == [
+            base + f"work/{slug}/" for slug in ("x-agent","tavi","xpense")
+        ], url
+        assert all(term in active for term in ('Zihao Xiao', '肖子浩', 'Haozi', 'Web3', 'id="zihao-xiao"', XPENSE_COMMIT)), url
+        assert 'AI-first' in active or 'AIファースト' in active
+        assert re.search(r'(about |約|约 ?)10(?!\d)', active), url
         for project, article in (("x-agent", "db08d5ef80e3"), ("tavi", "f91c5392e584")):
             card, = (row for row in re.findall('<div class="refs">(.*?)</div>', html, re.S)
                      if f'data-open-screen="{project}"' in row)

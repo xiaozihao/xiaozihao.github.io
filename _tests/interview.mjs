@@ -72,7 +72,7 @@ for (const [lang,title] of ['AI Agent Tech Lead', 'AI Agent 技术负责人', 'A
  const previous=await check('X-Agent','overview',undefined,lang)
  const hire=await check(['Why should we hire him?', '为什么要招他？', 'なぜ彼を採用すべきですか？'][lang], 'hire', previous, lang)
  assert.equal(hire.lang, lang)
- assert.match(hire.facts[0], /XerpaAI.*20.*X-Agent/)
+ assert.match(hire.facts[0], /XerpaAI.*10.*X-Agent/)
  assert(hire.sources.includes('xerpaai') && hire.sources.includes('x-agent'))
  const judgment=await check(['How does he decide where to use AI?', '他如何判断哪些业务适合用 AI？', 'どの業務にAIを使いますか？'][lang], 'judgment', hire, lang)
  assert.equal(judgment.lang, lang)

@@ -1,4 +1,13 @@
 (() => {
+  const bar = document.querySelector('.paper-bar')
+  const updateProgress = () => {
+    const height = document.documentElement.scrollHeight - innerHeight
+    bar.style.setProperty('--read', height > 0 ? Math.max(0, Math.min(1, scrollY / height)) : 0)
+  }
+  addEventListener('scroll', updateProgress, {passive:true})
+  addEventListener('pageshow', updateProgress)
+  addEventListener('resize', updateProgress)
+  if (window.ResizeObserver) new ResizeObserver(updateProgress).observe(document.body)
   const lang = document.querySelector('.paper-tools .lang')
   document.addEventListener('click', event => {
     if (!lang.contains(event.target)) lang.open = false

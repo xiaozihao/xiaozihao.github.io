@@ -201,7 +201,7 @@ export function renderChat(id, ctx) {
         if (state.value) bubble.append(el('strong','value',state.value),el('span','detail',state.detail))
         suggest(state.prompts)
       } else {
-        const {answer,names} = await import('../../portfolio/chat/agent.js?v=roles24')
+        const {answer,names} = await import('../../portfolio/chat/agent.js?v=deck2')
         if (job !== task || task.signal.aborted) throw new Error('Cancelled')
         const result = await answer(question, state, lang, task.signal)
         if (job !== task) return

@@ -2,7 +2,7 @@
 
 [Zihao Xiao (Haozi) · 肖子浩](https://xiaozihao.github.io/) · AI Agent Tech Lead · [@lessthanno](https://github.com/lessthanno)
 
-I lead a product and engineering team of about 20. I built X-Agent’s preview and publishing UI and designed source recovery so customers can keep editing saved apps after a sandbox expires. I led the Telegram Mini App and wallet integration for Tavi. Customers can compare quotes in chat, with a separate decision to authorize a trade.
+I lead a product and engineering team of about 10. I built X-Agent’s preview and publishing UI and designed source recovery so customers can keep editing saved apps after a sandbox expires. I led the Telegram Mini App and wallet integration for Tavi. Customers can compare quotes in chat, with a separate decision to authorize a trade.
 
 I’m open to AI Engineer, AI Agent Engineer, AI Product Engineer and Web3 Engineer roles in Shanghai, Shenzhen and Hong Kong. [My CV](https://xiaozihao.github.io/cv/#roles) links each role to a project. For example, I [implemented HTTP 402 retries](https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1) in our team’s Xpense payments SDK.
 

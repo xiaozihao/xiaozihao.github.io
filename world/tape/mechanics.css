@@ -1,0 +1,99 @@
+/* The hinge stays against the chassis. Let the cassette clear its upper lip. */
+#tape .bay{perspective:950px;isolation:isolate;align-self:center}
+#tape .transport{position:absolute;inset:4% 2.5%;border-radius:5% / 8%;background:repeating-linear-gradient(90deg,#0002 0 1px, transparent 1px 4px),linear-gradient(153deg,#454649,#1e2022 64%,#363739);box-shadow:inset 0 10px 14px #0009;overflow:hidden}
+#tape .transport:before{content:"";position:absolute;inset:8% 6% 21%;border-radius:8% / 12%;background:linear-gradient(155deg,#151615,#303031);border:1px solid #161616;box-shadow:0 1px 1px #ffffff50,inset 0 3px 7px #000a}
+#tape .transport i{position:absolute;top:50%;left:28%;width:13%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#aaa 0 5%,#555 6% 10%,#111 11% 20%,transparent 21% 36%,#111 37% 54%,#454342 55% 61%,#151516 62%),repeating-conic-gradient(#b5b0a6 0 15deg,#333 15deg 60deg);box-shadow:0 5px 6px #000a,0 0 0 2px #111}
+#tape .transport i+i{left:72%}
+#tape .transport span{position:absolute;inset:77% 41% 7%;background:linear-gradient(90deg,#646565,#d9dbd9 17%,#888 18%,#595857 21%,#ded8cd 38%,#6c6c6c 80%,#222 81%,#bbb 85%,#5b5b5b);border:3px solid #191919;border-radius:5px;box-shadow:0 4px 8px #0008}
+#tape .lid{overflow:visible;transform-origin:50% 100%;transform-style:preserve-3d;position:relative;isolation:auto}
+#tape .lid::after{display:none}
+#tape .carrier,#tape .shield{position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+#tape .shield{transform:translateZ(3px);background:linear-gradient(115deg,#fff2,transparent 43%,#fff2 43.3%,transparent 70%);box-shadow:inset 0 0 5px 2px #0008,inset 0 1px 3px #fff7}
+#tape .carrier{box-shadow:0 2px 1px #080808,0 6px 8px #000b}
+#tape .exchanging .carrier{box-shadow:0 4px 0 #1e1e1e,0 6px 0 #494949,0 7px 1px #111,0 16px 19px #0007}
+#tape .spool{animation:none;transform:rotate(var(--angle,0deg))}
+#tape .spool:last-child{transform:rotate(calc(var(--angle,0deg)*1.3))}
+#tape .glass{position:relative;overflow:hidden}
+#tape .glass:after{position:absolute;content:"";inset:0;background:linear-gradient(110deg,#ffffff30,transparent 44%);border:solid #14110f99;border-width:0 4px}
+#tape .keys button{transition:transform .12s,box-shadow .12s,filter .12s}
+#tape .keys button:active,#tape .keys .armed,#tape .playing .keys .play{transform:translateY(3px);box-shadow:inset 0 1px 3px #0006,inset 0 -1px 1px #fff5;filter:brightness(.96)}
+#tape .play:before{content:"";position:absolute;left:8%;top:16%;width:5px;height:5px;border-radius:50%;background:#873510;box-shadow:0 1px 1px #ffffff70,inset 0 1px 1px #0009}
+#tape .play{position:relative}
+#tape .playing .play:before{background:#fffbd5;box-shadow:0 0 6px 2px #fff39e}
+#tape .playing .lcd{box-shadow:inset 0 2px 6px 2px #080e0a,0 1px 2px white,0 -1px 1px #090f0a,inset 0 0 35px #b0ff7826;text-shadow:0 0 9px #c6ff9d50}
+#tape .strip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(34px,5vw,52px)}
+#tape .strip .tracklist{margin:0;flex:1}
+#tape .strip :is(.sound,.cinema-link){display:flex;align-items:center;justify-content:center;gap:7px;font-weight:530;font-size:14px;color:#52524e;min-height:44px}
+#tape .sound[aria-pressed=false] .audible,#tape .sound[aria-pressed=true] .muted{display:none}
+#tape .strip :is(.sound:hover,.sound[aria-pressed=true],.cinema-link:hover){color:#164ec9}
+#tape .strip .cinema-link{padding-right:6px}
+#tape .strip .sound{padding-left:6px}
+#tape .listen .bar{background:linear-gradient(#f5f4ef,#deddda);border-bottom:1px solid #bbb;gap:12px;padding:8px 12px 8px 18px}
+#tape .bar b{margin-right:auto}
+#tape .running-tape{display:none}
+#tape .is-demo .running-tape{display:flex;justify-content:space-between;width:61px;flex:none;background:#232422;border-radius:7px;box-shadow:0 1px 0 #fff,inset 0 2px 3px #000b;padding:7px;position:relative}
+#tape .running-tape:before{position:absolute;content:"";left:42%;right:42%;top:40%;bottom:40%;background:#928675}
+#tape .running-tape i{border-radius:50%;width:15px;height:15px;background:radial-gradient(circle,#141414 0 28%,transparent 29% 48%,#ddd6c5 49%),repeating-conic-gradient(#fff 0 22deg,#161616 23deg 60deg);transform:rotate(var(--angle,0deg))}
+#tape .running-tape i+i{transform:rotate(calc(var(--angle,0deg)*1.3))}
+#tape .is-demo .close{color:transparent;height:35px;width:45px;margin:3px 0;background:linear-gradient(#ff925a,#ff6227);border-radius:7px;box-shadow:inset 0 1px 2px #ffcb83,inset 0 -3px 1px #ae3d10,0 0 0 1.5px #493022;position:relative;flex:none}
+#tape .is-demo .close:before{content:"";position:absolute;inset:calc(50% - 7px) calc(50% - 6px) auto;width:12px;height:12px;border-radius:1px;background:#24170c}
+#tape .is-demo .close:active{transform:translateY(2px)}
+#tape .is-demo .bar{font-size:clamp(13px,3.6vw,16px)}
+#tape .cinema-page{width:min(94%,1020px);margin:0 auto 48px}
+#tape .return-home{display:inline-flex;gap:6px;align-items:center;padding:10px 4px;margin:0 0 12px;font-weight:550;font-size:15px}
+#tape [hidden]{display:none!important}
+@media(max-width:940px){
+ #tape .strip{gap:8px}
+ #tape .strip .tracklist{gap:9px}
+ #tape .strip .tracklist a{max-width:135px}
+ #tape .strip .sound span{display:none}
+ #tape .strip .sound{width:40px;padding:0}
+}
+@media(max-width:760px){
+ #tape .strip{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;gap:14px}
+ #tape .strip .tracklist{grid-area:1/1/2/3}
+ #tape .strip .sound{justify-self:start;width:auto;padding:0 4px}
+ #tape .strip .sound span{display:inline}
+ #tape .strip .cinema-link{justify-self:end}
+ #tape .ask{margin-top:7px}
+ #tape .strip .tracklist a{max-width:none}
+ #tape .cinema-page{padding-inline:5px}
+ #tape .is-demo .bar{gap:9px;padding-left:12px}
+}
+@media(max-width:410px){
+ #tape .identity small{display:none}
+ #tape nav{gap:13px}
+}
+@media(max-width:350px){#tape .identity{font-size:14px;gap:5px}#tape nav{gap:10px;font-size:13px}}
+#tape .intro .focus-line{font-size:clamp(15px,1.6vw,19px);font-weight:610;color:#222522;letter-spacing:-.02em}
+#tape .intro .focus-line+p{font-size:clamp(14px,1.3vw,16px);margin:5px auto 0;max-width:95%;text-wrap:balance}
+@media(max-width:760px){
+ #tape .intro .focus-line+p{max-width:92%;font-size:13px}
+ #tape .intro{margin-bottom:20px}
+ #tape .collection{padding-top:9px}
+}
+@media(max-height:820px) and (min-width:761px){
+ #tape .collection{padding:15px 0 45px}
+ #tape .intro{margin-bottom:25px}
+ #tape .strip{margin-top:35px}
+}
+#tape .extra{margin:1.5vh auto 5vh;width:min(100%,780px);padding:clamp(19px,4vw,48px);border-radius:18px;background:#fffefa;box-shadow:0 0 0 1px #cecdc6,0 4px 0 -1px white,0 5px 0 -1px #cccac2,0 16px 30px #42382516}
+#tape .extra h2{font-size:clamp(25px,3vw,39px);letter-spacing:-.04em}
+#tape .extra h3{margin:0;font-size:21px}
+#tape .extra p{margin:.6em 0 1em;line-height:1.64;color:#555650}
+#tape .extra a,#tape .extra button{display:inline-flex;align-items:center;gap:6px;font-weight:580;color:#174db9;min-height:40px}
+#tape .extra svg{width:16px;height:16px}
+#tape .extra :is(.za-repo,.za-service,.za-case){border-top:1px solid #dddcd7;padding-top:19px;margin-top:20px}
+#tape .extra :is(.za-repo,.za-intro){display:flex;align-items:center;gap:5%;margin-bottom:20px}
+#tape .extra .za-repo :is(img,code){width:26%;height:auto;flex:none;border-radius:8px}
+#tape .extra code{background:#16221f;color:#ccf9c5;text-align:center;font-size:1.6em;padding-block:4%}
+#tape .extra figure{margin:0}
+#tape .extra .za-intro img{border-radius:50%;width:clamp(72px,16vw,120px);height:auto}
+#tape .extra :is(.za-actions,.za-address){display:flex;align-items:center;gap:8px 19px;flex-wrap:wrap}
+#tape .extra .za-case{display:flex;justify-content:space-between;flex-wrap:wrap}
+#tape .extra .za-case span{font-weight:450;color:#565853}
+#tape .extra .za-btn{padding:8px 16px;color:#252625;border-radius:8px;background:linear-gradient(#fcfcfa,#e5e5e1);box-shadow:0 0 0 1px #c3c2bd,0 2px 0 1px #aaa9a3}
+#tape .extra .za-dark{background:linear-gradient(#ff8244,#ff5e23);box-shadow:0 0 0 1px #c84612,0 2px 0 1px #c54614}
+#tape .extra .za-btn:active{transform:translateY(2px)}
+#tape .extra footer{font-weight:650;justify-content:end;padding:24px 0 0}
+@media(max-width:580px){#tape .extra .za-repo{align-items:flex-start;flex-direction:column;gap:10px}#tape .extra .za-repo :is(img,code){width:44%}}

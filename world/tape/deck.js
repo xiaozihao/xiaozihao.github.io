@@ -1,3 +1,5 @@
+import {createSound} from './sound.js'
+import {mechanism} from './transport.js'
 import {t} from '../shared/copy.js'
 
 const tracks=[
@@ -35,80 +37,118 @@ function cassette(index){
 export function mountDeck(host,tabs,launch){
  const reduce=matchMedia('(prefers-reduced-motion:reduce)')
  const request=new URLSearchParams(location.search).get('tape')
- let index=Math.max(0,tracks.findIndex(([id])=>id===request))
+ const initial=Math.max(0,tracks.findIndex(([id])=>id===request))
  const play=t('Play demo','播放演示','デモ再生')
  host.innerHTML=`<div class="chassis">
- <div class="bay"><button class="lid" aria-label="${play}"></button></div>
+ <div class="bay">
+  <div class="transport" aria-hidden="true"><i></i><i></i><span></span></div>
+  <button class="lid" aria-label="${play}"><span class="carrier"></span><span class="shield" aria-hidden="true"></span></button>
+ </div>
  <div class="controls">
  <div class="badge"><i>Zihao</i><span class="speaker"></span></div>
  <div class="lcd"><div class="readout" aria-live="polite"></div>
  <div class="meter" aria-hidden="true">${Array.from({length:48},(_,i)=>`<i style="--wave:${12+Math.abs(70*Math.sin(i*.31)*Math.cos(i*.61))}%;--speed:${.18+(i*7%13)*.024}s"></i>`).join('')}</div></div>
  <div class="keys"><button aria-label="${t('Previous project','上个项目','前の作品')}" data-step="-1">${svg(marks[0],true)}</button><button class="play">${svg(marks[1])}${play}</button><button aria-label="${t('Next project','下个项目','次の作品')}" data-step="1">${svg(marks[0])}</button></div>
  </div></div>`
+ const sound=createSound()
+ const toggle=document.querySelector('.sound')
+ toggle.onclick=()=>{
+  const on=toggle.getAttribute('aria-pressed')!=='true'
+  toggle.setAttribute('aria-pressed',String(on))
+  sound.enable(on)
+  if(on)sound.hit('key')
+ }
  const lid=host.querySelector('.lid'),lcd=host.querySelector('.readout')
- const change=(next,direction=0)=>{
-  index=(next+tracks.length)%tracks.length
-  const [,name,title,desc]=tracks[index]
-  lid.innerHTML=cassette(index)
+ const carrier=lid.querySelector('.carrier')
+ const playButton=host.querySelector('.play')
+ const motor=mechanism(host,reduce,sound,launch)
+ let index=initial,loaded=initial,busy=false,queued=false
+ function render(i){
+  const [,name,title,desc]=tracks[i]
+  carrier.innerHTML=cassette(i)
   lid.setAttribute('aria-label',name+' · '+play)
   lcd.innerHTML=`<b>${title}</b><small>${desc}</small>`
-  if(direction&&!reduce.matches){
-   lid.firstChild.animate([{transform:'translateX('+direction*65+'%) rotate(3deg)',opacity:.2},{transform:'translateX('+direction*-1.2+'%) rotate(-.3deg)',opacity:1,offset:.81},{transform:'none'}],{duration:395,easing:'cubic-bezier(.15,.8,.26,1)'})
-   lcd.animate([{opacity:.25},{opacity:1}],{duration:210})
-  }
-  tabs.forEach((tab,i)=>{
-   if(i===index)tab.setAttribute('aria-current','true')
+  loaded=i
+ }
+ function select(i){
+  tabs.forEach((tab,k)=>{
+   if(k===i)tab.setAttribute('aria-current','true')
    else tab.removeAttribute('aria-current')
   })
-  if(direction){
-   const u=new URL(location.href)
-   u.searchParams.set('tape',tracks[index][0]);history.replaceState(history.state,'',u)
-  }
  }
- function step(n){change(index+n,n)}
  function run(){
-  host.classList.add('playing')
-  launch(index)
+  if(busy){
+   queued=true
+   playButton.classList.add('armed')
+   return
+  }
+  motor.start(loaded)
  }
- host.querySelector('.play').onclick=run
+ function stop(){
+  queued=false
+  playButton.classList.remove('armed')
+  motor.stop()
+ }
+ async function change(next,direction,drag=0){
+  stop()
+  index=(next+tracks.length)%tracks.length
+  select(index)
+  const u=new URL(location.href)
+  u.searchParams.set('tape',tracks[index][0])
+  history.replaceState(history.state,'',u)
+  if(busy)return
+  busy=true
+  host.setAttribute('aria-busy','true')
+  // A rapid sequence changes the destination, never piles up animations.
+  do{
+   await motor.exchange(direction,drag,()=>render(index))
+   drag=0
+   direction=index===(loaded+1)%tracks.length?1:-1
+  }while(loaded!==index)
+  busy=false
+  host.removeAttribute('aria-busy')
+  if(queued)run()
+ }
+ function step(n,drag=0){
+  const key=host.querySelector('[data-step="'+n+'"]')
+  motor.press(key)
+  change(index+n,n,drag)
+ }
+ playButton.onclick=run
  for(const btn of host.querySelectorAll('[data-step]'))btn.onclick=()=>step(+btn.dataset.step)
  let grab=null,skipped=false
  lid.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return
-  grab=e.clientX;skipped=false
+  skipped=false
+  grab={x:e.clientX,w:lid.offsetWidth,id:e.pointerId}
   lid.setPointerCapture(e.pointerId)
  }
+ function pull(x){return Math.max(-1,Math.min(1,(x-grab.x)/(grab.w*.38)))}
  lid.onpointermove=e=>{
-  if(grab==null)return
-  const delta=e.clientX-grab
-  if(Math.abs(delta)>8)skipped=true
-  if(!reduce.matches)lid.firstChild.style.transform='translateX('+delta*.45+'px)'
+  if(grab?.id!==e.pointerId)return
+  if(Math.abs(e.clientX-grab.x)>7)skipped=true
+  if(!busy&&skipped)motor.pull(pull(e.clientX))
  }
  lid.onpointerup=e=>{
-  if(grab==null)return
-  const delta=e.clientX-grab
+  if(grab?.id!==e.pointerId)return
+  const delta=e.clientX-grab.x,drag=pull(e.clientX)
   grab=null
-  if(Math.abs(delta)>40){skipped=true;step(delta<0?1:-1)}
-  else lid.firstChild.style.transform=''
+  if(Math.abs(delta)>40){skipped=true;step(delta<0?1:-1,drag)}
+  else if(!busy)motor.release()
  }
- lid.onpointercancel=()=>{grab=null;lid.firstChild.style.transform=''}
+ lid.onpointercancel=lid.onlostpointercapture=e=>{
+  if(grab?.id!==e.pointerId)return
+  grab=null
+  if(!busy)motor.release()
+ }
  lid.onclick=e=>{if(!skipped||!e.detail)run()}
  tabs.forEach((tab,i)=>tab.onclick=e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
   e.preventDefault()
   if(i===index)run()
-  else change(i,Math.sign(i-index))
+  else{sound.hit('key');change(i,Math.sign(i-index))}
  })
- change(index)
- // Wind the visible reel with the document. Never intercept vertical scroll.
- if(!reduce.matches){
-  let frame=0
-  window.addEventListener('scroll',()=>{
-   if(!frame)frame=requestAnimationFrame(()=>{
-    frame=0
-    if(!reduce.matches)lid.style.setProperty('--reel',scrollY*.76+'deg')
-   })
-  },{passive:true})
- }
- return {step,play:run,stop(){host.classList.remove('playing')},get slug(){return tracks[index][0]}}
+ render(index)
+ select(index)
+ return {step,play:run,stop,get slug(){return tracks[index][0]}}
 }

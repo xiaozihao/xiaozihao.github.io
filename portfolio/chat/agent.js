@@ -1,6 +1,6 @@
 import {classify,resolveTopic} from './intent.js?v=lead'
 import projects from './projects.js?v=socialfi1'
-import {profile} from './profile.js?v=roles24'
+import {profile} from './profile.js?v=deck2'
 
 export const names={'x-agent':'X-Agent',tavi:'Tavi',xerpaai:'XerpaAI',uxlink:'UXLINK'}
 const entities={

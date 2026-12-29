@@ -33,7 +33,6 @@ body:has(#tape){margin:0;background:#f6f5f1;color:#222323}
 #tape .bay{position:relative;border-radius:2.4cqw;padding:1.2cqw;background:linear-gradient(140deg,#161717,#2c2b29);box-shadow:0 2px 2px white,0 -1px 2px #9a9a98,inset 0 4px 7px #000b,0 0 1px 1px #686865}
 #tape .lid{display:block;width:100%;position:relative;overflow:hidden;border-radius:1.45cqw;aspect-ratio:1.56;touch-action:pan-y;cursor:grab;container-type:inline-size}
 #tape .lid:active{cursor:grabbing}
-#tape .lid::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,#fff2,transparent 43%,#fff2 43.3%,transparent 70%);box-shadow:inset 0 0 5px 2px #0007,inset 0 1px 3px #fff7;pointer-events:none}
 #tape .cassette{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 1px,#0003 1px 2px),linear-gradient(160deg,#38393c,#202122 75%,#313132);box-shadow:inset 0 0 0 2px #474746,inset 0 0 0 4px #131419}
 #tape .label{position:absolute;inset:6.8% 4.6% 20.8%;background:#fffaf0;border-radius:3cqw;overflow:hidden;box-shadow:0 0 0 1px black,0 0 0 2px #ffffff2b}
 #tape .print{position:absolute;inset:0;width:100%;height:100%}
@@ -41,10 +40,8 @@ body:has(#tape){margin:0;background:#f6f5f1;color:#222323}
 #tape .label b{top:4.5%;font:italic 900 10.6cqw/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.075em}
 #tape .label>span{top:29%;font:600 2.7cqw/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.02em}
 #tape .hubs{position:absolute;inset:42% 13% 10%;border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:0 3.3%;background:linear-gradient(#0e0e0e,#323232);box-shadow:0 -1px 1px #000,0 2px 2px #fff7,inset 0 0 0 .8cqw #222,inset 0 0 0 1cqw #434343,inset 0 2px 5px 1.4cqw #080807}
-#tape .spool{display:grid;place-items:center;width:24%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#aaa9a6 0 7deg,#e8e6dc 7deg 34deg,#bdbeb8 34deg 45deg);box-shadow:0 0 0 .65cqw #050507,0 0 0 1.1cqw #ffffff2b,inset 0 0 3px 1px #3339;animation:turn 4s linear infinite;animation-play-state:paused}
+#tape .spool{display:grid;place-items:center;width:24%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#aaa9a6 0 7deg,#e8e6dc 7deg 34deg,#bdbeb8 34deg 45deg);box-shadow:0 0 0 .65cqw #050507,0 0 0 1.1cqw #ffffff2b,inset 0 0 3px 1px #3339}
 #tape .spool i{width:69%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#696969 0 15%,#111 18% 45%,transparent 46%),repeating-conic-gradient(#141416 0 41deg,#e0ddd4 41deg 60deg);box-shadow:inset 0 0 2px 1px #1118}
-#tape :is(.playing,.lid:hover) .spool{animation-play-state:running}
-@keyframes turn{to{transform:rotate(360deg)}}
 #tape .glass{width:39%;height:49%;border-radius:1.2cqw;background:radial-gradient(circle at -55% 50%,#211b16 0 49%,transparent 50%),radial-gradient(circle at 145% 50%,#1d1611 0 47%,transparent 48%),repeating-linear-gradient(90deg,#0003 0 1px,transparent 1px 10%),linear-gradient(#747673,#b5b6af);box-shadow:inset 0 .6cqw 1.3cqw #000b,0 1px 1px #ffffff4a}
 #tape .rivet{position:absolute;top:3.9%;left:2.4%;width:2.35%;aspect-ratio:1;background:linear-gradient(35deg,#606061,#e7e4df,#727475);border-radius:50%;box-shadow:0 0 0 .45cqw #121212,0 1px 3px #fff7}
 #tape .rivet:after{content:"";position:absolute;background:#181716;inset:40% 14%;transform:rotate(45deg)}
@@ -70,7 +67,7 @@ body:has(#tape){margin:0;background:#f6f5f1;color:#222323}
 #tape .keys .play{background:linear-gradient(#ff8549,#ff591e);box-shadow:inset 0 2px 2px #ffc48b,inset 0 -.53cqw .12cqw #c73f11,0 1px 1px #111;color:#291705}
 #tape .keys svg{width:2.5cqw;height:2.5cqw}
 #tape .keys button:hover{filter:brightness(1.05)}
-#tape .keys button:active{transform:translateY(.28cqw) scale(.98);filter:brightness(.94)}
+
 #tape .tracklist{gap:14px;justify-content:center;margin-top:clamp(35px,5vw,55px)}
 #tape .tracklist a{display:flex;align-items:center;gap:10px;min-height:44px;justify-content:center;width:155px;border-radius:7px;font-size:16px;font-weight:610;color:#535451;background:linear-gradient(#fdfdfb,#ebeae6);border:1px solid #c9c7c0;box-shadow:0 2px 0 #c9c8c3,0 4px 5px #2621160c;transition:transform .18s}
 #tape .tracklist a:before{content:"";width:17px;height:11px;border-radius:2.5px;background:radial-gradient(circle at 29% 50%,white 0 10%,transparent 12%),radial-gradient(circle at 71% 50%,white 0 10%,transparent 12%),var(--c,#175dec)}
@@ -81,11 +78,11 @@ body:has(#tape){margin:0;background:#f6f5f1;color:#222323}
 #tape .liner,#tape footer{width:min(90%,890px);margin:auto}
 #tape .liner{padding:10svh 0}
 #tape .liner h2{font-weight:570;letter-spacing:-.04em;font-size:clamp(28px,4vw,44px);margin-bottom:34px}
-#tape .liner a{display:grid;align-items:center;grid-template-columns:18% 1fr auto;padding:27px 0;border-top:1px solid #0002;gap:16px}
+#tape .liner > a{display:grid;align-items:center;grid-template-columns:18% 1fr auto;padding:27px 0;border-top:1px solid #0002;gap:16px}
 #tape .liner b{font-size:22px;letter-spacing:-.025em}
 #tape .liner span{color:#52534f;text-wrap:pretty}
 #tape .liner i{font-size:24px;font-style:normal;transition:transform .2s}
-#tape .liner a:hover i{transform:translate(3px,-3px)}
+#tape .liner > a:hover i{transform:translate(3px,-3px)}
 #tape footer{gap:26px;font-size:14px;padding-bottom:110px;flex-wrap:wrap}
 #tape .ask{display:flex;align-items:center;gap:9px;position:fixed;right:3vw;bottom:max(24px,env(safe-area-inset-bottom));background:#252525;color:white;padding:8px 16px 8px 9px;border-radius:30px;font-weight:530;font-size:15px;box-shadow:0 5px 13px #1112;transition:transform .15s}
 #tape .ask:hover{transform:translateY(-3px)}
@@ -151,7 +148,7 @@ body:has(.listen[open]){overflow:hidden}
  #tape .tracklist{gap:8px;margin-top:27px}
  #tape .tracklist a{font-size:14px;gap:6px}
  #tape .liner{padding-top:74px}
- #tape .liner a{grid-template-columns:1fr auto;gap:3px 12px;padding:19px 0}
+ #tape .liner > a{grid-template-columns:1fr auto;gap:3px 12px;padding:19px 0}
  #tape .liner i{grid-column:2;grid-row:1}
  #tape .liner span{font-size:15px}
  #tape .ask{right:4vw;bottom:max(15px,env(safe-area-inset-bottom));font-size:14px}
@@ -187,11 +184,20 @@ body:has(.listen[open]){overflow:hidden}
 #tape .report.waiting .empty svg{display:none}
 #tape .report.waiting .empty{inset:95px 15px 28px}
 #tape .report.waiting b{visibility:visible!important}
-#tape .liner a{transition:color .2s}
+#tape .liner > a{transition:color .2s}
 @supports(animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
-  #tape .liner a{animation:unfold both linear;animation-timeline:view();animation-range:entry 0% entry 95%}
+  #tape .liner > a{animation:unfold both linear;animation-timeline:view();animation-range:entry 0% entry 95%}
   @keyframes unfold{from{opacity:.45;transform:translateY(16px)}}
  }
 }
-@media(prefers-reduced-motion:no-preference){#tape .spool{rotate:var(--reel,0deg)}}
+
+#tape .liner .credit-bio{color:#52534f;max-width:69ch;font-size:clamp(16px,1.5vw,19px);line-height:1.65;margin:-14px 0 30px;scroll-margin-top:80px;text-wrap:pretty}
+#tape .credit-link{padding-top:20px;border-top:1px solid #0002}
+#tape .credit-link a{color:var(--blue);font-weight:540}
+#tape .credit-link a:hover{text-decoration:underline}
+@media screen and (prefers-reduced-motion:no-preference) and (min-width:901px){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation-duration:.14s}
+  ::view-transition-new(root){animation-duration:.2s}
+}

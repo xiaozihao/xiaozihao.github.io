@@ -27,7 +27,7 @@ function about({ t, base, portrait }) {
     <strong>${t('AI Agent Tech Lead', 'AI Agent 技术负责人', 'AIエージェント開発のテックリード')}</strong></div>
   </div>
   <div class="za-letter">
-    <p>${t('I lead a product and engineering team of about 20 and still write code. At X-Agent, I built the preview and publishing tools so customers can make changes and go live without waiting on an engineer.', '我带着约 20 人的产品和研发团队，自己也写代码。在 X-Agent，我做了应用预览和发布工具，让客户能自己改、自己上线，少等一轮研发排期。', '約20人のプロダクト・開発チームを率いながら、自分でもコードを書いています。X-Agent では、お客さまが自分でアプリを確認し、修正して公開できる画面を実装しました。')}</p>
+    <p>${t('I lead a product and engineering team of about 10 and still write code. At X-Agent, I built the preview and publishing tools so customers can make changes and go live without waiting on an engineer.', '我带着约 10 人的产品和研发团队，自己也写代码。在 X-Agent，我做了应用预览和发布工具，让客户能自己改、自己上线，少等一轮研发排期。', '約10人のプロダクト・開発チームを率いながら、自分でもコードを書いています。X-Agent では、お客さまが自分でアプリを確認し、修正して公開できる画面を実装しました。')}</p>
     <p>${t('I’m looking for my next role in AI applications or Web3 payments. I’m also open to remote projects.', '我在找 AI 应用和 Web3 支付方向的工作，也接远程项目。', 'AIアプリやWeb3決済の仕事を探しています。日本のチームとのリモート開発も歓迎です。')}</p>
   </div>
   <div class="za-actions">${open('contact', t('Say hello','联系我','連絡する'), 'za-btn za-dark')}

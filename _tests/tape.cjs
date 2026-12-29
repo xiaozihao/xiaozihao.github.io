@@ -63,7 +63,11 @@ try{
    await p.waitForURL('**/?tape=x-agent')
    await l('.play').waitFor()
    await click('footer a[href$="#photos"]')
-   await l('.top[data-id="photos"]').waitFor()
+   await l('.film-frame img').waitFor()
+   await p.keyboard.press('ArrowRight')
+   await l('.film-frame img[src$="scrap.webp"]').waitFor()
+   await click('.return-home')
+   await l('.play').waitFor()
    assert.deepEqual(errors,[])
    console.log('PASS',width,root)
   }catch(e){console.log('FAIL',width,e.message.slice(0,260),p.url(),errors);process.exitCode=1}
