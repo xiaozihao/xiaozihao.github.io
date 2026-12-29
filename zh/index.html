@@ -321,19 +321,43 @@
 
 
 <link rel="preload" href="/world/classic/icons.webp" as="image">
-<link rel="preload" href="/world/classic/desk-scene.webp" media="(min-width:701px)" as="image">
-<link rel="preload" href="/world/classic/phone-scene.webp" media="(max-width:700px)" as="image">
-
-<link rel="stylesheet" href="/world/classic/classic.css?v=motion1">
-<link rel="stylesheet" href="/world/apps/apps.css">
-<link rel="stylesheet" href="/world/conversation/chat.css"><link rel="stylesheet" href="/world/classic/flow.css"><link rel="stylesheet" href="/world/classic/studio.css">
-<link rel="stylesheet" href="/world/classic/welcome.css?v=motion1">
-<script type="module" src="/world/classic/classic.js?v=motion1"></script>
-<noscript><style>.welcome{display:none}</style><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/portfolio/assembly/shift.css"><link rel="stylesheet" href="/portfolio/chat/chat.css"></noscript>
+<link rel="stylesheet" href="/world/conversation/chat.css">
+<link rel="stylesheet" href="/world/tape/player.css">
+<script type="module" src="/world/tape/player.js"></script>
+<noscript><style>#tape{display:none}</style><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/portfolio/assembly/shift.css"><link rel="stylesheet" href="/portfolio/chat/chat.css"></noscript>
 <script defer="" src="/portfolio/analytics.js?v=studio1"></script>
 </head>
 <body class="portfolio">
-<header class="welcome">
+<div id="tape">
+<header class="t-nav">
+ <a class="identity" href="/zh/cv/"><img src="/assets/avatar.jpg" width="42" height="42" alt=""><span>Zihao Xiao<small>AI Agent 技术负责人</small></span></a>
+ <nav><a href="/zh/cv/">简历</a><a href="/zh/blog/">文章</a><a class="connect" href="mailto:xiaozihao92@gmail.com">联系 ↗</a><label><span>中</span><select aria-label="语言"><option value="/" >English</option><option value="/zh/" selected>简体中文</option><option value="/ja/" >日本語</option></select></label></nav>
+</header>
+<main>
+<section class="collection">
+<div class="intro">
+<a class="availability" href="/zh/services/fde/"><i></i>求职中，也聊合作</a>
+<h1>肖子浩的<em>作品集</em></h1>
+<p>我带着约 20 人的团队做 AI 产品，自己也写代码。</p>
+</div>
+<div id="player"></div>
+<div role="group" class="tracklist" aria-label="选择作品">
+<a href="/zh/work/x-agent/" data-track="0">X-Agent</a>
+<a href="/zh/work/tavi/" data-track="1">Tavi</a>
+<a href="/zh/work/xpense/" data-track="2">Xpense</a>
+</div>
+<button class="ask" data-chat><img width="30" height="30" src="/assets/avatar.jpg" alt="">问问子浩 <span>↗</span></button>
+</section>
+<section class="liner" id="credits"><h2>作品背后</h2>
+<a href="/zh/work/x-agent/"><b>X-Agent</b><span>我设计了源码恢复方案，开发了预览和发布界面。</span><i>↗</i></a>
+<a href="/zh/work/tavi/"><b>Tavi</b><span>我带队打通了 Telegram、用户账户和钱包。</span><i>↗</i></a>
+<a href="/zh/work/xpense/"><b>Xpense</b><span>我实现了付费工具的重试逻辑，有支付凭证才重试一次。</span><i>↗</i></a>
+<a href="/zh/work/xerpaai/"><b>XerpaAI</b><span>我主导多模型接入，让编辑能同时比较多个版本的文案。</span><i>↗</i></a>
+</section></main>
+<footer><a href="mailto:xiaozihao92@gmail.com">Email ↗</a><a href="https://github.com/lessthanno">GitHub ↗</a><a href="https://www.linkedin.com/in/zihao-xiao-59385810a/">LinkedIn ↗</a><a href="/zh/#photos" data-archive>相册</a><a href="/zh/#desktop" data-archive>经典桌面</a></footer>
+
+<dialog class="listen" aria-labelledby="demo-heading"><div class="bar"><b id="demo-heading"></b><button class="close" aria-label="关闭">×</button></div><div class="demo"></div></dialog></div>
+<template id="legacy"><header class="welcome">
 <nav class="first-nav" aria-label="主导航">
 <a class="available" href="/zh/services/fde/" data-enter="work"><i></i>求职与合作</a>
 <a href="/zh/cv/#x-agent" data-enter="products">项目</a><a href="/zh/cv/">简历</a><a class="journal-link" href="/zh/blog/">文章</a><a href="mailto:xiaozihao92@gmail.com" data-enter="contact">联系</a>
@@ -341,7 +365,7 @@
 <div class="hello"><h1><a href="/zh/cv/#profile" data-enter="about">你好，我是<em>肖子浩</em></a></h1>
 <p><strong>AI Agent 技术负责人</strong><span class="sep"> · </span><span>我带着约 20 人的团队做 <a href="/zh/work/x-agent/">X-Agent</a> 和 <a href="/zh/work/tavi/">Tavi</a>。</span></p></div>
 </header>
-<div id="world"></div>
+</template><div id="world"></div>
 <noscript><a class="skip" href="#projects">作品</a>
 <header><nav aria-label="主导航" class="wrap"><a aria-label="肖子浩" class="brand" href="/zh/"><img alt="" height="34" src="/assets/avatar.jpg" width="34"/><span><i>zihao</i>xiao</span></a><div class="menu" id="links"><a href="/zh/#results">价值</a><a href="/zh/#projects">作品</a><a href="/zh/#approach">工作方式</a><a href="/zh/#work">开源</a><a href="/zh/#stages">产品决策</a><a href="/zh/blog/">产品手记</a><a href="/zh/#contact">联系我</a><a class="nav-cv" href="/zh/cv/">简历</a></div><a class="pdf" href="/zh/cv/">简历</a><details class="lang"><summary aria-label="选择语言 · 中文">中文</summary><div class="languages"><a href="/" hreflang="en" lang="en">English</a><a aria-current="page" href="/zh/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></div></details><button aria-controls="links" aria-expanded="false" aria-label="导航菜单" class="menu-toggle" hidden="" type="button"><span></span><span></span></button></nav></header>
 <main>
