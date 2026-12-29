@@ -96,11 +96,14 @@
 
 <link rel="stylesheet" href="/world/pages/paper.css?v=nav1"/>
 <script defer src="/world/pages/paper.js?v=nav1"></script>
+
+<link rel="stylesheet" media="screen" href="/world/game/reader.css">
+<script type="module" src="/world/game/reader.js"></script>
 </head>
 <body>
 <header class="paper-bar">
 <nav aria-label="ナビゲーション">
-  <a class="brand" href="/ja/" aria-label="ホーム"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M11 5 4 12l7 7M4 12h16"/></svg><b>ホーム</b></a>
+  <a class="brand" href="/ja/" aria-label="ホーム"><kbd aria-hidden="true">B</kbd><b>ホーム</b></a>
   <span class="paper-title">X-Agent</span>
   <div class="paper-tools"><details class="lang"><summary aria-label="言語を選択 · 日本語">日本語</summary><div class="languages"><a href="/work/x-agent/" hreflang="en" lang="en">English</a><a href="/zh/work/x-agent/" hreflang="zh-CN" lang="zh-CN">中文</a><a aria-current="page" href="/ja/work/x-agent/" hreflang="ja" lang="ja">日本語</a></div></details>
     <button type="button" class="paper-size" hidden aria-label="ウィンドウを拡大" title="ウィンドウを拡大" data-max="ウィンドウを拡大" data-min="元のサイズに戻す"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/><path d="M8 3v5H3m14 0h-5V3m0 14v-5h5M3 12h5v5"/></svg></button>
@@ -117,22 +120,22 @@
 <a class="study-author" href="/ja/#results"><img src="/assets/avatar.jpg" alt="" width="42" height="42"><span>Zihao Xiao (Haozi) · 肖子浩<small>AI Agent Tech Lead</small></span></a>
 </div>
 <figure><a href="/portfolio/studio.webp"><img src="/portfolio/studio.webp" width="992" height="430" alt="X-Agent · 生成したアプリのプレビュー"></a>
-<figcaption>X-Agent · 生成したアプリのプレビュー ↗</figcaption></figure>
+<figcaption>X-Agent · 生成したアプリのプレビュー</figcaption></figure>
 </div>
 <section><h2>設計の判断</h2><p>プレビューには一時的な E2B サンドボックスを使います。環境を動かし続ける前提では、環境が破棄されると最初から作り直すことになります。そこで、保存済みのソースコードから新しい環境でアプリを起動し、エージェントが編集を続けられる仕組みを設計しました。未保存の変更やメモリ上の状態は復元の対象外です。</p></section>
 <section><h2>検証の例</h2><p>月曜に相場のダッシュボードを保存し、火曜に「推移のグラフを追加して」とだけ頼むケースを考えます。古い環境を破棄したうえで、元の画面が動くか、追加したグラフを一緒に確認できるか、最初の要件を伝え直さずに新版を公開できるかを確かめます。</p></section>
 <section><h2>公開資料</h2><div><p>イベントの登壇者欄には Haozi 名義で X-Agent Tech Lead と記載されています。公開コミットでは作品提出用のスキルを実装しました。ソースコードの復元設計は私自身の開発経験に基づく説明です。</p>
-<div class="study-links"><a href="https://zenn.dev/lessthanno/articles/3077a9ebb487f6" hreflang="ja">Zenn · React の再試行 ↗</a> <a href="https://qiita.com/lessthanno/items/58e7d919e91a4449cb1c" hreflang="ja" aria-label="Qiita · React の再試行">Qiita ↗</a> <a href="https://xagt.ai/">X-Agent 公式サイト ↗</a>
-<a href="https://github.com/xagentAI/xagt-plugin/commit/7fefdea23135dc652d0b3073c7417159705d92d4">作品提出スキルの変更履歴 ↗</a>
-<a href="https://luma.com/88etf2ms">登壇情報 · Luma ↗</a></div></div></section>
-<section id="collaboration"><h2>開発者との協業</h2><div><p>2026年9月29日から10月7日までに、X-AgentのMCPハッカソンで、他の31アカウントから寄せられた計36件のプルリクエストをマージしました。以下の2件で投稿者と私のアカウント（lessthanno）を確認できます。</p><div class="study-links"><a href="https://github.com/xagentAI/xagt-plugin/pull/83">PR #83 ↗</a> <a href="https://github.com/xagentAI/xagt-plugin/pull/87">PR #87 ↗</a></div></div></section>
+<div class="study-links"><a href="https://zenn.dev/lessthanno/articles/3077a9ebb487f6" hreflang="ja">Zenn · React の再試行</a> <a href="https://qiita.com/lessthanno/items/58e7d919e91a4449cb1c" hreflang="ja" aria-label="Qiita · React の再試行">Qiita</a> <a href="https://xagt.ai/">X-Agent 公式サイト</a>
+<a href="https://github.com/xagentAI/xagt-plugin/commit/7fefdea23135dc652d0b3073c7417159705d92d4">作品提出スキルの変更履歴</a>
+<a href="https://luma.com/88etf2ms">登壇情報 · Luma</a></div></div></section>
+<section id="collaboration"><h2>開発者との協業</h2><div><p>2026年9月29日から10月7日までに、X-AgentのMCPハッカソンで、他の31アカウントから寄せられた計36件のプルリクエストをマージしました。以下の2件で投稿者と私のアカウント（lessthanno）を確認できます。</p><div class="study-links"><a href="https://github.com/xagentAI/xagt-plugin/pull/83">PR #83</a> <a href="https://github.com/xagentAI/xagt-plugin/pull/87">PR #87</a></div></div></section>
 </article>
 <div class="study-end">
-<a href="/ja/services/fde/">FDE のご相談 →</a>
-<a href="/ja/#hire">採用・開発のご相談 →</a>
-<a href="/ja/cv/#x-agent">職務経歴書 · 担当範囲 →</a>
-<a href="/ja/cv/#roles">AIエージェントエンジニア ↗</a>
-<a href="/ja/work/tavi/">次の事例 · Tavi →</a>
+<a href="/ja/services/fde/">FDE のご相談</a>
+<a href="/ja/#hire">採用・開発のご相談</a>
+<a href="/ja/cv/#x-agent">職務経歴書 · 担当範囲</a>
+<a href="/ja/cv/#roles">AIエージェントエンジニア</a>
+<a href="/ja/work/tavi/">次の事例 · Tavi</a>
 </div>
 </main>
 </body>

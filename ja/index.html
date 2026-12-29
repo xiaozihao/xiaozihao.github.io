@@ -294,12 +294,16 @@
 }</script><link href="/assets/avatar.jpg" rel="icon" type="image/jpeg"/><meta content="肖子浩 · AIエージェント開発テックリード · カセットプレーヤーで紹介する X-Agent" property="og:image:alt"/><meta content="https://xiaozihao.github.io/ja/share.jpg?v=mixtape" name="twitter:image"/><meta content="肖子浩 · AIエージェント開発テックリード · カセットプレーヤーで紹介する X-Agent" name="twitter:image:alt"/>
 
 
-<link rel="preload" href="/world/classic/icons.webp" as="image">
+<link rel="preload" href="/world/game/coast.png" as="image">
 <link rel="stylesheet" href="/world/conversation/chat.css">
 <link rel="stylesheet" href="/world/tape/player.css?v=nav1">
 <link rel="stylesheet" href="/world/tape/mechanics.css">
 <link rel="stylesheet" href="/world/tape/cinema.css?v=nav1">
-<script type="module" src="/world/tape/player.js?v=nav1"></script>
+<link rel="stylesheet" href="/world/game/console.css">
+<link rel="stylesheet" href="/world/game/rack.css">
+<link rel="stylesheet" href="/world/game/panels.css">
+<script type="module" src="/world/game/panels.js"></script>
+<script type="module" src="/world/tape/player.js?v=quest1"></script>
 <noscript><style>#tape{display:none}</style><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/portfolio/assembly/shift.css"><link rel="stylesheet" href="/portfolio/chat/chat.css"></noscript>
 <script defer="" src="/portfolio/analytics.js?v=studio1"></script>
 </head>
@@ -307,7 +311,7 @@
 <div id="tape">
 <header class="t-nav">
  <a class="identity" href="/ja/cv/"><img src="/assets/avatar.jpg" width="42" height="42" alt=""><span>Zihao Xiao<small>AIエージェント開発リード</small></span></a>
- <nav><a href="/ja/#media" data-theatre>作品</a><a href="/ja/cv/">経歴書</a><a href="/ja/blog/">記事</a><a class="connect" href="/ja/#contact">連絡先 ↗</a><label><span>JA</span><select aria-label="言語"><option value="/" >English</option><option value="/zh/" >简体中文</option><option value="/ja/" selected>日本語</option></select></label></nav>
+ <nav><a href="/ja/#media" data-theatre>作品</a><a href="/ja/cv/">経歴書</a><a href="/ja/blog/">記事</a><a class="connect" href="/ja/#contact">連絡先</a><label><span>JA</span><select aria-label="言語"><option value="/" >English</option><option value="/zh/" >简体中文</option><option value="/ja/" selected>日本語</option></select></label></nav>
 </header>
 <main>
 <section class="collection">
@@ -324,18 +328,18 @@
 <a href="/ja/work/tavi/" data-track="1">Tavi</a>
 <a href="/ja/work/xpense/" data-track="2">Xpense</a>
 </div>
-<a href="/ja/#media" data-theatre class="cinema-link"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6 5v14M18 5v14M3 10h3m12 0h3M3 14h3m12 0h3M10 9l5 3-5 3Z"/></svg>上映室</a></div>
-<button class="ask" data-chat><img width="30" height="30" src="/assets/avatar.jpg" alt="">私について質問 <span>↗</span></button>
+<a href="/ja/#media" data-theatre class="cinema-link">ゲーム一覧</a></div>
+<button class="ask" data-chat><img width="30" height="30" src="/assets/avatar.jpg" alt="">私について質問 </button>
 </section>
 <section class="liner" id="credits"><h2>プロダクトの裏側</h2>
 <p class="credit-bio" id="zihao-xiao">肖子浩（Zihao Xiao、通称 Haozi）です。AIエージェント開発のテックリードとして、利用者が自分でアプリを公開できる開発ツールや、Web3ウォレットを使えるチャットアシスタントを手がけてきました。</p>
-<a href="/ja/work/x-agent/"><b>X-Agent</b><span>ソースの復元を設計し、プレビューと公開画面を実装しました。</span><i>↗</i></a>
-<a href="/ja/work/tavi/"><b>Tavi</b><span>Telegram、アカウント、ウォレットの連携を主導しました。</span><i>↗</i></a>
-<a href="/ja/work/xpense/"><b>Xpense</b><span>支払い証明がある場合に一度だけ再試行する処理を実装しました。</span><i>↗</i></a>
-<a href="/ja/work/xerpaai/"><b>XerpaAI</b><span>複数モデルの統合を主導し、編集者が原稿を比較できるようにしました。</span><i>↗</i></a>
-<p class="credit-link"><a href="https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1">GitHub で Xpense の実装を見る ↗</a></p>
+<a href="/ja/work/x-agent/"><b>X-Agent</b><span>ソースの復元を設計し、プレビューと公開画面を実装しました。</span></a>
+<a href="/ja/work/tavi/"><b>Tavi</b><span>Telegram、アカウント、ウォレットの連携を主導しました。</span></a>
+<a href="/ja/work/xpense/"><b>Xpense</b><span>支払い証明がある場合に一度だけ再試行する処理を実装しました。</span></a>
+<a href="/ja/work/xerpaai/"><b>XerpaAI</b><span>複数モデルの統合を主導し、編集者が原稿を比較できるようにしました。</span></a>
+<p class="credit-link"><a href="https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1">GitHub で Xpense の実装を見る</a></p>
 </section></main>
-<footer><a href="/ja/#lab">OSS</a><a href="mailto:xiaozihao92@gmail.com">Email ↗</a><a href="https://github.com/lessthanno">GitHub ↗</a><a href="https://www.linkedin.com/in/zihao-xiao-59385810a/">LinkedIn ↗</a><a href="/ja/#photos" data-archive>写真</a><a href="/ja/#desktop" data-archive>デスクトップ</a></footer>
+<footer><a href="/ja/#lab">OSS</a><a href="mailto:xiaozihao92@gmail.com">Email</a><a href="https://github.com/lessthanno">GitHub</a><a href="https://www.linkedin.com/in/zihao-xiao-59385810a/">LinkedIn</a><a href="/ja/#photos" data-archive>写真</a><a href="/ja/#about" data-archive>プロフィール</a></footer>
 
 <dialog class="listen" aria-labelledby="demo-heading"><div class="bar"><span class="running-tape" aria-hidden="true"><i></i><i></i></span><b id="demo-heading"></b><button class="close" aria-label="閉じる">×</button></div><div class="demo"></div></dialog></div>
 <template id="legacy"><header class="welcome">

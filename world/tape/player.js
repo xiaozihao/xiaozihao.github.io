@@ -1,7 +1,7 @@
 import {base,t,names,lang} from '../shared/copy.js'
 import {renderChat} from '../conversation/chat.js?v=nav1'
 import {startDemo} from './demo.js?v=nav1'
-import {mountDeck} from './deck.js?v=nav1'
+import {mountGame} from '../game/console.js'
 
 const root=document.querySelector('#tape')
 const $=sel=>root.querySelector(sel)
@@ -27,11 +27,12 @@ if(legacy()){
  home.searchParams.set('home','tape')
  window.addEventListener('mixtape-home',()=>location.replace(home.href),{once:true})
  await import('../classic/classic.js?v=nav1')
- document.querySelectorAll('[data-scene]').forEach(btn=>btn.textContent=t('Mixtape','作品集','作品集'))
+ document.querySelectorAll('[data-scene]').forEach(btn=>btn.textContent=t('Arcade','游戏厅','ゲーム'))
  document.addEventListener('click',e=>{
   if(e.target.closest('[data-scene]')){e.stopPropagation();location.assign(home.href)}
  },true)
 }else{
+ root.classList.add('arcade')
  const dialog=$('dialog'),demo=$('.demo')
 
  let chatScroll=0,returnFocus=null
@@ -71,7 +72,7 @@ if(legacy()){
   const back=document.createElement('a')
   back.href=location.pathname+location.search
   back.className='return-home'
-  back.textContent='← '+t('Mixtape','回到磁带机','テープに戻る')
+  back.textContent=t('Back to game','回到掌机','ゲームに戻る')
   back.onclick=e=>{
    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
    e.preventDefault()
@@ -107,7 +108,7 @@ if(legacy()){
   route()
  })
  const chat=renderChat('ask',{base,lang,portrait:'/assets/avatar.jpg',open:openLegacy})
- const deck=mountDeck($('#player'),[...root.querySelectorAll('[data-track]')],play)
+ const deck=mountGame($('#player'),[...root.querySelectorAll('[data-track]')],play)
  function openLegacy(key){
   if(key==='notes'){location.assign(base+'blog/');return}
   if(key==='tavi'){location.assign(base+'?tape=tavi');return}
@@ -129,7 +130,13 @@ if(legacy()){
  }
  $('.ask').onclick=()=>{deck.stop();present(names.ask,chat)}
  $('.close').onclick=()=>dismiss(true)
- dialog.onclick=e=>{if(e.target===dialog)dismiss(true)}
+ // A tap that boots a cartridge may finish over the newly opened backdrop.
+ let fromBackdrop=false
+ dialog.onpointerdown=e=>{fromBackdrop=e.target===dialog}
+ dialog.onclick=e=>{
+  if(fromBackdrop&&e.target===dialog)dismiss(true)
+  fromBackdrop=false
+ }
  dialog.oncancel=e=>{e.preventDefault();dismiss(true)}
  // Native close events can arrive after a fast Back/Forward pair.
  // Tear down synchronously before the next demo can start.
@@ -157,18 +164,10 @@ if(legacy()){
  $('select').onchange=e=>{
   const dest=new URL(e.target.value,location.origin)
   dest.search=location.search;dest.hash=location.hash
-  dest.searchParams.set('tape',deck.slug)
+  if(location.search.includes('tape='))dest.searchParams.set('tape',deck.slug)
   location.assign(dest.href)
  }
  window.addEventListener('pageshow',()=>{$('select').value=base})
  window.addEventListener('hashchange',route)
  if(theatre()||extra())route()
- window.addEventListener('keydown',e=>{
-  if(!room.hidden)return
-  if(e.key==='Escape'&&!dialog.open)deck.stop()
-  if(dialog.open||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('select,input,textarea'))return
-  if(['ArrowLeft','ArrowRight'].includes(e.key)){
-   e.preventDefault();deck.step(e.key==='ArrowLeft'?-1:1)
-  }
- })
 }

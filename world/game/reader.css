@@ -1,0 +1,110 @@
+:root{
+ --fg:#202342;--accent:#5644af;--dim:#5a5973;--rule:#d6d2e9;--gold:#ffcc48;
+ background:radial-gradient(#dcd9e9 1px,transparent 1.2px) 0 0/17px 17px,#f8f7f2;
+}
+body{background:#fffefb;color:var(--fg);box-shadow:0 0 0 2px #262341,0 5px #514799,0 7px #262341,0 21px 44px #36295a25;border-radius:21px}
+.paper-bar,.paper-bar.pinned,.quest-menu header,.interview .chat-bar{
+ background:linear-gradient(#8777cd,#6552b5 65%,#5c47a7);
+ border-bottom:3px solid #262341;color:white;
+ box-shadow:inset 0 2px 1px #ffffff61,inset 0 -2px #38297973;
+}
+.paper-bar::after{bottom:-3px;height:4px;background:var(--gold)}
+.paper-title{font-weight:750;color:white;letter-spacing:.01em;text-shadow:0 2px #282447;background:none;box-shadow:none;padding:0;gap:5px;line-height:1.25}
+.paper-title::before,.paper-bar .lang summary::after,body .share svg,.interview button[type=submit] svg{display:none}
+.paper-title canvas{width:38px;height:36px;image-rendering:pixelated}
+.paper-bar kbd,.quest-menu kbd{
+ display:inline-grid;place-items:center;background:var(--fg);color:white;
+ font:900 13px/1 Arial,sans-serif;border-radius:50%;width:20px;height:20px;flex:none;
+}
+.paper-bar nav .brand,.paper-bar .paper-tools :is(summary,.paper-size,.quest-select),.quest-menu button,
+.cv-page .cv-title .actions a,.cv-title .project-actions button,.journal .filters button,.journal .more button,
+.reading button,.study-links a,.study-end a,.interview .prompt{
+ background:linear-gradient(#ffffff,#f0eefc);color:var(--fg);font-weight:650;
+ border:1.5px solid #272445;border-radius:8px;
+ box-shadow:0 2px #262341,inset 0 -2px #d3cfe8;
+}
+.paper-bar .paper-tools :is(.quest-select,summary){height:36px;font:650 14px var(--type);padding:0 11px}
+.paper-bar .paper-tools .quest-select,.cv-page .cv-title .actions a:first-child,
+.cv-page .cv-title .actions a:first-child:hover,.journal .filters button[aria-pressed=true],
+.paper-bar .ask-float,.interview button[type=submit]{
+ color:var(--fg);background:linear-gradient(#ffdf77,#ffcb40);
+ border:1.5px solid #272445;box-shadow:0 2px #282542,inset 0 -2px #e39b25;
+}
+.paper-bar nav :is(.brand,summary,button):hover,.study-links a:hover,.study-end a:hover,
+.cv-title .project-actions button:hover,.journal .filters button:hover,.paper-bar .ask-float:hover{
+ color:var(--fg);background:#fff1ac;text-decoration:none;
+}
+.paper-bar nav :is(.brand,summary,button):active,.study-links a:active,.study-end a:active,
+.journal .filters button:active,.quest-menu button:active{box-shadow:inset 0 1px 3px #36295a33;transform:translateY(2px)}
+.study-links,.study-end{gap:10px}
+.study-links a,.study-end a{padding:9px 12px;font-size:14px;max-width:100%;line-height:1.45}
+.study figure a,main.study .payment-flow,main.study .reproduce pre{
+ border:2px solid #252340;box-shadow:0 3px #5f528f;
+}
+main.study .payment-flow,main.study .reproduce pre{background:#f3f1fb}
+.study .payment-flow dt{color:#5544a7}
+.study figure a{background:#353054}
+.study .study-mark::before,.journal .meta span::before,.study section h2::before,.cv-page .rail h2::before,.cv-page .rail h2.micro::before{
+ content:"";display:inline-block;vertical-align:.04em;width:.72em;height:.72em;margin-right:.45em;
+ background:linear-gradient(135deg,#ffe188 35%,var(--gold) 35% 70%,#eaa21d 70%);
+ clip-path:polygon(30% 0,70% 0,70% 15%,85% 15%,85% 30%,100% 30%,100% 70%,85% 70%,85% 85%,70% 85%,70% 100%,30% 100%,30% 85%,15% 85%,15% 70%,0 70%,0 30%,15% 30%,15% 15%,30% 15%);
+}
+.cv-page .cv-title h1,.journal .blog-title h1,.study .study-intro h1 {font-weight:800;line-height:1.18}
+.cv-page .cv-title h1 i,.journal .blog-title h1 i,.cv-page .cv-title h1:not(:lang(en)) i,.journal .blog-title h1:lang(en) i{
+ font-family:var(--type);font-style:normal;font-weight:800;
+}
+.cv-page main>.cv-row,.journal .entries,.study section,.study-end,.cv-end{border-top:2px dashed var(--rule)}
+.journal .post>span:empty{display:none}
+.journal .post{grid-template-columns:var(--gutter) minmax(0,1fr)}
+details summary{list-style:none}
+details summary::-webkit-details-marker{display:none}
+main details summary::before{content:"+";display:inline-block;text-align:center;width:1.4em;margin-right:.5em;background:#edeafa;color:var(--accent);border-radius:4px}
+main details[open] summary::before{content:"−"}
+.paper-bar .languages,.interview,.paper-image{border:2px solid #282542;box-shadow:0 4px #282542,0 12px 25px #1f153334;border-radius:12px}
+body .interview button[type=submit]::before{content:"A";font:900 16px/1 Arial}
+.interview .chat-reset{color:#fff}
+.quest-menu{margin:auto;inset:0;position:fixed;width:min(370px,91vw);max-height:90dvh;overflow:auto;
+ padding:0;color:var(--fg);background:#fffef8;border:3px solid #232345;border-radius:17px;box-shadow:0 5px #232345,0 15px 48px #211a4c55}
+.quest-menu::backdrop{background:#14163578;backdrop-filter:blur(3px)}
+.quest-menu header{position:static;display:flex;align-items:center;justify-content:space-between;padding:12px 15px;font-size:18px}
+.quest-menu header::after{content:none}
+.quest-menu button{display:flex;align-items:center;gap:6px;font-size:14px;padding:7px 10px}
+.quest-options{display:grid;padding:12px;gap:3px}
+.quest-options a{display:flex;align-items:center;gap:10px;font-weight:650;padding:12px 15px;border:2px solid transparent;border-radius:8px}
+.quest-options a[aria-current]::after{content:"";margin-left:auto;width:9px;height:9px;background:#0c9d70;border:2px solid #164741;border-radius:50%}
+.quest-options kbd{opacity:0}
+.quest-options a:focus{color:var(--fg);background:var(--gold);border-color:var(--fg);outline:none}
+.quest-options a:focus kbd{opacity:1}
+.paper-bar :focus-visible,.quest-menu button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+html:has(.quest-menu[open]){overflow:hidden}
+@media (max-width:900px){
+ body{border-radius:0}
+ .paper-bar nav{grid-template-columns:auto 1fr auto}
+ .paper-bar .paper-tools{gap:6px}
+ .paper-bar .paper-tools :is(.quest-select,summary){padding-inline:8px}
+ .paper-bar .ask-float{border-radius:10px}
+}
+@media(max-width:740px){
+ .journal .post{grid-template-columns:minmax(0,1fr)}
+ .paper-title canvas{width:28px;height:auto}
+ .paper-title{font-size:13px;gap:3px}
+ .paper-bar nav .brand{padding:0 7px}
+ .paper-bar .paper-tools :is(.quest-select,summary){font-size:13px}
+}
+@media(max-width:480px){
+ .paper-bar nav .brand b{display:none}
+ .paper-title canvas{width:25px}
+ .paper-bar nav .brand{height:36px;width:36px}
+ .paper-bar .paper-title{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:no-preference){
+ .quest-menu[open]{animation:paper-open .17s ease-out}
+}
+.interview .exchanges:empty+.prompts button::after{content:none}
+.interview .exchanges:empty+.prompts button{padding:12px;margin:5px 0}
+
+.quest-menu header{position:relative;background:#245d98 url('./coast.png') center 54%/cover;height:84px;align-items:flex-start}
+.quest-menu header b{font-size:19px;line-height:35px;color:white;text-shadow:0 2px #171f42,2px 0 #171f42,-2px 0 #171f42,0 -2px #171f42,0 3px 8px #000}
+.quest-menu header canvas{position:absolute;bottom:0;left:calc(50% - 19px);image-rendering:pixelated}
+@media(max-width:360px){.paper-bar .paper-title canvas{display:none}}
+@media(max-height:560px){.quest-menu header{height:60px}.quest-menu header canvas{display:none}.quest-options a{padding-block:8px}}

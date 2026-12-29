@@ -76,11 +76,14 @@
 
 <link rel="stylesheet" href="/world/pages/paper.css?v=nav1"/>
 <script defer src="/world/pages/paper.js?v=nav1"></script>
+
+<link rel="stylesheet" media="screen" href="/world/game/reader.css">
+<script type="module" src="/world/game/reader.js"></script>
 </head>
 <body>
 <header class="paper-bar">
 <nav aria-label="Navigation">
-  <a class="brand" href="/" aria-label="Home"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M11 5 4 12l7 7M4 12h16"/></svg><b>Home</b></a>
+  <a class="brand" href="/" aria-label="Home"><kbd aria-hidden="true">B</kbd><b>Home</b></a>
   <span class="paper-title">Morning Tab</span>
   <div class="paper-tools"><details class="lang"><summary aria-label="Choose language · EN">EN</summary><div class="languages"><a aria-current="page" href="/work/morning-tab/" hreflang="en" lang="en">English</a><a href="/zh/work/morning-tab/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/ja/work/morning-tab/" hreflang="ja" lang="ja">日本語</a></div></details>
     <button type="button" class="paper-size" hidden aria-label="Expand window" title="Expand window" data-max="Expand window" data-min="Restore window"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/><path d="M8 3v5H3m14 0h-5V3m0 14v-5h5M3 12h5v5"/></svg></button>
@@ -97,7 +100,7 @@
 <a class="study-author" href="/#results"><img src="/assets/avatar.jpg" alt="" width="42" height="42"><span>Zihao Xiao (Haozi) · 肖子浩<small>AI Agent Tech Lead</small></span></a>
 </div>
 <figure class="paper-preview"><a href="/portfolio/morning.webp"><img src="/portfolio/morning.webp" width="750" height="878" alt="Morning Tab · Standalone browser preview with sample stories"></a>
-<figcaption>Morning Tab · Standalone browser preview with sample stories ↗</figcaption></figure>
+<figcaption>Morning Tab · Standalone browser preview with sample stories</figcaption></figure>
 </div>
 <section><h2>Who does the reading?</h2><p>The active conversation reads the sources. My MCP server checks the submitted results and stores the paper locally. Each story has to point to a source marked as read. If none qualify, the server rejects the update before it replaces the previous issue. This checks the links between stories and sources, not the accuracy of each story.</p></section>
 <section><h2>What if two updates overlap?</h2><p>Imagine changing your reading preferences while an issue is being written. I attach a revision number to the request. Changing the settings advances that number, so the older draft cannot replace the paper. The store queues writes and renames a temporary file only after validation. In the test, two updates start from the same revision and only one succeeds in that store.</p></section>
@@ -108,17 +111,17 @@ cd codex-morning-tab
 git checkout --detach fa8d1d2efe0577b253a59d5917cf223eca3a8ef8
 npm ci --ignore-scripts
 npm run check</code></pre></details>
-<div class="study-links"><a href="https://github.com/lessthanno/codex-morning-tab">Repository ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/server/store.mjs#L26-L63">Write queue ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/newspaper/contracts.mjs#L129-L160">Source checks ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/contracts.test.mjs#L59-L81">Failure tests ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/protocol.test.mjs#L12-L79">MCP test ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/actions/runs/38733898612">CI run ↗</a></div></div></section>
+<div class="study-links"><a href="https://github.com/lessthanno/codex-morning-tab">Repository</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/server/store.mjs#L26-L63">Write queue</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/newspaper/contracts.mjs#L129-L160">Source checks</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/contracts.test.mjs#L59-L81">Failure tests</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/protocol.test.mjs#L12-L79">MCP test</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/actions/runs/38733898612">CI run</a></div></div></section>
 </article>
 <div class="study-end">
-<a href="/#lab">My open source →</a>
-<a href="/cv/#roles">AI Agent Engineer ↗</a>
-<a href="/work/x-agent/">Next case · X-Agent →</a>
+<a href="/#lab">My open source</a>
+<a href="/cv/#roles">AI Agent Engineer</a>
+<a href="/work/x-agent/">Next case · X-Agent</a>
 </div>
 </main>
 </body>

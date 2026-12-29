@@ -175,7 +175,7 @@ for node in xml:
     japanese = ("https://qiita.com/", "https://zenn.dev/")
     medium = "https://xagentai.medium.com/"
     if not section:
-        # The interactive entry point is the cassette deck. The older assembly
+        # The interactive entry point is the handheld. The older assembly
         # is reserved for the static, script-free version.
         active = html.split('<div id="tape">',1)[1].split('<template',1)[0]
         assert 'class="assembly"' in html and '/world/tape/player.js' in html, url

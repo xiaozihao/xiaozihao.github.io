@@ -76,11 +76,14 @@
 
 <link rel="stylesheet" href="/world/pages/paper.css?v=nav1"/>
 <script defer src="/world/pages/paper.js?v=nav1"></script>
+
+<link rel="stylesheet" media="screen" href="/world/game/reader.css">
+<script type="module" src="/world/game/reader.js"></script>
 </head>
 <body>
 <header class="paper-bar">
 <nav aria-label="ナビゲーション">
-  <a class="brand" href="/ja/" aria-label="ホーム"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M11 5 4 12l7 7M4 12h16"/></svg><b>ホーム</b></a>
+  <a class="brand" href="/ja/" aria-label="ホーム"><kbd aria-hidden="true">B</kbd><b>ホーム</b></a>
   <span class="paper-title">Morning Tab</span>
   <div class="paper-tools"><details class="lang"><summary aria-label="言語を選択 · 日本語">日本語</summary><div class="languages"><a href="/work/morning-tab/" hreflang="en" lang="en">English</a><a href="/zh/work/morning-tab/" hreflang="zh-CN" lang="zh-CN">中文</a><a aria-current="page" href="/ja/work/morning-tab/" hreflang="ja" lang="ja">日本語</a></div></details>
     <button type="button" class="paper-size" hidden aria-label="ウィンドウを拡大" title="ウィンドウを拡大" data-max="ウィンドウを拡大" data-min="元のサイズに戻す"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/><path d="M8 3v5H3m14 0h-5V3m0 14v-5h5M3 12h5v5"/></svg></button>
@@ -97,7 +100,7 @@
 <a class="study-author" href="/ja/#results"><img src="/assets/avatar.jpg" alt="" width="42" height="42"><span>Zihao Xiao (Haozi) · 肖子浩<small>AI Agent Tech Lead</small></span></a>
 </div>
 <figure class="paper-preview"><a href="/portfolio/morning.webp"><img src="/portfolio/morning.webp" width="750" height="878" alt="Morning Tab · サンプル記事を使ったブラウザでのプレビュー"></a>
-<figcaption>Morning Tab · サンプル記事を使ったブラウザでのプレビュー ↗</figcaption></figure>
+<figcaption>Morning Tab · サンプル記事を使ったブラウザでのプレビュー</figcaption></figure>
 </div>
 <section><h2>記事の読み取りと保存</h2><p>記事を読むのは現在の会話です。私が実装した MCP サーバーは、結果を検証して新聞をローカルに保存します。各記事には読み取り済みの情報源が必要です。一件も読めなければ更新を拒否し、前の号を残します。ここで確認できるのは出典との対応関係で、記事の正確さは別途確認が必要です。</p></section>
 <section><h2>更新が重なったら？</h2><p>新聞の作成中に購読設定を変えた場合を考えます。各リクエストには開始時の版番号を持たせます。設定を変えると番号が進み、古い原稿による上書きを防げます。書き込みは順番に処理し、検証を通過してから一時ファイルを使って置き換えます。同じ保存先のインスタンスに同じ版番号で二件を送るテストでは、一件だけが成功します。</p></section>
@@ -108,18 +111,18 @@ cd codex-morning-tab
 git checkout --detach fa8d1d2efe0577b253a59d5917cf223eca3a8ef8
 npm ci --ignore-scripts
 npm run check</code></pre></details>
-<div class="study-links"><a href="https://github.com/lessthanno/codex-morning-tab">リポジトリ ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/server/store.mjs#L26-L63">書き込み処理 ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/newspaper/contracts.mjs#L129-L160">出典の検証 ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/contracts.test.mjs#L59-L81">失敗と同時更新のテスト ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/protocol.test.mjs#L12-L79">MCP テスト ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/actions/runs/38733898612">CI の結果 ↗</a></div></div></section>
+<div class="study-links"><a href="https://github.com/lessthanno/codex-morning-tab">リポジトリ</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/server/store.mjs#L26-L63">書き込み処理</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/newspaper/contracts.mjs#L129-L160">出典の検証</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/contracts.test.mjs#L59-L81">失敗と同時更新のテスト</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/protocol.test.mjs#L12-L79">MCP テスト</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/actions/runs/38733898612">CI の結果</a></div></div></section>
 </article>
 <div class="study-end">
-<a href="/ja/#hire">採用・開発のご相談 →</a>
-<a href="/ja/#lab">開発した OSS →</a>
-<a href="/ja/cv/#roles">AIエージェントエンジニア ↗</a>
-<a href="/ja/work/x-agent/">次の事例 · X-Agent →</a>
+<a href="/ja/#hire">採用・開発のご相談</a>
+<a href="/ja/#lab">開発した OSS</a>
+<a href="/ja/cv/#roles">AIエージェントエンジニア</a>
+<a href="/ja/work/x-agent/">次の事例 · X-Agent</a>
 </div>
 </main>
 </body>

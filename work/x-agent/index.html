@@ -95,11 +95,14 @@
 
 <link rel="stylesheet" href="/world/pages/paper.css?v=nav1"/>
 <script defer src="/world/pages/paper.js?v=nav1"></script>
+
+<link rel="stylesheet" media="screen" href="/world/game/reader.css">
+<script type="module" src="/world/game/reader.js"></script>
 </head>
 <body>
 <header class="paper-bar">
 <nav aria-label="Navigation">
-  <a class="brand" href="/" aria-label="Home"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M11 5 4 12l7 7M4 12h16"/></svg><b>Home</b></a>
+  <a class="brand" href="/" aria-label="Home"><kbd aria-hidden="true">B</kbd><b>Home</b></a>
   <span class="paper-title">X-Agent</span>
   <div class="paper-tools"><details class="lang"><summary aria-label="Choose language · EN">EN</summary><div class="languages"><a aria-current="page" href="/work/x-agent/" hreflang="en" lang="en">English</a><a href="/zh/work/x-agent/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/ja/work/x-agent/" hreflang="ja" lang="ja">日本語</a></div></details>
     <button type="button" class="paper-size" hidden aria-label="Expand window" title="Expand window" data-max="Expand window" data-min="Restore window"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/><path d="M8 3v5H3m14 0h-5V3m0 14v-5h5M3 12h5v5"/></svg></button>
@@ -116,21 +119,21 @@
 <a class="study-author" href="/#results"><img src="/assets/avatar.jpg" alt="" width="42" height="42"><span>Zihao Xiao (Haozi) · 肖子浩<small>AI Agent Tech Lead</small></span></a>
 </div>
 <figure><a href="/portfolio/studio.webp"><img src="/portfolio/studio.webp" width="992" height="430" alt="X-Agent · A generated app in preview"></a>
-<figcaption>X-Agent · A generated app in preview ↗</figcaption></figure>
+<figcaption>X-Agent · A generated app in preview</figcaption></figure>
 </div>
 <section><h2>How I designed it</h2><p>A live preview depends on an E2B sandbox. Keeping that sandbox alive for every customer would tie the lifetime of their work to a temporary resource. I designed recovery around the saved source. A fresh sandbox can run that version and the agent can edit it again. Unsaved changes and in-memory state fall outside that guarantee.</p></section>
 <section><h2>A scenario to test</h2><p>Imagine a customer saves a price dashboard on Monday. On Tuesday they reopen it after the sandbox has expired and ask for a chart. I would check that the old dashboard still works in preview, that the chart appears alongside it and that the customer can publish the revision without describing the dashboard again.</p></section>
 <section><h2>Public sources</h2><div><p>The event lists me as Haozi, X-Agent Tech Lead. My public commit adds a submission skill to the X-Agent plugin. The recovery design above is my account of the product work.</p>
-<div class="study-links"><a href="https://xagentai.medium.com/lessons-from-muse-exploring-a-persistent-runtime-for-x-agent-db08d5ef80e3" hreflang="en">Medium · Task recovery ↗</a>  <a href="https://xagt.ai/">X-Agent product ↗</a>
-<a href="https://github.com/xagentAI/xagt-plugin/commit/7fefdea23135dc652d0b3073c7417159705d92d4">Submission skill · GitHub diff ↗</a>
-<a href="https://luma.com/88etf2ms">Panel agenda · Luma ↗</a></div></div></section>
-<section id="collaboration"><h2>Working with developers</h2><div><p>From September 29 to October 7, 2026, I merged 36 pull requests from 31 other GitHub accounts in the X-Agent MCP hackathon repository. Open either example to see the original contributor and my merge under lessthanno.</p><div class="study-links"><a href="https://github.com/xagentAI/xagt-plugin/pull/83">PR #83 ↗</a> <a href="https://github.com/xagentAI/xagt-plugin/pull/87">PR #87 ↗</a></div></div></section>
+<div class="study-links"><a href="https://xagentai.medium.com/lessons-from-muse-exploring-a-persistent-runtime-for-x-agent-db08d5ef80e3" hreflang="en">Medium · Task recovery</a>  <a href="https://xagt.ai/">X-Agent product</a>
+<a href="https://github.com/xagentAI/xagt-plugin/commit/7fefdea23135dc652d0b3073c7417159705d92d4">Submission skill · GitHub diff</a>
+<a href="https://luma.com/88etf2ms">Panel agenda · Luma</a></div></div></section>
+<section id="collaboration"><h2>Working with developers</h2><div><p>From September 29 to October 7, 2026, I merged 36 pull requests from 31 other GitHub accounts in the X-Agent MCP hackathon repository. Open either example to see the original contributor and my merge under lessthanno.</p><div class="study-links"><a href="https://github.com/xagentAI/xagt-plugin/pull/83">PR #83</a> <a href="https://github.com/xagentAI/xagt-plugin/pull/87">PR #87</a></div></div></section>
 </article>
 <div class="study-end">
-<a href="/services/fde/">FDE pilot →</a>
-<a href="/cv/#x-agent">Résumé · My role →</a>
-<a href="/cv/#roles">AI Agent Engineer ↗</a>
-<a href="/work/tavi/">Next case · Tavi →</a>
+<a href="/services/fde/">FDE pilot</a>
+<a href="/cv/#x-agent">Résumé · My role</a>
+<a href="/cv/#roles">AI Agent Engineer</a>
+<a href="/work/tavi/">Next case · Tavi</a>
 </div>
 </main>
 </body>

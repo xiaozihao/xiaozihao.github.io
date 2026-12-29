@@ -76,11 +76,14 @@
 
 <link rel="stylesheet" href="/world/pages/paper.css?v=nav1"/>
 <script defer src="/world/pages/paper.js?v=nav1"></script>
+
+<link rel="stylesheet" media="screen" href="/world/game/reader.css">
+<script type="module" src="/world/game/reader.js"></script>
 </head>
 <body>
 <header class="paper-bar">
 <nav aria-label="主导航">
-  <a class="brand" href="/zh/" aria-label="首页"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M11 5 4 12l7 7M4 12h16"/></svg><b>首页</b></a>
+  <a class="brand" href="/zh/" aria-label="首页"><kbd aria-hidden="true">B</kbd><b>首页</b></a>
   <span class="paper-title">Morning Tab</span>
   <div class="paper-tools"><details class="lang"><summary aria-label="选择语言 · 中文">中文</summary><div class="languages"><a href="/work/morning-tab/" hreflang="en" lang="en">English</a><a aria-current="page" href="/zh/work/morning-tab/" hreflang="zh-CN" lang="zh-CN">中文</a><a href="/ja/work/morning-tab/" hreflang="ja" lang="ja">日本語</a></div></details>
     <button type="button" class="paper-size" hidden aria-label="展开窗口" title="展开窗口" data-max="展开窗口" data-min="还原窗口"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/><path d="M8 3v5H3m14 0h-5V3m0 14v-5h5M3 12h5v5"/></svg></button>
@@ -97,7 +100,7 @@
 <a class="study-author" href="/zh/#results"><img src="/assets/avatar.jpg" alt="" width="42" height="42"><span>Zihao Xiao (Haozi) · 肖子浩<small>AI Agent Tech Lead</small></span></a>
 </div>
 <figure class="paper-preview"><a href="/portfolio/morning.webp"><img src="/portfolio/morning.webp" width="750" height="878" alt="Morning Tab · 独立浏览器预览，使用示例内容"></a>
-<figcaption>Morning Tab · 独立浏览器预览，使用示例内容 ↗</figcaption></figure>
+<figcaption>Morning Tab · 独立浏览器预览，使用示例内容</figcaption></figure>
 </div>
 <section><h2>谁读文章，谁决定能否更新？</h2><p>当前对话负责读文章，我写的 MCP 服务负责检查结果并在本地保存报纸。每条新闻都要能追溯到一个标记为已读的来源。如果一个来源都没读到，服务会拒绝这次更新，保留上一期。这里检查的是引用关系，文章本身是否准确还需要另行核实。</p></section>
 <section><h2>两次更新撞在一起怎么办？</h2><p>假设报纸生成到一半，你改了阅读偏好。我的做法是给每次请求带上版本号。设置变了，版本号也变，旧请求交回的稿件就不能覆盖当前内容。写入时先排队，校验通过后再用临时文件替换原文件。测试中，两个请求在同一个存储实例里拿着相同版本号提交，只有一个成功。</p></section>
@@ -108,17 +111,17 @@ cd codex-morning-tab
 git checkout --detach fa8d1d2efe0577b253a59d5917cf223eca3a8ef8
 npm ci --ignore-scripts
 npm run check</code></pre></details>
-<div class="study-links"><a href="https://github.com/lessthanno/codex-morning-tab">项目仓库 ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/server/store.mjs#L26-L63">写入队列 ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/newspaper/contracts.mjs#L129-L160">来源校验 ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/contracts.test.mjs#L59-L81">失败与并发测试 ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/protocol.test.mjs#L12-L79">MCP 协议测试 ↗</a>
-<a href="https://github.com/lessthanno/codex-morning-tab/actions/runs/38733898612">CI 记录 ↗</a></div></div></section>
+<div class="study-links"><a href="https://github.com/lessthanno/codex-morning-tab">项目仓库</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/server/store.mjs#L26-L63">写入队列</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/plugins/morning-tab/src/newspaper/contracts.mjs#L129-L160">来源校验</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/contracts.test.mjs#L59-L81">失败与并发测试</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/blob/fa8d1d2efe0577b253a59d5917cf223eca3a8ef8/test/protocol.test.mjs#L12-L79">MCP 协议测试</a>
+<a href="https://github.com/lessthanno/codex-morning-tab/actions/runs/38733898612">CI 记录</a></div></div></section>
 </article>
 <div class="study-end">
-<a href="/zh/#lab">我的开源作品 →</a>
-<a href="/zh/cv/#roles">AI Agent 工程师 ↗</a>
-<a href="/zh/work/x-agent/">下一个案例 · X-Agent →</a>
+<a href="/zh/#lab">我的开源作品</a>
+<a href="/zh/cv/#roles">AI Agent 工程师</a>
+<a href="/zh/work/x-agent/">下一个案例 · X-Agent</a>
 </div>
 </main>
 </body>
