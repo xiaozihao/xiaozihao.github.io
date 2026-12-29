@@ -18,14 +18,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await action('touchEnd',[])
  }
  const wait=async(sel)=>p.locator(sel).waitFor({state:'visible'})
- const about='.top[data-id=about]',stage='.desk-stage',pane=about+' .contents'
+ const about='.desktop:not([inert]) .top[data-id=about]',stage='.desk-stage',pane=about+' .contents'
  const wheel=async dy=>{await p.mouse.move(w*.47,h*.56);await p.mouse.wheel(0,dy)}
+ const landing=async()=>{
+  await wait(stage)
+  await p.waitForFunction(()=>!location.hash&&Number(getComputedStyle(document.querySelector('.welcome')).opacity)>.99)
+ }
  const back=()=>mobile?swipe(w*.45,h*.43,0,132):wheel(-100)
  try{
  await p.goto(origin+root+'?from=gesture');await wait(stage)
  if(mobile)await swipe(w*.5,h*.58,0,-145);else await wheel(115)
  await wait(about);await p.waitForTimeout(480)
- await back();await wait(stage)
+ await back();await landing()
  assert.equal(new URL(p.url()).hash,'')
  assert.equal(new URL(p.url()).search,'?from=gesture')
  await p.waitForTimeout(520)
@@ -41,10 +45,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await p.locator('.headshot').click();await wait('.top[data-id=photos]');await p.waitForTimeout(450)
  if(mobile)await swipe(40,h*.38,160,0);else await back()
  await wait(about);await p.waitForTimeout(300)
- await back();await wait(stage)
+ await back();await landing()
  await p.waitForTimeout(430)
  await p.goto(origin+root+'#about');await wait(about);await p.waitForTimeout(410)
- await back();await wait(stage)
+ await back();await landing()
  assert.equal(new URL(p.url()).pathname,root)
  assert.deepEqual(errors,[])
  console.log('PASS',w,h,root,motion,'entry/reverse, content first, nested, direct')

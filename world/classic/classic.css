@@ -8,12 +8,12 @@
 .user img{width:48px;height:48px;border-radius:50%}.user:hover{background:#fffd}
 .dock{position:absolute;z-index:3;bottom:11px;left:50%;transform:translateX(-50%);border-radius:calc(.4 * var(--size));background:#e3e0d9a1;box-shadow:0 5px 19px #22180725,inset 0 1px 2px #fff,inset 0 -1px 2px #0003;backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px);padding:8px 10px 12px;gap:7px}
 .tile{display:block;width:var(--size);aspect-ratio:1;flex:none;background:url(icons.webp) 0 0/400% 400% no-repeat;filter:drop-shadow(0 2px 2px #0003)}
-.app{position:relative;flex-direction:column;justify-content:center;transition:width .19s,transform .19s}
+.app{position:relative;flex-direction:column;justify-content:center;transition:none}
 .dock .app{width:var(--size)}
 .dock .tile{transition:transform .22s cubic-bezier(.2,.8,.32,1.22);transform-origin:center bottom}
 .dock .app b{position:absolute;bottom:calc(100% + 25px);padding:6px 12px;border-radius:14px;opacity:0;box-shadow:0 1px 6px #201f2226;white-space:nowrap;background:#fffe;font-size:13px;font-weight:500;pointer-events:none;transition:.16s}
 .dock .lit:after{content:'';position:absolute;top:calc(100% + 3px);height:4px;width:4px;background:#363539;border-radius:50%}
-@media(hover:hover){.dock .app:hover,.dock .app:focus-visible{width:calc(1.36 * var(--size))}.dock .app:is(:hover,:focus-visible) .tile{transform:scale(1.32) translateY(-2%)}.dock .app:is(:hover,:focus-visible) b{opacity:1;bottom:calc(134% + 10px)}.dock .app:hover+.app,.dock .app:has(+.app:hover){width:calc(1.15 * var(--size))}.dock .app:hover+.app .tile,.dock .app:has(+.app:hover) .tile{transform:scale(1.13)}}
+@media(hover:hover){.dock .app:hover,.dock .app:focus-visible{z-index:2}.dock .app:is(:hover,:focus-visible) .tile{transform:translateY(-5px) scale(1.24)}.dock .app:is(:hover,:focus-visible) b{opacity:1;bottom:calc(134% + 10px)}.dock .app:hover+.app,.dock .app:has(+.app:hover){z-index:1}.dock .app:hover+.app .tile,.dock .app:has(+.app:hover) .tile{transform:translateY(-2px) scale(1.055)}}
 #windows{position:absolute;z-index:2;inset:43px 0 calc(var(--size) + 45px);pointer-events:none}
 .sheet{pointer-events:auto;position:absolute;outline:0;width:620px;height:610px;max-width:96%;max-height:100%;overflow:hidden;display:flex;flex-direction:column;background:#fff;border-radius:25px;box-shadow:0 0 0 1px #0002,0 6px 25px #21190d28;color:#121214}
 .sheet.top{box-shadow:0 0 0 1px #1814191e,0 20px 55px #211b1945,0 2px 5px #504a4117}

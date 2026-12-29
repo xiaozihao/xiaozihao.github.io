@@ -1,54 +1,122 @@
-// A gesture that started inside scrolled content must never also navigate.
-export function installReturnGestures(desktop, back) {
- const paneFor = target => {
-  if (target.closest('input,textarea,select,video,[contenteditable=true]')) return
-  const sheet = target.closest('.sheet')
-  if (sheet && !sheet.classList.contains('top')) return
-  const current = desktop.querySelector('.sheet.top')
-  return current?.querySelector('.wc-feed') ||
-    current?.querySelector('.contents') || desktop.querySelector('.phone-home')
+// Route vertical movement to the reader first. Capture the boundary at gesture
+// start so a single fling cannot both finish reading and leave the window.
+export function installGestures(world, zoom, motion, canZoomOut, back) {
+ const desk=world.querySelector('.desktop')
+ let wheel=null,touch=null,release=0,quietUntil=0
+ function context(target){
+  if(document.querySelector('dialog[open]')||target.closest('input,textarea,select,video,[contenteditable=true]'))return
+  if(!zoom.atDesk)return {top:true}
+  const sheet=target.closest('.sheet')
+  if(sheet&&!sheet.classList.contains('top'))return
+  const active=desk.querySelector('.sheet.top')
+  const pane=active?.querySelector('.wc-feed')||active?.querySelector('.contents')||desk.querySelector('.phone-home')
+  return {pane,top:pane.scrollTop<=1}
  }
- let last = -Infinity, lastDirection = 0, distance = 0, armed = false
- desktop.addEventListener('wheel', e => {
-  if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX)>=Math.abs(e.deltaY)) return
-  const pane = paneFor(e.target)
-  if (!pane) return
-  const dy = e.deltaY * (e.deltaMode===1 ? 16 : e.deltaMode===2 ? pane.clientHeight : 1)
-  if (dy>0 || e.timeStamp-last>160 || lastDirection>0) {
-   distance=0
-   armed=dy<0 && pane.scrollTop<=1
-  }
-  last=e.timeStamp
-  lastDirection=dy
-  if (dy<0 && armed && pane.scrollTop<=1) {
-   distance-=dy
-   e.preventDefault()
-   if (distance>=38) {armed=false;back()}
+ function giveBack(){
+  quietUntil=performance.now()+300
+  back()
+ }
+ function settle(group){
+  if(!group)return
+  const p=zoom.value,dir=group.sign
+  if(group.nested){
+   if(group.total<=-42)giveBack()
    return
   }
-  // A wheel over the wallpaper or title bar still scrolls the active window.
-  if (!pane.contains(e.target) && pane.scrollHeight>pane.clientHeight) {
-   pane.scrollTop+=dy
-   e.preventDefault()
+  if(motion.matches){
+   if(Math.abs(group.total)>=16)zoom.travel(dir>0?1:0)
+   return
   }
- }, {passive:false})
- let start
- desktop.addEventListener('touchstart',e=>{
-  start=null
-  if(e.touches.length!==1||e.target.closest('.grid:not(.base) .app,.bar .lights'))return
-  const pane=paneFor(e.target)
-  if(!pane)return
+  // One firm wheel notch or a short intentional flick finishes the journey.
+  // Fine trackpad movement can pause mid-zoom and then reverse in place.
+  const strong=group.steps===1&&Math.abs(group.total)>=60
+  const edge=dir>0?p>.76:p<.24
+  if(strong||edge)zoom.travel(dir>0?1:0)
+  else if(p<.1||p>.9)zoom.travel(Math.round(p))
+ }
+ function reset(){
+  clearTimeout(release);wheel=null;touch=null
+ }
+ world.addEventListener('click',e=>{
+  if(e.target.closest('[data-enter],[data-open],[data-act],[data-scene]'))reset()
+ },true)
+ window.addEventListener('keydown',e=>{
+  if(['Enter',' ','ArrowDown','PageDown','Escape','ArrowUp','PageUp'].includes(e.key)&&
+     !e.target.closest('button,a,select,input,textarea'))reset()
+ },true)
+ window.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return
+  const dy=e.deltaY*(e.deltaMode===1?22:e.deltaMode===2?innerHeight:1)
+  const sign=Math.sign(dy)
+  if(!wheel||e.timeStamp-wheel.time>145||sign!==wheel.sign){
+   clearTimeout(release)
+   const ctx=context(e.target)
+   if(!ctx){wheel=null;return}
+   const inside=zoom.atDesk
+   const reading=inside&&(dy>0||!ctx.top)
+   wheel={...ctx,reading,sign,steps:0,total:0,nested:inside&&!reading&&!canZoomOut(),time:e.timeStamp}
+  }
+  const g=wheel
+  g.time=e.timeStamp
+  if(performance.now()<quietUntil){e.preventDefault();return}
+  if(g.reading){
+   if(!g.pane.contains(e.target)&&g.pane.scrollHeight>g.pane.clientHeight){
+    g.pane.scrollTop+=dy;e.preventDefault()
+   }
+   return
+  }
+  if(zoom.value===0&&dy<0&&!zoom.moving)return
+  e.preventDefault()
+  g.steps++;g.total+=dy
+  if(!g.nested){
+   const range=Math.max(480,Math.min(1100,innerHeight*1.05))
+   zoom.nudge(dy/range)
+  }
+  clearTimeout(release)
+  release=setTimeout(()=>{if(wheel===g){wheel=null;settle(g)}},126)
+ },{passive:false})
+ window.addEventListener('touchstart',e=>{
+  if(touch?.drag&&!touch.nested)zoom.travel(Math.round(touch.origin))
+  if(wheel&&!wheel.reading)settle(wheel)
+  reset()
+  if(e.touches.length!==1)return
+  const shortcut=e.target.closest('.grid:not(.base) .app')
+  const ctx=context(e.target)
+  if(!ctx)return
   const {clientX:x,clientY:y}=e.touches[0]
-  start={x,y,top:pane.scrollTop<=1,side:x>=24&&x<=64&&!e.target.closest('.flow .prints'),pane}
+  touch={...ctx,x,y,shortcut,origin:zoom.value,inside:zoom.atDesk,
+   time:e.timeStamp,side:x>=24&&x<=64&&!e.target.closest('.flow .prints')}
  },{passive:true})
- desktop.addEventListener('touchcancel',()=>{start=null},{passive:true})
- desktop.addEventListener('touchend',e=>{
-  const from=start
-  start=null
-  if(!from||e.touches.length||paneFor(e.target)!==from.pane)return
-  const dx=e.changedTouches[0].clientX-from.x,dy=e.changedTouches[0].clientY-from.y
-  const down=from.top&&from.pane.scrollTop<=1&&dy>62&&dy>Math.abs(dx)*1.6
-  const right=from.side&&dx>82&&dx>Math.abs(dy)*1.8
-  if(down||right)back()
+ window.addEventListener('touchmove',e=>{
+  const g=touch
+  if(!g||e.touches.length!==1)return
+  const dx=e.touches[0].clientX-g.x,dy=g.y-e.touches[0].clientY
+  if(!g.drag){
+   if(Math.max(Math.abs(dx),Math.abs(dy))<8)return
+   if(g.shortcut?.classList.contains('lifting')){touch=null;return}
+   if(Math.abs(dx)>.77*Math.abs(dy)){g.horizontal=true;return}
+   if(g.horizontal||g.inside&&(!g.top||dy>0)||!g.origin&&dy<0)return
+   g.drag=true
+   g.nested=g.inside&&!canZoomOut()
+  }
+  if(!g.nested)zoom.scrub(g.origin+dy/(innerHeight*.58))
  },{passive:true})
+ window.addEventListener('touchend',e=>{
+  const g=touch
+  touch=null
+  if(!g||e.touches.length)return
+  const dx=e.changedTouches[0].clientX-g.x,dy=g.y-e.changedTouches[0].clientY
+  if(g.side&&g.inside&&dx>82&&dx>Math.abs(dy)*1.8){giveBack();return}
+  if(!g.drag)return
+  const travel=Math.abs(dy)
+  const flick=travel>44&&travel/Math.max(1,e.timeStamp-g.time)>.25
+  const commit=flick||travel>Math.min(100,innerHeight*.15)
+  if(g.nested){if(commit&&dy<0)giveBack();return}
+  zoom.travel(commit?(dy>0?1:0):Math.round(g.origin))
+ },{passive:true})
+ window.addEventListener('touchcancel',()=>{
+  if(touch?.drag&&!touch.nested)zoom.travel(Math.round(touch.origin))
+  touch=null
+ },{passive:true})
+ return reset
 }

@@ -1,7 +1,7 @@
-import {installReturnGestures} from './return.js'
-import {createScene} from './entry.js?v=interaction1'
+import {installGestures} from './return.js?v=motion1'
+import {createScene} from './entry.js?v=motion1'
 import {base,lang,t,names,gh,li,mail} from '../shared/copy.js'
-import {physics} from './gravity.js'
+import {physics} from './gravity.js?v=motion1'
 import {icon} from '../shared/icons.js'
 import {renderApp} from '../apps/apps.js?v=interaction1'
 import {renderChat} from '../conversation/chat.js?v=interaction1'
@@ -108,7 +108,7 @@ function preview(i){
  light.querySelector('span').textContent=caption
  if(!light.open){
    light.showModal()
-   history.pushState({...history.state,photo:pos},'',location.href)
+   if(!restoring)history.pushState({...history.state,photo:pos},'',location.href)
  }else if(history.state?.photo!==pos)history.replaceState({...history.state,photo:pos},'',location.href)
 }
 light.onclose=()=>{
@@ -127,10 +127,16 @@ function photos(){
  const prints=node.querySelector('.prints'),footer=node.querySelector('footer'),shots=[...prints.children]
  let selected=3,flow=false,swipe,skipClick=false
  function pick(i){
+  const previous=selected
   selected=(i+shots.length)%shots.length
   shots.forEach((btn,index)=>{
    const n=shots.length,half=Math.floor(n/2)
    const d=(index-selected+n+half)%n-half
+   const old=(index-previous+n+half)%n-half
+   if(flow&&Math.abs(old-d)>half){
+    btn.style.transition='none'
+    requestAnimationFrame(()=>requestAnimationFrame(()=>btn.style.removeProperty('transition')))
+   }
    btn.style.setProperty('--offset',Math.sign(d)*(d?29+11*Math.abs(d):0)+'cqi')
    btn.style.setProperty('--angle',-Math.sign(d)*59+'deg')
    btn.style.zIndex=n-Math.abs(d)
@@ -259,19 +265,46 @@ function make(id){
  if(id==='products')w.dispatchEvent(new Event('portfolio-projects',{bubbles:true}))
  const bar=w.firstElementChild
  w.addEventListener('pointerdown',()=>{if(front!==id)focusWindow(id)},true)
+ function expand(){
+  if(mobile.matches||w.dataset.hiding)return
+  const before=w.getBoundingClientRect()
+  interrupt(w)
+  w.classList.toggle('expanded')
+  fit(w)
+  if(motion.matches||!w.animate)return
+  const after=w.getBoundingClientRect()
+  const dx=before.left+before.width/2-after.left-after.width/2
+  const dy=before.top+before.height/2-after.top-after.height/2
+  const transform=`translate(${dx}px,${dy}px) scale(${before.width/after.width},${before.height/after.height})`
+  w.animate([{transform},{transform:'none'}],{duration:255,easing:'cubic-bezier(.2,.8,.2,1)'})
+ }
  bar.onclick=e=>{
  const act=e.target.closest('button')?.dataset.act
- if(act==='max'){w.classList.toggle('expanded');fit(w)}
- if(act==='min'&&mobile.matches){home();return}
+ if(act==='max')expand()
+ if(act==='min'&&mobile.matches){hide(w,false,true);return}
  if(act==='close'||act==='min')hide(w,act==='close')
  }
- bar.ondblclick=e=>{if(!mobile.matches&&!e.target.closest('button')){w.classList.toggle('expanded');fit(w)}}
+ bar.ondblclick=e=>{if(!e.target.closest('button'))expand()}
  bar.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||mobile.matches||w.classList.contains('expanded')||e.target.closest('button'))return
- const x=w.offsetLeft-e.clientX,y=w.offsetTop-e.clientY
+ const startX=w.offsetLeft,startY=w.offsetTop
+ const maxX=layer.clientWidth-w.offsetWidth,maxY=layer.clientHeight-w.offsetHeight
+ let x=startX,y=startY,pending=0
  bar.setPointerCapture(e.pointerId)
- bar.onpointermove=ev=>{move(w,x+ev.clientX,y+ev.clientY);w.dataset.moved='1'}
- bar.onpointerup=bar.onpointercancel=bar.onlostpointercapture=()=>bar.onpointermove=null
+ const draw=()=>{pending=0;w.style.translate=(x-startX)+'px '+(y-startY)+'px'}
+ bar.onpointermove=ev=>{
+  if(ev.pointerId!==e.pointerId)return
+  x=Math.max(0,Math.min(maxX,startX+ev.clientX-e.clientX))
+  y=Math.max(0,Math.min(maxY,startY+ev.clientY-e.clientY))
+  if(!pending)pending=requestAnimationFrame(draw)
+ }
+ bar.onpointerup=bar.onpointercancel=bar.onlostpointercapture=ev=>{
+  if(ev.pointerId!==e.pointerId)return
+  cancelAnimationFrame(pending)
+  w.style.translate=''
+  if(x!==startX||y!==startY){w.dataset.moved='1';move(w,x,y)}
+  bar.onpointerup=bar.onpointercancel=bar.onlostpointercapture=bar.onpointermove=null
+ }
  }
  return w
 }
@@ -304,33 +337,54 @@ function focusWindow(id,sync=true){
  if(w)fit(w)
  if(sync)writeURL()
 }
-function animate(w,reverse=false,close=false){
+function interrupt(w){
+ const animations=w.getAnimations?.()||[]
+ if(!animations.length)return
+ const style=getComputedStyle(w)
+ const frame={opacity:style.opacity,transform:style.transform}
+ for(const a of animations)a.cancel()
+ return frame
+}
+function animate(w,reverse=false,close=false,from){
  if(motion.matches||!w.animate)return
  const key=w.dataset.id,button=$(`${mobile.matches?'.phone-home':'.dock'} [data-open="${key}"]`)
+ const nested=mobile.matches&&order.length>1
  const box=w.getBoundingClientRect(),b=button?.getBoundingClientRect()
  const x=b?b.left+b.width/2:innerWidth/2,y=b?b.top+b.height/2:innerHeight
- const frames=[close?{opacity:0,transform:'scale(.94)'}:{opacity:0,transform:`translate(${(x-box.x-box.width/2)*.84}px,${(y-box.y-box.height/2)*.84}px) scale(.14)`},{opacity:1,transform:'none'}]
- if(!reverse)button?.animate([{translate:'0 0'},{translate:'0 -12px'},{translate:'0 0'}],{duration:350})
- return w.animate(reverse?frames.reverse():frames,{duration:reverse?220:355,easing:reverse?'ease-in':'cubic-bezier(.17,.78,.2,1)'})
+ const target={opacity:1,transform:'none'}
+ const shift=`translate3d(${(x-box.x-box.width/2)*.78}px,${(y-box.y-box.height/2)*.78}px,0) scale(.24)`
+ const origin={opacity:0,transform:nested?'translate3d(9%,0,0)':close?'scale(.965)':shift}
+ return w.animate([from||(reverse?target:origin),reverse?origin:target],{
+  duration:nested?205:reverse?(close?152:230):315,
+  easing:reverse?'cubic-bezier(.4,0,.8,.5)':'cubic-bezier(.21,.83,.23,1)'
+ })
 }
 function openApp(id,sync=true,instant=false){
  if(href[id]){location.href=href[id];return}
  if(!all.includes(id)&&id!=='search')return
  const prev=opened.get(id)
- const w=prev||make(id),slide=!prev||w.hidden
- w.getAnimations?.().forEach(a=>a.cancel())
+ const w=prev||make(id),slide=!prev||w.hidden,prior=opened.get(front)
+ const from=interrupt(w)
  w.removeAttribute('data-hiding')
  focusWindow(id,false);if(sync)writeURL(true)
- if(slide&&!instant)animate(w)
- else if(w.animate&&!instant&&!motion.matches&&w.dataset.id!=='search')w.animate([{scale:'.985'},{scale:'1'}],{duration:185})
+ if(!instant&&(slide||from||mobile.matches&&prior!==w)){
+  const effect=animate(w,false,false,from)
+  if(effect&&mobile.matches&&prior&&prior!==w){
+   prior.classList.add('underlay')
+   effect.finished.catch(()=>{}).finally(()=>prior.classList.remove('underlay'))
+  }
+ }
  if(!instant)(id==='search'?w.querySelector('input'):w).focus({preventScroll:true})
 }
-function hide(w,close=false){
+function hide(w,close=false,toHome=false){
  if(!w||w.dataset.hiding)return
  w.dataset.hiding='1'
- w.getAnimations?.().forEach(a=>a.cancel())
+ const from=interrupt(w)
+ const beneath=mobile.matches&&!toHome&&opened.get(order.at(-2))
+ if(beneath)beneath.classList.add('underlay')
  const id=w.dataset.id
  const done=()=>{
+ if(toHome){home();return}
  w.querySelectorAll('video').forEach(v=>v.pause());w.hidden=true
  if(close){w.querySelector(".contents").firstElementChild?.dispose?.();w.remove();opened.delete(id)}
  order=order.filter(k=>k!==id)
@@ -341,12 +395,17 @@ function hide(w,close=false){
  }else{update();writeURL()}
  if(!front)document.querySelector((mobile.matches?'.phone-home':'.dock')+' [data-open="'+id+'"]')?.focus({preventScroll:true})
  }
- const effect=animate(w,true,close)
+ const effect=animate(w,true,close,from)
+ if(beneath){
+  const release=()=>beneath.classList.remove('underlay')
+  if(effect)effect.finished.catch(()=>{}).finally(release)
+  else release()
+ }
  if(effect)effect.onfinish=done;else done()
 }
 function home(sync=true){
  if(order.length)saved=order.slice()
- for(const w of opened.values()){w.getAnimations?.().forEach(a=>a.cancel());w.hidden=true;w.querySelectorAll('video').forEach(v=>v.pause())}
+ for(const w of opened.values()){w.getAnimations?.().forEach(a=>a.cancel());w.removeAttribute("data-hiding");w.hidden=true;w.querySelectorAll('video').forEach(v=>v.pause())}
  order=[];focusWindow('',false);if(sync)writeURL(false,true)
 }
 $('.showdesk').onclick=()=>{
@@ -361,10 +420,7 @@ function showProject(key){
  if(btn?.getAttribute('aria-pressed')==='false')btn.click()
 }
 world.onclick=e=>{
- if(e.target.closest('[data-scene]')){
-  if(history.state?.previous===''){history.back();return}
-  home(false);history.pushState({windows:[]},'',base+location.search);scene.present();return
- }
+ if(e.target.closest('[data-scene]')){clearGesture();scene.present();return}
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
  const screen=e.target.closest('[data-screen]')
  if(screen){e.preventDefault();showProject(screen.dataset.screen);return}
@@ -385,18 +441,19 @@ window.addEventListener('keydown',e=>{
 })
 const legacyCases={'x-agent':'work/x-agent/',xerpaai:'work/xerpaai/',uxlink:'cv/#uxlink',tavi:'work/tavi/',xpense:'work/xpense/'}
 const aliases={'try-tavi':'tavi',media:'products',pins:'photos','brain-dumps':'notes',projects:'products',stages:'products',results:'about',earlier:'about',approach:'about',activity:'moments',engineering:'lab',leadership:'about',links:'contact'}
-function route(first=false){
+function route(first=false,forward=false){
  const key=location.hash.slice(1)
  const project=key.match(/^(?:media\/|screen-)(x-agent|tavi|xerpaai|uxlink)$/)?.[1]
  const id=project?'products':Object.hasOwn(aliases,key)?aliases[key]:key
- if(!key){home(false);scene.present();return}
+ if(!key){scene.present();return}
  if(Object.hasOwn(legacyCases,key)){
    const dest=new URL(base+legacyCases[key],location.origin)
    dest.search=location.search
    location.replace(dest.href)
    return
  }
- scene.hide()
+ if(forward)scene.zoom.travel(1,null,false)
+ else scene.hide()
  if(key==='media'&&!mobile.matches&&innerWidth>=970&&!opened.size&&!restoring)openApp('about',false,true)
  if(id==='desktop'||id==='desk')home(false)
  else if(all.includes(id)||id==='search')openApp(id,false,first)
@@ -414,7 +471,15 @@ function clock(){
 }
 // Restore the actual window stack, not just the active window.
 function restore(){
+ clearGesture()
  const state=history.state
+ const returning=!scene.zoom.atDesk
+ const prior=front
+ if(!location.hash){
+  if(light.open)light.close()
+  scene.present()
+  return
+ }
  if(light.open&&state?.photo==null)light.close()
  restoring=true
  try{
@@ -423,29 +488,44 @@ function restore(){
    home(false)
    for(const id of ids)if((all.includes(id)&&!href[id])||id==='search')openApp(id,false,true)
   }
-  route(true)
+  route(true,returning)
+  if(!returning&&front&&front!==prior&&!motion.matches){
+   const w=opened.get(front)
+   w.animate?.([{opacity:.78,transform:mobile.matches?'translateX(-5%)':'translateY(4px)'},{opacity:1,transform:'none'}],
+     {duration:185,easing:'cubic-bezier(.21,.83,.23,1)'})
+  }
   if(front==='photos'&&Number.isInteger(state?.photo))preview(state.photo)
  }finally{restoring=false}
 }
 window.addEventListener('popstate',restore)
+function canZoomOut(){
+ const previous=history.state?.previous
+ return previous===''||(previous==null&&order.length<=1)
+}
 function stepBack(){
  if(light.open||!$('.desk-stage').hidden)return
- // Only traverse a same-document entry that we created ourselves.
- if(typeof history.state?.previous==='string'){
-  history.back()
- }else if(order.length>1){
-  hide(opened.get(front))
- }else{
-  home(false)
-  history.replaceState({windows:[]},'',base+location.search)
-  scene.present()
- }
+ if(canZoomOut())scene.present()
+ else if(typeof history.state?.previous==='string')history.back()
+ else hide(opened.get(front))
 }
-installReturnGestures($('.desktop'),stepBack)
 window.addEventListener('resize',()=>{update();for(const w of opened.values())fit(w)})
 window.addEventListener('pageshow',()=>{world.querySelectorAll('select').forEach(s=>s.value=lang)})
 if(window.ResizeObserver&&window.IntersectionObserver)physics($('.phone-home .grid'),'.app')
-const scene=createScene({world,image,profileName,open:openApp,motion,mobile,desktop:home,selector})
+let visited=false
+const scene=createScene({world,open:openApp,motion,selector,
+ resume(){
+  if(!front&&!visited)openApp('about')
+  else{writeURL(true);opened.get(front)?.focus({preventScroll:true})}
+ },
+ leave(){
+  visited=true
+  world.querySelectorAll('video').forEach(v=>v.pause())
+  if(!location.hash)return
+  if(history.state?.previous==='')history.back()
+  else history.pushState({windows:[]},'',base+location.search)
+ }
+})
+const clearGesture=installGestures(world,scene.zoom,motion,canZoomOut,stepBack)
 clock();setInterval(clock,15000)
 if(history.state?.windows)restore()
 else{

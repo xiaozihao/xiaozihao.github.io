@@ -3,6 +3,7 @@
 const reduced = matchMedia('(prefers-reduced-motion:reduce)')
 const clamp=(x,min,max)=>Math.min(max,Math.max(min,x))
 export function physics(area, selector, sky=false) {
+ let introduced=false
  const pieces=[...area.querySelectorAll(selector)].map((el,i)=>({el,i,x:0,y:0,vx:0,vy:0}))
  let W,H,raf=0,tick=0,held,active=false,hover=0,tilt=0,collisionUntil=0,abort=new AbortController()
  const listen=(el,type,fn)=>el.addEventListener(type,fn,{signal:abort.signal})
@@ -68,7 +69,9 @@ export function physics(area, selector, sky=false) {
    p.r=Math.min(el.offsetWidth,el.offsetHeight)*.46
    p.x=p.homeX;p.y=p.homeY;p.vx=p.vy=0
   }
-   if(sky&&active)drop()
+   if(!active||introduced)return
+   introduced=true
+   if(sky)drop()
    else if(active&&!reduced.matches){
      for(const p of pieces){p.y-=14+Math.floor(p.i/4)*9;p.vy=32;render(p)}
      wake()
@@ -98,7 +101,7 @@ export function physics(area, selector, sky=false) {
   let suppress=false
   listen(el,'pointerdown',e=>{
    suppress=false
-   if(e.button!==0||!e.isPrimary||reduced.matches)return
+   if(e.button!==0||!e.isPrimary||reduced.matches||(!sky&&innerHeight<=575))return
    const [x,y]=coords(e)
    held={piece,x,y,id:e.pointerId,drag:false,dx:x-piece.x,dy:y-piece.y,last:e.timeStamp}
    el.setPointerCapture(e.pointerId)
@@ -107,6 +110,12 @@ export function physics(area, selector, sky=false) {
    if(!held||held.id!==e.pointerId||held.piece!==piece)return
    const [x,y]=coords(e)
    if(!held.drag&&Math.hypot(x-held.x,y-held.y)<7)return
+   // A quick downward phone swipe belongs to navigation. A held icon or a
+   // sideways throw still belongs to the spring simulation.
+   if(!sky&&!held.drag&&e.pointerType==='touch'&&e.timeStamp-held.last<160&&
+      y-held.y>Math.abs(x-held.x)*1.3){
+    suppress=true;held=null;return
+   }
    held.drag=suppress=true;el.classList.add('lifting')
    const dt=Math.max(10,e.timeStamp-held.last)/1000
    const tx=clamp(x-held.dx,piece.r,W-piece.r),ty=clamp(y-held.dy,piece.r,H-piece.r)

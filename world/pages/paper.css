@@ -182,3 +182,19 @@
  .cv-page #profile .case-links{display:flex;gap:6px 16px;flex-wrap:wrap;margin:15px 0 7px;font-size:14px}
  .cv-page #profile .case-links a{padding:5px 0;white-space:nowrap}
 }
+
+@media screen and (prefers-reduced-motion:no-preference){
+  .paper-tools summary,.paper-tools button,nav .brand,.study a,.filters button{
+    transition:background-color .16s,color .16s,box-shadow .16s;
+  }
+  .paper-tools .lang[open] .languages,.paper-image[open]{animation:paper-open .18s cubic-bezier(.21,.82,.24,1)}
+  .paper-image[open]::backdrop{animation:paper-veil .18s ease-out}
+  .entries details[open] > :not(summary){animation:paper-open .16s ease-out}
+  @keyframes paper-open{from{opacity:0;transform:translateY(5px)}}
+  @keyframes paper-veil{from{opacity:0}}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (min-width:901px){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation-duration:.14s}
+  ::view-transition-new(root){animation-duration:.2s}
+}

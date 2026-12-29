@@ -127,3 +127,34 @@ body.classic,.classic .phone-home{overscroll-behavior-y:none}
 @media(max-width:700px){
  .classic .sheet .bar{touch-action:pan-y}
 }
+
+/* Place one functional desktop in the device, at every magnification. */
+.camera{position:absolute;inset:0;display:grid;place-items:center;transform-origin:0 0}
+.classic .desktop{transform-origin:0 0;z-index:11;overflow:hidden}
+.classic .desktop[inert],.classic .desktop[inert] *{pointer-events:none!important}
+.classic .desktop[inert]{border-radius:2.2% / 3.2%}
+.classic .desktop[inert] #windows,.classic .desktop[inert] .user,.classic .desktop[inert] .phone-home .grid{
+ scale:var(--correct-x,1) var(--correct-y,1)
+}
+.classic .desktop[inert] .user{transform-origin:top left}
+.classic .desktop[inert] .dock{scale:var(--correct-x,1) var(--correct-y,1);transform-origin:left bottom}
+.desk-stage .display{background:#292728}
+.desk-stage .display:before,.desk-stage .display:after{display:none}
+.desk-stage .device:hover{box-shadow:0 0 0 2px #ffffff80}
+.desk-stage .device{transition:box-shadow .25s}
+.classic .dock .app .tile{pointer-events:none}
+.classic .dock .app:has(+.app:hover) .tile{translate:-6px 0}
+.classic .dock .app:hover+.app .tile{translate:6px 0}
+.classic .dock .tile{transition:transform .19s cubic-bezier(.18,.83,.29,1),translate .19s ease-out}
+.phone-home .app .tile{transition:scale .16s ease-out}
+.classic .desktop :is(.social a,.za-btn,.letter button,.mode button,.app,.project-picker button):active{opacity:.78}
+.classic .desktop .gallery img{transition:transform .26s cubic-bezier(.21,.78,.27,1)}
+@media(max-width:700px){
+ .classic .sheet.underlay:not([hidden]){display:flex;pointer-events:none}
+ .classic .desktop[inert]{border-radius:.7%}
+ .classic .desktop[inert] #windows{scale:var(--fill-x,1) var(--fill-y,1);transform-origin:top center}
+}
+@media(prefers-reduced-motion:reduce){
+ .phone-home .grid:not(.base) .app{touch-action:pan-y}
+ .classic .dock .app .tile{transform:none!important;translate:none!important}
+}
