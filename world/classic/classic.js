@@ -3,7 +3,7 @@ import {createScene} from './entry.js?v=motion1'
 import {base,lang,t,names,gh,li,mail} from '../shared/copy.js'
 import {physics} from './gravity.js?v=motion1'
 import {icon} from '../shared/icons.js'
-import {renderApp} from '../apps/apps.js?v=deck2'
+import {renderApp} from '../apps/apps.js?v=apple4'
 import {renderChat} from '../conversation/chat.js?v=nav1'
 
 const $=sel=>document.querySelector(sel)
@@ -186,8 +186,14 @@ function photos(){
 }
 
 
+const credits=document.getElementById('credits')
+credits?.remove()
 function body(id){
- if(id==='about')return about()
+ if(id==='about'){
+  const node=about()
+  if(credits)node.querySelector('.letter').append(credits)
+  return node
+ }
  if(id==='photos')return photos()
  if(id==='search')return search()
  if(['ask','tavi'].includes(id))return renderChat(id,ctx)
@@ -435,7 +441,6 @@ world.onchange=e=>{
  if(!e.target.matches('.language select'))return
  const dest=new URL(location.href)
  dest.pathname=e.target.value==='en'?'/':'/'+e.target.value+'/'
- dest.searchParams.set('home','classic')
  location.assign(dest.href)
 }
 window.addEventListener('keydown',e=>{
@@ -448,11 +453,13 @@ window.addEventListener('keydown',e=>{
  if((e.key==='k'||e.key==='K')&&(e.metaKey||e.ctrlKey)){e.preventDefault();openApp('search')}
 })
 const legacyCases={'x-agent':'work/x-agent/',xerpaai:'work/xerpaai/',uxlink:'cv/#uxlink',tavi:'work/tavi/',xpense:'work/xpense/'}
-const aliases={'try-tavi':'tavi',media:'products',pins:'photos','brain-dumps':'notes',projects:'products',stages:'products',results:'about',earlier:'about',approach:'about',activity:'moments',engineering:'lab',leadership:'about',links:'contact'}
+const aliases={hire:'work',credits:'about','zihao-xiao':'about','try-tavi':'tavi',media:'products',pins:'photos','brain-dumps':'notes',projects:'products',stages:'products',results:'about',earlier:'about',approach:'about',activity:'moments',engineering:'lab',leadership:'about',links:'contact'}
 function route(first=false,forward=false){
- const key=location.hash.slice(1)||'desktop'
- const project=key.match(/^(?:media\/|screen-)(x-agent|tavi|xerpaai|uxlink)$/)?.[1]
- const id=project?'products':Object.hasOwn(aliases,key)?aliases[key]:key
+ const key=location.hash.slice(1)
+ if(!key){scene.present();return}
+ const project=key.match(/^(?:media\/|screen-)(x-agent|tavi|xpense|xerpaai|uxlink)$/)?.[1]
+ const album=key.match(/^photos\/(\d+)$/)
+ const id=album?'photos':project?'products':Object.hasOwn(aliases,key)?aliases[key]:key
  if(Object.hasOwn(legacyCases,key)){
    const dest=new URL(base+legacyCases[key],location.origin)
    dest.search=location.search
@@ -465,6 +472,8 @@ function route(first=false,forward=false){
  if(id==='desktop'||id==='desk')home(false)
  else if(all.includes(id)||id==='search')openApp(id,false,first)
  else openApp('about',false,true)
+ if(album)opened.get('photos')?.querySelector('[data-picture="'+(Number(album[1])-1)+'"]')?.scrollIntoView({block:'nearest'})
+ if(key==='credits'&&credits)credits.open=true
  if(id==='products'){
   const chosen=project||'x-agent'
   const btn=$('.project-picker [data-project="'+chosen+'"]')
@@ -488,7 +497,7 @@ function restore(initial=false){
  const state=history.state
  const returning=!initial&&!scene.zoom.atDesk
  const prior=front
- if(!location.hash&&!state?.windows){
+ if(!location.hash){
   if(light.open)light.close()
   scene.present()
   return
@@ -534,11 +543,23 @@ const scene=createScene({world,open:openApp,motion,selector,
  leave(){
   visited=true
   world.querySelectorAll('video').forEach(v=>v.pause())
-  window.dispatchEvent(new Event('mixtape-home'))
+  if(!location.hash)return
+  if(history.state?.previous==='')history.back()
+  else history.pushState({windows:[]},'',base+location.search)
  }
 })
 const clearGesture=installGestures(world,scene.zoom,motion,canZoomOut,stepBack)
 clock();setInterval(clock,15000)
+// Preserve links shared during the cassette and handheld editions.
+const incoming=new URL(location.href)
+const tape=incoming.searchParams.get('tape')
+if(incoming.searchParams.has('home')||['x-agent','tavi','xpense'].includes(tape)){
+ if(!incoming.hash&&tape&&['x-agent','tavi','xpense'].includes(tape))incoming.hash='media/'+tape
+ if(!incoming.hash&&incoming.searchParams.get('home')==='classic')incoming.hash='desktop'
+ incoming.searchParams.delete('tape')
+ incoming.searchParams.delete('home')
+ history.replaceState(history.state,'',incoming)
+}
 if(history.state?.windows)restore(true)
 else{
  route(true)

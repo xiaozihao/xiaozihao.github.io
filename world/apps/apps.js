@@ -13,7 +13,7 @@ const icons = {
 }
 const icon = key => `<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[key]}"/></svg>`
 const link = (href, text, style = 'za-link', symbol = 'out') =>
-  `<a href="${href}" target="_blank" rel="noopener" class="${style}">${text}${icon(symbol)}</a>`
+  `<a href="${href}"${href.startsWith("/")?"":' target="_blank" rel="noopener"'} class="${style}">${text}${icon(symbol)}</a>`
 const open = (id, text, style = 'za-btn') =>
   `<button type="button" class="${style}" data-za-open="${id}">${text}${icon('go')}</button>`
 const i18n = lang => (en, zh, ja) => ({ en, zh, ja }[lang] || en)
@@ -45,11 +45,17 @@ function products({ t, base }) {
   const items = [
     ['X-Agent','x-agent','studio', t('I built the preview and publishing flow. Customers can reopen a saved app even after its sandbox is gone.', '我做了应用预览和发布界面，还设计了源码恢复方案。临时环境回收后，客户也能接着改。','プレビューと公開の画面を実装し、実行環境がなくなっても保存したアプリを編集できるように復元の仕組みを設計しました。')],
     ['Tavi','tavi','tavi',t('My team connected Telegram to a wallet. Ask for a quote in chat, then decide whether to approve the trade in the Mini App.', '我带队把 Telegram 和钱包接通。用户先在聊天里询价，再到 Mini App 确认交易。','Telegramとウォレットの連携を担当しました。チャットで見積もりを確認し、取引はミニアプリで承認します。')],
+    ['Xpense','xpense',null,t('I implemented HTTP 402 handling in the payment SDK. A paid request can be retried only once, with proof of payment.','我在支付 SDK 里实现了 HTTP 402 处理。Agent 拿到支付凭证后，最多重试一次。','決済SDKのHTTP 402処理を実装。支払いの証明を受け取った場合に限り、一度だけ再送します。')],
     ['XerpaAI','xerpaai','models', t('I designed a workflow for editors to compare drafts from different models and use readership data to choose the next topic.', '我设计了编辑选稿和复盘的流程。用同一份需求对比多个模型的稿件，再根据阅读数据选下一个话题。','複数のモデルが書いた原稿を編集者が並べて読み、公開後の閲覧データを次の企画に生かす流れを設計しました。')],
     ['UXLINK',null,'discover',t('I led the work to trace community invitations and reward the people who brought in new members.', '我带队把好友关系做成社交图谱，社区可以查到谁邀请了新成员，按贡献发奖励。','招待の経路をたどり、新しいメンバーを紹介した人に報酬を渡す機能の開発を率いました。')]
   ]
   return items.map(([name,slug,image,body]) => `<article class="za-project">
     ${slug==='x-agent' ? `<div class="za-demo"><video muted playsinline preload="none" poster="/portfolio/studio.webp" src="/portfolio/demo.mp4" aria-label="X-Agent · ${t('Silent demo','无声演示','音声なしのデモ')}"></video><button class="za-launch"><span>▶</span> ${t('Play demo','播放演示','デモを再生')}</button></div><small>${t('Silent demo · Historical market data','无声演示 · 历史行情','音声なしのデモ · 過去の相場データ')}</small>` :
+      slug==='xpense' ? `<dl class="payment-rule">
+       <div><dt>HTTP 402</dt><dd>${t('Payment required','服务要求付款','支払いが必要')}</dd></div>
+       <div><dt>${t('No proof','没有支付凭证','支払い証明なし')}</dt><dd>${t('Stop','停止请求','再送しない')}</dd></div>
+       <div><dt>${t('Proof received','已收到凭证','支払い証明あり')}</dt><dd>${t('Retry once at most','最多重试一次','再送は最大1回')}</dd></div>
+      </dl>` :
       `<a href="/portfolio/${image}.webp" target="_blank" rel="noopener" class="za-shot"><img loading="lazy" alt="${name} · ${t('Open full image','查看原图','画像を拡大')}" src="/portfolio/${image}.webp"></a>`}
     <h2>${name}</h2><p>${body}</p><div class="za-actions">
     ${slug ? link(base+'work/'+slug+'/',t('Read the case study','看完整案例','開発事例を読む')) : link('https://docs.uxlink.io/layer/whitepaper/white-paper',t('White paper','白皮书','ホワイトペーパー'))}

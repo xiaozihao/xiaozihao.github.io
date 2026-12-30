@@ -175,14 +175,11 @@ for node in xml:
     japanese = ("https://qiita.com/", "https://zenn.dev/")
     medium = "https://xagentai.medium.com/"
     if not section:
-        # The interactive entry point is the handheld. The older assembly
-        # is reserved for the static, script-free version.
-        active = html.split('<div id="tape">',1)[1].split('<template',1)[0]
-        assert 'class="assembly"' in html and '/world/tape/player.js' in html, url
-        assert 'id="player"' in active and 'class="cinema-link"' in active, url
-        assert re.findall(r'href="([^"]+)" data-track="\d+"', active) == [
-            base + f"work/{slug}/" for slug in ("x-agent","tavi","xpense")
-        ], url
+        active = html.split('<body class="portfolio">',1)[1].split('<noscript>',1)[0]
+        assert 'class="assembly"' in html and '/world/classic/classic.js' in html, url
+        assert 'class="welcome"' in active and 'id="world"' in active, url
+        assert '/world/game/' not in html and '/world/tape/player.js' not in html
+        assert all(f'href="{base}work/{slug}/"' in active for slug in ('x-agent','tavi','xpense')), url
         assert all(term in active for term in ('Zihao Xiao', '肖子浩', 'Haozi', 'Web3', 'id="zihao-xiao"', XPENSE_COMMIT)), url
         assert 'AI-first' in active or 'AIファースト' in active
         assert re.search(r'(about |約|约 ?)10(?!\d)', active), url
