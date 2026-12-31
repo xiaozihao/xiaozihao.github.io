@@ -188,9 +188,10 @@
     "https://qiita.com/lessthanno/items/58e7d919e91a4449cb1c",
     "https://zenn.dev/lessthanno/articles/031638f0ba8313",
     "https://qiita.com/lessthanno/items/23e9e72ace2afd47e19f",
-    "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1"
+    "https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1",
+    "https://xiaozihao.github.io/ja/work/xpense/#retry-lab"
   ],
-  "dateModified": "2026-12-31T17:21:26+08:00"
+  "dateModified": "2026-12-31T17:37:53+08:00"
 }</script><link href="/assets/avatar.jpg" rel="icon" type="image/jpeg"/><meta content="肖子浩 · AIエージェント開発テックリード · ポートフォリオ" property="og:image:alt"/><meta content="https://xiaozihao.github.io/ja/share.jpg?v=sky1" name="twitter:image"/><meta content="肖子浩 · AIエージェント開発テックリード · ポートフォリオ" name="twitter:image:alt"/><link as="font" crossorigin="" href="/portfolio/inter-tight.woff2" rel="preload" type="font/woff2"/><link href="/portfolio/reading.css?v=folio5" rel="stylesheet"/>
 <link rel="stylesheet" href="/world/pages/paper.css?v=apple4"/>
 <link rel="stylesheet" href="/world/sky/reading.css?v=1"/>
@@ -242,7 +243,7 @@
 <a class="post" href="https://qiita.com/lessthanno/items/ff3b2ed1fe938a7a1ce1" hreflang="ja" rel="noopener" target="_blank">
 <div class="meta"><time datetime="2026-12-22">2026.12.22</time><span>決済</span></div>
 <div class="copy"><h2>AIエージェントがHTTP 402を受け取ったら、何回まで再送する？</h2><p>Xpenseの決済処理を、ウォレットを使わずにNode.jsで再現します。5通りのリクエストを送り、署名を求める前に止まる条件を確かめました。</p><div class="original">Qiita · 肖子浩（Zihao Xiao）</div></div><span aria-hidden="true"></span>
-</a><details class="reading"><summary>検証結果</summary><h3>1回の呼び出しで再送は最大1回</h3><p>POSTの再送には、明示的な許可と初回リクエストの冪等性キーが必要です。片方でも欠けると初回の送信後、402を受け取った時点で処理が止まります。注文の重複を防ぐにはサーバー側の対応も必要です。</p></details>
+</a><details class="reading"><summary>検証結果</summary><h3>1回の呼び出しで再送は最大1回</h3><p>POSTの再送には、明示的な許可と初回リクエストの冪等性キーが必要です。片方でも欠けると初回の送信後、402を受け取った時点で処理が止まります。注文の重複を防ぐにはサーバー側の対応も必要です。 <a href="/ja/work/xpense/#retry-lab">応答が途切れた場合の注文数をデモで比較する</a></p></details>
 </article>
 
 

@@ -1,0 +1,19 @@
+#retry-lab {scroll-margin-top:20px}
+#retry-lab [hidden] {display:none}
+#retry-lab fieldset {display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:1.4rem 0 .8rem;min-width:0}
+#retry-lab legend {font-size:1rem;font-weight:600;padding:0 0 10px}
+#retry-lab label {display:flex;align-items:center;gap:7px;padding:7px 12px;min-height:44px;cursor:pointer;
+  border:1px solid #bbb;border-radius:7px;font:500 16px/1.4 var(--type,sans-serif)}
+#retry-lab input {width:16px;height:16px;margin:0;accent-color:#191919}
+#retry-lab label:has(:checked) {background:#e7e0ff;border-color:#33245f}
+#retry-lab label:focus-within {outline:2px solid currentColor;outline-offset:2px}
+#retry-lab output {display:block;margin:1rem 0 1.5rem;padding:clamp(14px,2vw,24px);background:#f6f5f9;border-radius:9px}
+#retry-lab output>span {display:flex;gap:8px;justify-content:space-between;align-items:baseline;font-size:1rem;line-height:1.4}
+#retry-lab output b {font:500 15px/1.7 ui-monospace,monospace;white-space:nowrap}
+#retry-lab output strong {display:block;border-top:1px solid #ccc;margin:.7rem 0;padding-top:.7rem;font-size:1.35rem}
+#retry-lab [data-conclusion] {display:block;line-height:1.55}
+#retry-lab [data-fallback] {padding:12px 0 12px 20px;line-height:1.6;list-style:disc}
+@media print {
+  #retry-lab fieldset,#retry-lab output {display:none}
+  #retry-lab [data-fallback][hidden] {display:block}
+}

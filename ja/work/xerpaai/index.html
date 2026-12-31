@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <style>@media screen and (min-width:901px) and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XerpaAI · AI 原稿の比較 | 肖子浩 Zihao Xiao · AIエンジニア</title>
+<title>XerpaAI の生成AI開発｜複数モデルの原稿を比較する編集画面｜肖子浩</title>
 <link rel="author" href="https://xiaozihao.github.io/ja/">
-<meta name="description" content="XerpaAI でコンテンツ制作の流れを設計しました。編集者は一つの企画に対する複数のモデルの原稿を比較し、掲載する記事を選び、読者の反応を次の企画に生かせます。">
+<meta name="description" content="AIエンジニアの肖子浩が XerpaAI で複数モデルの接続とストリーミング表示の実装を主導。編集者が生成中の原稿を比較し、読者の反応を次の企画に生かすまでを紹介します。">
 <link rel="canonical" href="https://xiaozihao.github.io/ja/work/xerpaai/">
 <link rel="alternate" hreflang="en" href="https://xiaozihao.github.io/work/xerpaai/">
 <link rel="alternate" hreflang="zh-CN" href="https://xiaozihao.github.io/zh/work/xerpaai/">
 <link rel="alternate" hreflang="ja" href="https://xiaozihao.github.io/ja/work/xerpaai/">
 <link rel="alternate" hreflang="x-default" href="https://xiaozihao.github.io/work/xerpaai/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="XerpaAI · AI 原稿の比較 | 肖子浩 Zihao Xiao · AIエンジニア">
-<meta property="og:description" content="XerpaAI でコンテンツ制作の流れを設計しました。編集者は一つの企画に対する複数のモデルの原稿を比較し、掲載する記事を選び、読者の反応を次の企画に生かせます。">
+<meta property="og:title" content="XerpaAI の生成AI開発｜複数モデルの原稿を比較する編集画面｜肖子浩">
+<meta property="og:description" content="AIエンジニアの肖子浩が XerpaAI で複数モデルの接続とストリーミング表示の実装を主導。編集者が生成中の原稿を比較し、読者の反応を次の企画に生かすまでを紹介します。">
 <meta property="og:url" content="https://xiaozihao.github.io/ja/work/xerpaai/">
 <meta property="og:image" content="https://xiaozihao.github.io/portfolio/models.webp">
 <meta property="og:image:alt" content="XerpaAI · 複数のモデルが生成した原稿の比較">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="XerpaAI · AI 原稿の比較 | 肖子浩 Zihao Xiao · AIエンジニア">
-<meta name="twitter:description" content="XerpaAI でコンテンツ制作の流れを設計しました。編集者は一つの企画に対する複数のモデルの原稿を比較し、掲載する記事を選び、読者の反応を次の企画に生かせます。">
+<meta name="twitter:title" content="XerpaAI の生成AI開発｜複数モデルの原稿を比較する編集画面｜肖子浩">
+<meta name="twitter:description" content="AIエンジニアの肖子浩が XerpaAI で複数モデルの接続とストリーミング表示の実装を主導。編集者が生成中の原稿を比較し、読者の反応を次の企画に生かすまでを紹介します。">
 <meta name="twitter:image" content="https://xiaozihao.github.io/portfolio/models.webp">
 <link rel="icon" href="/assets/avatar.jpg">
 <link rel="stylesheet" href="/site.css?v=eva1">
@@ -29,9 +29,9 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "@id": "https://xiaozihao.github.io/ja/work/xerpaai/#article",
-  "name": "XerpaAI · AI 原稿の比較 | 肖子浩 Zihao Xiao · AIエンジニア",
+  "name": "XerpaAI の生成AI開発｜複数モデルの原稿を比較する編集画面｜肖子浩",
   "headline": "読者の反応から、次の企画を決める。",
-  "description": "XerpaAI でコンテンツ制作の流れを設計しました。編集者は一つの企画に対する複数のモデルの原稿を比較し、掲載する記事を選び、読者の反応を次の企画に生かせます。",
+  "description": "AIエンジニアの肖子浩が XerpaAI で複数モデルの接続とストリーミング表示の実装を主導。編集者が生成中の原稿を比較し、読者の反応を次の企画に生かすまでを紹介します。",
   "url": "https://xiaozihao.github.io/ja/work/xerpaai/",
   "inLanguage": "ja",
   "author": {
@@ -55,7 +55,7 @@
     "url": "https://xiaozihao.github.io/"
   },
   "datePublished": "2026-12-21T21:19:32+08:00",
-  "dateModified": "2026-12-31T17:21:26+08:00",
+  "dateModified": "2026-12-31T17:40:27+08:00",
   "image": "https://xiaozihao.github.io/portfolio/models.webp",
   "about": {
     "@type": "SoftwareApplication",
@@ -97,9 +97,9 @@
 <figure><a href="/portfolio/models.webp"><img src="/portfolio/models.webp" width="1994" height="1280" alt="XerpaAI · 複数のモデルが生成した原稿の比較"></a>
 <figcaption>XerpaAI · 複数のモデルが生成した原稿の比較</figcaption></figure>
 </div>
-<section><h2>設計の判断</h2><p>Skills の階層を設計し、モデルの接続、ツール呼び出し、ストリーミング応答の実装を率いました。編集者は画面を切り替えずに生成途中から原稿を見比べ、読者に合う切り口を自分で選べます。</p></section>
-<section><h2>検証の例</h2><p>同じ製品を扱う記事が二本あるとします。一本は狙ったキーワードで上位に入り、もう一本には「何から始めればいい？」という質問が集まっています。チームで構築した分析システムでキーワードや記事の順位を追い、読者の質問と照らし合わせて、次は入門ガイドを試すよう提案します。</p></section>
-<section><h2>公開資料</h2><div><p>公式サイトでは製品情報を、画像では比較画面を確認できます。企画の例は判断の過程を示すもので、アクセス数の実績ではありません。</p>
+<section><h2>生成途中の原稿を比較する</h2><p>Skills の階層を設計し、モデルの接続、ツール呼び出し、ストリーミング応答の実装を率いました。編集者は画面を切り替えずに生成途中から原稿を見比べ、読者に合う切り口を自分で選べます。</p></section>
+<section><h2>次の企画をどう決めるか</h2><p>同じ製品を扱う記事が二本あるとします。一本は狙ったキーワードで上位に入り、もう一本には「何から始めればいい？」という質問が集まっています。チームで構築した分析システムでキーワードや記事の順位を追い、読者の質問と照らし合わせて、次は入門ガイドを試すよう提案します。</p></section>
+<section><h2>チーム紹介と製品情報</h2><div><p>XerpaAI のチーム紹介と、私が開発を率いた原稿比較画面を掲載しています。企画の例は判断の過程を示すもので、アクセス数の実績ではありません。</p>
 <div class="study-links"><a href="https://www.linkedin.com/posts/xerpaai_ai-growth-agent-activity-7398653643513622528-R-Pj">XerpaAIのチーム紹介</a> <a href="https://www.xerpaai.com/">XerpaAI 公式サイト</a></div></div></section>
 </article>
 <div class="study-end">

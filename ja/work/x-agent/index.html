@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <style>@media screen and (min-width:901px) and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>X-Agent のアプリ公開と E2B のソース復元｜肖子浩 Zihao Xiao</title>
+<title>X-Agent の AIエージェント開発｜アプリ公開と編集の再開｜肖子浩</title>
 <link rel="author" href="https://xiaozihao.github.io/ja/">
-<meta name="description" content="肖子浩が X-Agent でプレビュー・公開画面を実装し、E2B のソース復元を設計。利用者は実行環境が終了しても、保存したアプリを自分で修正して再公開できます。">
+<meta name="description" content="肖子浩が X-Agent でプレビュー・公開画面を実装し、保存したコードから編集を再開する仕組みを設計。MCP ハッカソンでは31アカウントからのプルリクエスト36件をマージしました。">
 <link rel="canonical" href="https://xiaozihao.github.io/ja/work/x-agent/">
 <link rel="alternate" hreflang="en" href="https://xiaozihao.github.io/work/x-agent/">
 <link rel="alternate" hreflang="zh-CN" href="https://xiaozihao.github.io/zh/work/x-agent/">
 <link rel="alternate" hreflang="ja" href="https://xiaozihao.github.io/ja/work/x-agent/">
 <link rel="alternate" hreflang="x-default" href="https://xiaozihao.github.io/work/x-agent/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="X-Agent のアプリ公開と E2B のソース復元｜肖子浩 Zihao Xiao">
-<meta property="og:description" content="肖子浩が X-Agent でプレビュー・公開画面を実装し、E2B のソース復元を設計。利用者は実行環境が終了しても、保存したアプリを自分で修正して再公開できます。">
+<meta property="og:title" content="X-Agent の AIエージェント開発｜アプリ公開と編集の再開｜肖子浩">
+<meta property="og:description" content="肖子浩が X-Agent でプレビュー・公開画面を実装し、保存したコードから編集を再開する仕組みを設計。MCP ハッカソンでは31アカウントからのプルリクエスト36件をマージしました。">
 <meta property="og:url" content="https://xiaozihao.github.io/ja/work/x-agent/">
 <meta property="og:image" content="https://xiaozihao.github.io/portfolio/studio.webp">
 <meta property="og:image:alt" content="X-Agent · 生成したアプリのプレビュー">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="X-Agent のアプリ公開と E2B のソース復元｜肖子浩 Zihao Xiao">
-<meta name="twitter:description" content="肖子浩が X-Agent でプレビュー・公開画面を実装し、E2B のソース復元を設計。利用者は実行環境が終了しても、保存したアプリを自分で修正して再公開できます。">
+<meta name="twitter:title" content="X-Agent の AIエージェント開発｜アプリ公開と編集の再開｜肖子浩">
+<meta name="twitter:description" content="肖子浩が X-Agent でプレビュー・公開画面を実装し、保存したコードから編集を再開する仕組みを設計。MCP ハッカソンでは31アカウントからのプルリクエスト36件をマージしました。">
 <meta name="twitter:image" content="https://xiaozihao.github.io/portfolio/studio.webp">
 <link rel="icon" href="/assets/avatar.jpg">
 <link rel="stylesheet" href="/site.css?v=eva1">
@@ -29,9 +29,9 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "@id": "https://xiaozihao.github.io/ja/work/x-agent/#article",
-  "name": "X-Agent のアプリ公開と E2B のソース復元｜肖子浩 Zihao Xiao",
+  "name": "X-Agent の AIエージェント開発｜アプリ公開と編集の再開｜肖子浩",
   "headline": "実行環境が消えても、アプリの続きを作れる。",
-  "description": "肖子浩が X-Agent でプレビュー・公開画面を実装し、E2B のソース復元を設計。利用者は実行環境が終了しても、保存したアプリを自分で修正して再公開できます。",
+  "description": "肖子浩が X-Agent でプレビュー・公開画面を実装し、保存したコードから編集を再開する仕組みを設計。MCP ハッカソンでは31アカウントからのプルリクエスト36件をマージしました。",
   "url": "https://xiaozihao.github.io/ja/work/x-agent/",
   "inLanguage": "ja",
   "author": {
@@ -55,7 +55,7 @@
     "url": "https://xiaozihao.github.io/"
   },
   "datePublished": "2026-12-21T21:19:32+08:00",
-  "dateModified": "2026-12-31T17:21:26+08:00",
+  "dateModified": "2026-12-31T17:40:27+08:00",
   "image": "https://xiaozihao.github.io/portfolio/studio.webp",
   "about": {
     "@type": "SoftwareApplication",
@@ -122,13 +122,13 @@
 <figure><a href="/portfolio/studio.webp"><img src="/portfolio/studio.webp" width="992" height="430" alt="X-Agent · 生成したアプリのプレビュー"></a>
 <figcaption>X-Agent · 生成したアプリのプレビュー</figcaption></figure>
 </div>
-<section><h2>設計の判断</h2><p>プレビューには一時的な E2B サンドボックスを使います。環境を動かし続ける前提では、環境が破棄されると最初から作り直すことになります。そこで、保存済みのソースコードから新しい環境でアプリを起動し、エージェントが編集を続けられる仕組みを設計しました。未保存の変更やメモリ上の状態は復元の対象外です。</p></section>
-<section><h2>検証の例</h2><p>月曜に相場のダッシュボードを保存し、火曜に「推移のグラフを追加して」とだけ頼むケースを考えます。古い環境を破棄したうえで、元の画面が動くか、追加したグラフを一緒に確認できるか、最初の要件を伝え直さずに新版を公開できるかを確かめます。</p></section>
+<section><h2>実行環境が消えたら？</h2><p>プレビューには一時的な E2B サンドボックスを使います。環境を動かし続ける前提では、環境が破棄されると最初から作り直すことになります。そこで、保存済みのソースコードから新しい環境でアプリを起動し、エージェントが編集を続けられる仕組みを設計しました。未保存の変更やメモリ上の状態は復元の対象外です。</p></section>
+<section><h2>翌日も編集できるか</h2><p>月曜に相場のダッシュボードを保存し、火曜に「推移のグラフを追加して」とだけ頼むケースを考えます。古い環境を破棄したうえで、元の画面が動くか、追加したグラフを一緒に確認できるか、最初の要件を伝え直さずに新版を公開できるかを確かめます。</p></section>
 <section><h2>公開資料</h2><div><p>イベントの登壇者欄には Haozi 名義で X-Agent Tech Lead と記載されています。公開コミットでは作品提出用のスキルを実装しました。ソースコードの復元設計は私自身の開発経験に基づく説明です。</p>
 <div class="study-links"><a href="https://zenn.dev/lessthanno/articles/3077a9ebb487f6" hreflang="ja">Zenn · React の再試行</a> <a href="https://qiita.com/lessthanno/items/58e7d919e91a4449cb1c" hreflang="ja" aria-label="Qiita · React の再試行">Qiita</a> <a href="https://xagt.ai/">X-Agent 公式サイト</a>
 <a href="https://github.com/xagentAI/xagt-plugin/commit/7fefdea23135dc652d0b3073c7417159705d92d4">作品提出スキルの変更履歴</a>
 <a href="https://luma.com/88etf2ms">登壇情報 · Luma</a></div></div></section>
-<section id="collaboration"><h2>開発者との協業</h2><div><p>2026年9月29日から10月7日までに、X-AgentのMCPハッカソンで、他の31アカウントから寄せられた計36件のプルリクエストをマージしました。以下の2件で投稿者と私のアカウント（lessthanno）を確認できます。</p><div class="study-links"><a href="https://github.com/xagentAI/xagt-plugin/pull/83">PR #83</a> <a href="https://github.com/xagentAI/xagt-plugin/pull/87">PR #87</a></div></div></section>
+<section id="collaboration"><h2>MCP ハッカソンでの協業</h2><div><p>2026年9月29日から10月7日までに、X-AgentのMCPハッカソンで、他の31アカウントから寄せられた計36件のプルリクエストをマージしました。以下の2件で投稿者と私のアカウント（lessthanno）を確認できます。</p><div class="study-links"><a href="https://github.com/xagentAI/xagt-plugin/pull/83">PR #83</a> <a href="https://github.com/xagentAI/xagt-plugin/pull/87">PR #87</a></div></div></section>
 </article>
 <div class="study-end">
 <a href="/ja/services/fde/">FDE のご相談</a>

@@ -172,6 +172,11 @@ for node in xml:
     assert qiita.split("/items/")[0] in person["sameAs"]
     assert "https://zenn.dev/lessthanno" in person["sameAs"]
     links = {a.get("href", "") for a in page.links}
+    if section in ("", "cv/") or path in ("ja/blog/", "ja/services/fde/"):
+        assert base + "work/xpense/#retry-lab" in links, url
+    if path == "ja/":
+        assert "/ja/work/x-agent/#collaboration" in links and "/ja/work/morning-tab/#tests" in links
+        assert all(term in html.split("<body")[1] for term in ("業務委託", "リモート"))
     sources = set(d.get("citation", []) + d.get("relatedLink", []))
     japanese = ("https://qiita.com/", "https://zenn.dev/")
     medium = "https://xagentai.medium.com/"
@@ -304,6 +309,11 @@ for node in xml:
         if section == "work/xpense/":
             assert d["about"]["contributor"]["@id"] == PERSON and "author" not in d["about"], url
             assert XPENSE_COMMIT in d["citation"], url
+            assert 'id="retry-lab"' in html and html.count('data-case="') == 3
+            assert any("/test/settlement/pay-fetch.test.ts#" in c for c in d["citation"])
+            for ext in ("mjs", "css"):
+                asset = "work/xpense/retry-lab." + ext
+                assert Path(asset).is_file() and f'"/{asset}"' in html
             label = ROLE_LABELS[d["inLanguage"]][-1]
             assert any(a.get("href") == base + "cv/#roles" and label in a["text"]
                        for a in page.links), url

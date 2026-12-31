@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <style>@media screen and (min-width:901px) and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xpense · x402 crypto payments for AI agents | Zihao Xiao</title>
+<title>Xpense · x402 payments and duplicate orders | Zihao Xiao</title>
 <link rel="author" href="https://xiaozihao.github.io/">
-<meta name="description" content="I implemented the HTTP 402 flow in Xpense, our Web3 payments SDK for AI agents. The app authorizes payment. The SDK retries at most once and only with a payment credential.">
+<meta name="description" content="I implemented the HTTP 402 retry flow in Xpense, a Web3 payments SDK for AI agents. Compare three lost-response scenarios in the browser and check the original tests.">
 <link rel="canonical" href="https://xiaozihao.github.io/work/xpense/">
 <link rel="alternate" hreflang="en" href="https://xiaozihao.github.io/work/xpense/">
 <link rel="alternate" hreflang="zh-CN" href="https://xiaozihao.github.io/zh/work/xpense/">
 <link rel="alternate" hreflang="ja" href="https://xiaozihao.github.io/ja/work/xpense/">
 <link rel="alternate" hreflang="x-default" href="https://xiaozihao.github.io/work/xpense/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Xpense · x402 crypto payments for AI agents | Zihao Xiao">
-<meta property="og:description" content="I implemented the HTTP 402 flow in Xpense, our Web3 payments SDK for AI agents. The app authorizes payment. The SDK retries at most once and only with a payment credential.">
+<meta property="og:title" content="Xpense · x402 payments and duplicate orders | Zihao Xiao">
+<meta property="og:description" content="I implemented the HTTP 402 retry flow in Xpense, a Web3 payments SDK for AI agents. Compare three lost-response scenarios in the browser and check the original tests.">
 <meta property="og:url" content="https://xiaozihao.github.io/work/xpense/">
 <meta property="og:image" content="https://xiaozihao.github.io/work/xpense/cover.jpg?v=sky1">
 <meta property="og:image:alt" content="Zihao Xiao · Xpense payment retries">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Xpense · x402 crypto payments for AI agents | Zihao Xiao">
-<meta name="twitter:description" content="I implemented the HTTP 402 flow in Xpense, our Web3 payments SDK for AI agents. The app authorizes payment. The SDK retries at most once and only with a payment credential.">
+<meta name="twitter:title" content="Xpense · x402 payments and duplicate orders | Zihao Xiao">
+<meta name="twitter:description" content="I implemented the HTTP 402 retry flow in Xpense, a Web3 payments SDK for AI agents. Compare three lost-response scenarios in the browser and check the original tests.">
 <meta name="twitter:image" content="https://xiaozihao.github.io/work/xpense/cover.jpg?v=sky1">
 <link rel="icon" href="/assets/avatar.jpg">
 <link rel="stylesheet" href="/site.css?v=eva1">
@@ -29,9 +29,9 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "@id": "https://xiaozihao.github.io/work/xpense/#article",
-  "name": "Xpense · x402 crypto payments for AI agents | Zihao Xiao",
+  "name": "Xpense · x402 payments and duplicate orders | Zihao Xiao",
   "headline": "A tool asks for payment. What happens next?",
-  "description": "I implemented the HTTP 402 flow in Xpense, our Web3 payments SDK for AI agents. The app authorizes payment. The SDK retries at most once and only with a payment credential.",
+  "description": "I implemented the HTTP 402 retry flow in Xpense, a Web3 payments SDK for AI agents. Compare three lost-response scenarios in the browser and check the original tests.",
   "url": "https://xiaozihao.github.io/work/xpense/",
   "inLanguage": "en",
   "author": {
@@ -55,7 +55,7 @@
     "url": "https://xiaozihao.github.io/"
   },
   "datePublished": "2026-12-22T11:14:58+08:00",
-  "dateModified": "2026-12-31T17:21:26+08:00",
+  "dateModified": "2026-12-31T17:37:53+08:00",
   "image": "https://xiaozihao.github.io/work/xpense/cover.jpg",
   "about": {
     "@type": "SoftwareSourceCode",
@@ -74,7 +74,8 @@
     "https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12",
     "https://xagentai.medium.com/openrouter-is-not-enough-how-xpense-adds-a-settlement-runtime-to-ai-products-5b0487eabc1b",
     "https://qiita.com/lessthanno/items/9455bd573e0f3582cf44",
-    "https://zenn.dev/lessthanno/articles/176119b9f67840"
+    "https://zenn.dev/lessthanno/articles/176119b9f67840",
+    "https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/test/settlement/pay-fetch.test.ts#L65-L119"
   ],
   "mentions": [
     {
@@ -103,6 +104,9 @@
       },
       "name": "0.1 USDC は何単位？ Web3ウォレットに渡す前に確かめたい bigint の桁数"
     }
+  ],
+  "relatedLink": [
+    "https://github.com/xiaozihao/xiaozihao.github.io/blob/main/work/xpense/retry-lab.mjs"
   ]
 }</script>
 
@@ -110,6 +114,8 @@
 <link rel="stylesheet" href="/world/sky/reading.css?v=1"/>
 <script defer src="/world/pages/paper.js?v=sky1"></script>
 
+<link rel="stylesheet" href="/work/xpense/retry-lab.css">
+<script type="module" src="/work/xpense/retry-lab.mjs"></script>
 </head>
 <body>
 <header class="paper-bar">
@@ -134,6 +140,18 @@
 </div>
 <section><h2>A limit on retries</h2><p>Suppose an agent requests a paid data feed. When the server returns HTTP 402, the app checks the terms through a callback. Without a credential, the caller gets the original 402. With one, the SDK can retry once. If the server asks for payment again, the SDK returns that response and stops.</p></section>
 <section><h2>What if the request creates an order?</h2><p>GET and HEAD are eligible by default. To replay a POST, the caller must opt in and supply an Idempotency-Key so the server can recognize the same operation. The server still needs to honor that key. A timeout alone cannot tell us whether a payment settled.</p></section>
+<section id="retry-lab" aria-labelledby="retry-title"><h2 id="retry-title">The order saved. The reply never arrived.</h2>
+<div><p>The server saved an order, but the response was lost. The customer submits it again. Keep the customer, item and quantity fixed and compare what the server records.</p>
+<fieldset hidden><legend>Second submission</legend><label><input type="radio" name="scenario" value="reuse" checked>Same key</label><label><input type="radio" name="scenario" value="rotate">New key</label><label><input type="radio" name="scenario" value="ignore">Server ignores keys</label></fieldset>
+<output hidden aria-live="polite" aria-atomic="true">
+<span>First write<b>K1 · <span data-first></span></b></span>
+<span>Second result<b><span data-key></span> · <span data-second></span></b></span>
+<strong>Orders saved <span data-count></span></strong><span data-conclusion></span>
+</output>
+<ul data-fallback><li data-case="reuse">The server finds the previous result using the same key. Only 1 order is stored.</li><li data-case="rotate">A fresh key makes this a new order, even with identical contents. The server stores 2 orders.</li><li data-case="ignore">Without a server check, even the same key produces 2 orders.</li></ul>
+<p>This browser simulation counts orders, not charges. It makes no API or wallet calls. The retry limit in Xpense applies to one SDK invocation. A second submission is a separate action.</p>
+<div class="study-links"><a href="https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/test/settlement/pay-fetch.test.ts#L65-L119">Xpense test cases</a><a href="https://github.com/xiaozihao/xiaozihao.github.io/blob/main/work/xpense/retry-lab.mjs">Demo source</a></div>
+</div></section>
 <section><h2>Code and coverage</h2><div><p>My GitHub commit includes the implementation and design notes. OneKey covers the wider Xpense project and its integration with OKX Wallet.</p>
 <div class="study-links"> <a href="https://github.com/xagentAI/xpense/commit/96f7a27cfaeaa1cd6ffaf3b51d4cc469c7e03206">Budget units · 96f7a27</a> <a href="https://xagentai.medium.com/when-agents-start-transacting-x-agents-technical-view-of-402-mpp-and-agent-payment-architecture-e5c88265cb12" hreflang="en">Medium · Agent payments</a> <a href="https://github.com/xagentAI/xpense/commit/c382908a06f78ad359ea2035a0d5f9f107479ed1">lessthanno · c382908</a> <a href="https://github.com/xagentAI/xpense/blob/c382908a06f78ad359ea2035a0d5f9f107479ed1/docs/adr/0001-safe-http-402-paid-call-loop.md">ADR 0001</a> <a href="https://onekey.so/blog/ecosystem/x-agent-open-sources-xpense-with-okx-integration-a-new-payment-control-plane-for-autonomous-ai-economies-20260728180602/">OneKey</a></div><div class="study-links wallet-reading"><span>USDC precision · Japanese</span> <a href="https://qiita.com/lessthanno/items/9455bd573e0f3582cf44" hreflang="ja">Qiita · <time datetime="2026-12-22T13:29:49+09:00">2026.12.22</time></a> <a href="https://zenn.dev/lessthanno/articles/176119b9f67840" hreflang="ja">Zenn · <time datetime="2026-12-23T14:06:08+09:00">2026.12.23</time></a></div></div></section>
 </article>

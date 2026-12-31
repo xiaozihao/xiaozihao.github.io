@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <style>@media screen and (min-width:901px) and (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tavi の Telegram ウォレット連携と取引承認｜肖子浩 Zihao Xiao</title>
+<title>Tavi の Web3 ウォレット開発｜Telegram での見積もりと取引承認｜肖子浩</title>
 <link rel="author" href="https://xiaozihao.github.io/ja/">
-<meta name="description" content="肖子浩が Tavi の Telegram Mini App とウォレットの連携を主導。利用者はチャットで残高と交換レートを確認でき、取引する場合にだけ別画面で承認します。">
+<meta name="description" content="AI アシスタント Tavi で肖子浩が Telegram Mini App とウォレットの連携を主導。見積もりと取引承認を分ける設計と、端末を替えたときのウォレット作成に関する技術記事を紹介します。">
 <link rel="canonical" href="https://xiaozihao.github.io/ja/work/tavi/">
 <link rel="alternate" hreflang="en" href="https://xiaozihao.github.io/work/tavi/">
 <link rel="alternate" hreflang="zh-CN" href="https://xiaozihao.github.io/zh/work/tavi/">
 <link rel="alternate" hreflang="ja" href="https://xiaozihao.github.io/ja/work/tavi/">
 <link rel="alternate" hreflang="x-default" href="https://xiaozihao.github.io/work/tavi/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Tavi の Telegram ウォレット連携と取引承認｜肖子浩 Zihao Xiao">
-<meta property="og:description" content="肖子浩が Tavi の Telegram Mini App とウォレットの連携を主導。利用者はチャットで残高と交換レートを確認でき、取引する場合にだけ別画面で承認します。">
+<meta property="og:title" content="Tavi の Web3 ウォレット開発｜Telegram での見積もりと取引承認｜肖子浩">
+<meta property="og:description" content="AI アシスタント Tavi で肖子浩が Telegram Mini App とウォレットの連携を主導。見積もりと取引承認を分ける設計と、端末を替えたときのウォレット作成に関する技術記事を紹介します。">
 <meta property="og:url" content="https://xiaozihao.github.io/ja/work/tavi/">
 <meta property="og:image" content="https://xiaozihao.github.io/portfolio/tavi.webp">
 <meta property="og:image:alt" content="Tavi · iMessage の見積もり例・承認待ち">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tavi の Telegram ウォレット連携と取引承認｜肖子浩 Zihao Xiao">
-<meta name="twitter:description" content="肖子浩が Tavi の Telegram Mini App とウォレットの連携を主導。利用者はチャットで残高と交換レートを確認でき、取引する場合にだけ別画面で承認します。">
+<meta name="twitter:title" content="Tavi の Web3 ウォレット開発｜Telegram での見積もりと取引承認｜肖子浩">
+<meta name="twitter:description" content="AI アシスタント Tavi で肖子浩が Telegram Mini App とウォレットの連携を主導。見積もりと取引承認を分ける設計と、端末を替えたときのウォレット作成に関する技術記事を紹介します。">
 <meta name="twitter:image" content="https://xiaozihao.github.io/portfolio/tavi.webp">
 <link rel="icon" href="/assets/avatar.jpg">
 <link rel="stylesheet" href="/site.css?v=eva1">
@@ -29,9 +29,9 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "@id": "https://xiaozihao.github.io/ja/work/tavi/#article",
-  "name": "Tavi の Telegram ウォレット連携と取引承認｜肖子浩 Zihao Xiao",
+  "name": "Tavi の Web3 ウォレット開発｜Telegram での見積もりと取引承認｜肖子浩",
   "headline": "見積もりは会話で、取引は本人の確認で。",
-  "description": "肖子浩が Tavi の Telegram Mini App とウォレットの連携を主導。利用者はチャットで残高と交換レートを確認でき、取引する場合にだけ別画面で承認します。",
+  "description": "AI アシスタント Tavi で肖子浩が Telegram Mini App とウォレットの連携を主導。見積もりと取引承認を分ける設計と、端末を替えたときのウォレット作成に関する技術記事を紹介します。",
   "url": "https://xiaozihao.github.io/ja/work/tavi/",
   "inLanguage": "ja",
   "author": {
@@ -55,7 +55,7 @@
     "url": "https://xiaozihao.github.io/"
   },
   "datePublished": "2026-12-21T21:19:32+08:00",
-  "dateModified": "2026-12-31T17:21:26+08:00",
+  "dateModified": "2026-12-31T17:40:27+08:00",
   "image": "https://xiaozihao.github.io/portfolio/tavi.webp",
   "about": {
     "@type": "SoftwareApplication",
@@ -118,9 +118,9 @@
 <figure><a href="/portfolio/tavi.webp"><img src="/portfolio/tavi.webp" width="2416" height="1110" alt="Tavi · iMessage の見積もり例・承認待ち"></a>
 <figcaption>Tavi · iMessage の見積もり例・承認待ち</figcaption></figure>
 </div>
-<section><h2>設計の判断</h2><p>「いくらに交換できる？」と聞く人は、条件を比較しているだけかもしれません。Tavi は残高を調べ、見積もりを提示できます。取引には別途確認を求める設計にしました。すぐに取引したい人には一手間かかりますが、比較中の人は安心して質問を続けられます。</p></section>
-<section><h2>検証の例</h2><p>同じ見積もりから始まる二つの会話を想定します。一人は金額を変えて聞き直した後に離脱し、もう一人は取引を希望します。前者では見積もりだけで終わり、後者でも実行前に改めて確認が必要なことを確かめます。</p></section>
-<section><h2>公開資料</h2><div><p>公式ページでは Tavi の概要を確認できます。画像は操作例です。アカウントとウォレットの連携については私が担当した範囲を振り返っています。</p>
+<section><h2>見積もりと承認を分ける理由</h2><p>「いくらに交換できる？」と聞く人は、条件を比較しているだけかもしれません。Tavi は残高を調べ、見積もりを提示できます。取引には別途確認を求める設計にしました。すぐに取引したい人には一手間かかりますが、比較中の人は安心して質問を続けられます。</p></section>
+<section><h2>見積もりだけで終了できるか</h2><p>同じ見積もりから始まる二つの会話を想定します。一人は金額を変えて聞き直した後に離脱し、もう一人は取引を希望します。前者では見積もりだけで終わり、後者でも実行前に改めて確認が必要なことを確かめます。</p></section>
+<section><h2>連携画面と技術記事</h2><div><p>公式ページでは Tavi の概要を確認できます。画像は操作例です。私が担当したウォレット連携については、作成中に端末を替えた場合を例に、同じ利用者のウォレットを重複して作らないための考え方を記事にまとめました。</p>
 <div class="study-links"><a href="https://zenn.dev/lessthanno/articles/031638f0ba8313" hreflang="ja">Zenn · ウォレット作成の再試行</a> <a href="https://qiita.com/lessthanno/items/23e9e72ace2afd47e19f" hreflang="ja" aria-label="Qiita · ウォレット作成の再試行">Qiita</a> <a href="https://testapp.xagt.ai/">Tavi 公式サイト</a></div></div></section>
 </article>
 <div class="study-end">
