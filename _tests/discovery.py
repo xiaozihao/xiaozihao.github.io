@@ -126,6 +126,7 @@ for node in xml:
         assert changed and modified >= date.fromisoformat(changed), (url, modified, changed)
     section = next((p for p in SECTIONS if p and path.endswith(p)), "")
     html = Path(path + "index.html").read_text()
+    assert ('/world/sky/reading.css' if section else '/world/sky/home.css') in html, url
     page = Page(html)
     d = page.graph
     title, = re.findall(r"<title>(.*?)</title>", html, re.S)
@@ -175,9 +176,9 @@ for node in xml:
     japanese = ("https://qiita.com/", "https://zenn.dev/")
     medium = "https://xagentai.medium.com/"
     if not section:
-        active = html.split('<body class="portfolio">',1)[1].split('<noscript>',1)[0]
-        assert 'class="assembly"' in html and '/world/classic/classic.js' in html, url
-        assert 'class="welcome"' in active and 'id="world"' in active, url
+        active = html.split('<body class="portfolio">',1)[1]
+        assert '/world/sky/home.js' in html and '/world/sky/home.css' in html, url
+        assert 'class="sky"' in active and 'id="projects"' in html and 'id="overlay"' in html, url
         assert '/world/game/' not in html and '/world/tape/player.js' not in html
         assert all(f'href="{base}work/{slug}/"' in active for slug in ('x-agent','tavi','xpense')), url
         assert all(term in active for term in ('Zihao Xiao', '肖子浩', 'Haozi', 'Web3', 'id="zihao-xiao"', XPENSE_COMMIT)), url
@@ -222,7 +223,8 @@ for node in xml:
             assert evidence["publication"]["startDate"] == "2026-12-23T14:06:08+09:00"
             assert evidence["author"]["@id"] == PERSON and evidence["inLanguage"] == "ja"
     if base != "/ja/":
-        assert {h for h in links | sources if h.startswith(japanese)} == pair, url
+        author_profiles = {p for p in profile_links if p.startswith(japanese)} if not section else set()
+        assert {h for h in links | sources if h.startswith(japanese)} == pair | author_profiles, url
         if section in ("", "cv/", "blog/", "work/x-agent/", "work/tavi/", "work/xpense/"):
             originals = {href for href in links if href.startswith(medium)}
             assert originals and originals <= sources, url
@@ -327,12 +329,12 @@ for node in xml:
             assert 'id="roles"' in html and XPENSE_COMMIT in sources, url
         else:
             assert all(p in title for p in ("X-Agent", "Tavi")), url
-            intro = html.split('<ul class="contributions">', 1)[1].split('</ul>', 1)[0]
-            assert re.findall(r'<a href="([^"]+)">', intro) == [
+            intro = html.split('<div class="desktop">', 1)[1].split('<div class="frame-foot">', 1)[0]
+            assert re.findall(r'<h3><a href="([^"]+)">', intro) == [
                 base + f"work/{project}/" for project in ("x-agent", "tavi", "xpense")
             ], url
             assert 'class="mobile-work" href="#projects"' in html, url
-            assert html.count('class="screen-purpose"') == 4, url
+            assert intro.count('class="description"') == intro.count('class="illustration"') == 3, url
         anchors = [(a["href"], a["text"].strip()) for a in page.links
                    if "role-case" in a.get("class", "").split()]
         expected_roles = zip(("#xerpaai", "#x-agent", "#tavi", "#xpense"), ROLE_LABELS[d["inLanguage"]])
@@ -347,6 +349,11 @@ for node in xml:
         assert len(refs) == 4 and all(re.search(r"/commit/[0-9a-f]{40}$", r) for r in refs)
         assert refs == {e["hasPart"][0]["url"] for e in d["mentions"] if "hasPart" in e}
         assert "Zihao Xiao (Haozi) · 肖子浩" in html.split("<body")[1]
+        # Sources advertised in the profile must also be ordinary readable links.
+        public_links = {a["href"] for a in page.links if "href" in a and a.get("text", "").strip()}
+        for source in profile_links + d["relatedLink"] + ["https://luma.com/88etf2ms"]:
+            if not source.startswith(HOST):
+                assert source in public_links, (url, source)
 assert len(titles) == len(EXPECTED)
 print("PASS two sitemaps, crawlers, localized metadata, identity, role links and code evidence")
 if options.live:

@@ -1,0 +1,266 @@
+/* Screen layer for the three reading layouts. The original print rules stay in charge. */
+@media screen {
+  :root {
+    --fg:#191919; --accent:var(--fg); --dim:#5b5b5b; --rule:#d5d5d5; --rose:#eb94ad;
+    --type:"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans",sans-serif;
+    --display:Tight,var(--type); --tracking:-.032em;
+    --measure:1040px; --edge:clamp(44px,7.5vw,110px); --bar:40px;
+    --body-size:clamp(17px,1.35vw,19px);
+    background:white; color:var(--fg); scroll-padding-top:calc(var(--bar) + 20px);
+  }
+  :root:is(:lang(zh),:lang(ja)) {--tracking:-.04em}
+  ::selection {background:#f7cada;color:var(--fg)}
+  body {
+    width:100%;margin:0;min-height:100vh;border-radius:0;box-shadow:none;
+    background:linear-gradient(transparent 80px,white 460px) top/100% 460px no-repeat,
+      white url("/world/sky/clouds.webp") center top/max(100%,830px) auto no-repeat;
+  }
+  body.paper-wide {--measure:1320px;--edge:clamp(30px,3.5vw,60px)}
+  .cv-page main,.journal main,main.study,.journal footer {
+    width:min(var(--measure),100% - 2 * var(--edge));margin:auto;max-width:none;
+    padding:clamp(68px,8.4vw,130px) 0 clamp(84px,8vw,132px);--margin:39%;
+  }
+  /* The header stays transparent over the sky. paper.js supplies the scroll fraction. */
+  .paper-bar,.paper-bar.pinned {
+    background:rgb(255 255 255 / clamp(0,var(--read,0) * 100,1));border:0;
+  }
+  .paper-bar nav,.paper-bar nav:has(.ask-float:not([hidden])),.paper-tools {
+    display:flex;gap:5px;align-items:flex-start;
+  }
+  .paper-bar nav {padding:0 clamp(14px,3.6vw,74px)}
+  .paper-title {
+    position:absolute;left:50%;transform:translateX(-50%);font:500 14px/var(--bar) var(--mono);
+    letter-spacing:-.025em;white-space:nowrap;
+  }
+  .paper-tools {margin-left:auto}
+  .paper-bar nav .brand,.paper-tools .lang summary,.paper-tools .paper-size,.paper-bar .ask-float {
+    height:var(--bar);padding:0 15px;border:none;border-radius:0;
+    background:white;color:var(--fg);box-shadow:none;font:500 18px/1 var(--type);letter-spacing:-.02em;
+  }
+  .paper-tools .paper-size {width:var(--bar);padding:0}
+  .paper-bar .languages {
+    top:calc(100% + 5px);border:1px solid var(--fg);border-radius:0;padding:0;
+    font:500 16px/1.3 var(--type);box-shadow:none;
+  }
+  .paper-bar .lang .languages a {border-radius:0;padding:11px 14px}
+  .paper-bar nav :is(.brand,.ask-float,.paper-size,summary,.lang .languages a):is(:hover,:focus-visible),
+  .paper-bar .paper-tools .lang[open] summary {background:var(--fg);color:white}
+  .paper-bar :focus-visible {outline-offset:-3px;outline-color:var(--rose)}
+
+  /* Titles, section dividers, and links */
+  main :is(h1,h2,h3),.journal footer h2,.interview .welcome h2 {font-family:var(--display)}
+  .cv-title h1,.cv-title h1:not(:lang(en)),.journal .blog-title h1,.journal .blog-title h1:not(:lang(en)),
+  .study h1,.study:is(:lang(zh),:lang(ja)) h1 {
+    font-weight:540;letter-spacing:var(--tracking);line-height:1.02;
+  }
+  .cv-title h1,.journal .blog-title h1 {font-size:clamp(52px,6vw,76px)}
+  .cv-title h1:not(:lang(en)),.journal .blog-title h1:not(:lang(en)) {
+    font-size:clamp(42px,5.25vw,68px);line-height:1.12;
+  }
+  .cv-title h1 i,.journal .blog-title h1 i,.study h1 em,.journal footer i,.interview .welcome h2 i {
+    color:inherit;font:inherit;letter-spacing:inherit;
+  }
+  .cv-intro,.journal .journal-cover,.study-intro {padding-bottom:clamp(50px,6vw,86px)}
+  .cv-page main>.cv-row,.study section,.cv-end,.study-end {
+    padding:clamp(32px,4vw,56px) 0;border-color:var(--rule);
+  }
+  .study h2,.cv-page .rail h2,.cv-page .rail h2.micro,.cv-page .rail h2:not(.micro),
+  .journal .post h2,.journal .additional .heading h2 {
+    font:540 clamp(25px,2.5vw,34px)/1.12 var(--display);letter-spacing:var(--tracking);
+  }
+  .study h2:not(:lang(en)),.cv-page .rail h2:not(:lang(en)),.journal .post h2:not(:lang(en)),
+  .journal .additional .heading h2:not(:lang(en)) {line-height:1.3}
+  .study p,.cv-page .copy p,.cv-page .copy dd,.journal .copy p,.journal .reading p,.journal .additional p {
+    color:var(--fg);font-size:var(--body-size);line-height:1.58;letter-spacing:-.014em;
+  }
+  .study p:not(:lang(en)),.cv-page .copy dd:not(:lang(en)) {line-height:1.8;letter-spacing:0}
+  .cv-page main a:not(.ask-entry),.journal .additional a,.journal .reading a,.journal .reading summary,
+  .journal .journal-intro a,.journal .note-links a,.journal footer .signal a,.study a:not(:has(img)),
+  .reach .address a,.interview .evidence a {
+    color:var(--fg);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;
+  }
+  .cv-page main a:not(.ask-entry):hover,.journal main a:not(.post):hover,.journal .reading summary:hover,
+  .journal footer .signal a:hover,.study a:not(:has(img)):hover,.interview .evidence a:hover {
+    text-decoration:underline var(--rose) 3px;text-underline-offset:.2em;
+  }
+  .study-author img,.byline img,.reach-head img,.copy-email span {border-radius:0}
+  .study-author:hover,.journal .byline:hover {text-decoration:underline;text-underline-offset:4px;translate:none}
+  .study-mark,.study-author small,.study figcaption,.journal .meta,.journal .original,.cv-page .micro,
+  .cv-page .rail p,.journal .additional small,.journal footer .micro {
+    font:400 13px/1.55 var(--mono);letter-spacing:0;color:var(--dim);
+  }
+
+  /* Cases and service pages */
+  .study h1 {font-size:clamp(44px,4.85vw,66px);margin:22px 0 24px}
+  .study:is(:lang(zh),:lang(ja)) h1 {font-size:clamp(32px,3.55vw,48px);line-height:1.2}
+  .study h1 em,.study:is(:lang(zh),:lang(ja)) h1 em {display:inline}
+  .study .study-copy p {max-width:55ch}
+  .study figure {min-width:0}
+  .study figure img {border-radius:0;box-shadow:none;transition:border-color .16s}
+  .study figure a:hover img {transform:none;border-color:var(--fg)}
+  .study figcaption {text-align:left}
+  .study section {grid-template-columns:minmax(0,30%) minmax(0,1fr)}
+  .study section p {max-width:68ch}
+  .study-links,.study-end {font:500 clamp(18px,1.65vw,23px)/1.4 var(--display);letter-spacing:-.02em}
+  .study-end {padding-bottom:0}
+  .study .payment-flow {border-block:1px solid var(--fg);background:transparent;padding:0;border-radius:0}
+  .study .payment-flow div {font-size:clamp(34px,3.5vw,50px);letter-spacing:-.03em;font-weight:500}
+  .study .payment-flow dd {font:500 clamp(17px,1.6vw,23px)/1.35 var(--display);letter-spacing:-.025em;color:var(--fg)}
+  .study .reproduce pre {border-radius:0;background:#f7f7f7}
+
+  /* Résumé */
+  .cv-title h1:not(:lang(en)) i {font:500 .55em/1.15 var(--display);letter-spacing:-.03em}
+  .cv-title p {font-size:clamp(19px,1.8vw,25px);letter-spacing:-.03em}
+  #profile .copy .opening,.journal-intro p:first-child {
+    font:490 clamp(22px,2.12vw,30px)/1.3 var(--display);letter-spacing:-.021em;
+  }
+  .cv-page .copy h3 {font:560 clamp(21px,1.76vw,25px)/1.3 var(--display);letter-spacing:-.02em}
+  .cv-page .copy dt,.cv-page #roles dt {font:500 16px/1.4 var(--type)}
+  .cv-page .copy dl {grid-template-columns:minmax(135px,1fr) minmax(0,2.35fr)}
+  .cv-page .cv-links a,.cv-page #profile .case-links a {
+    font-size:17px;border:0;white-space:normal;letter-spacing:-.02em;
+  }
+  .cv-title .actions {gap:12px 20px}
+  .cv-page .cv-title .actions a,.cv-page .cv-title .actions a:hover {
+    background:transparent;border-radius:0;padding:0;min-height:42px;font-size:17px;letter-spacing:-.025em;
+  }
+  .cv-page .cv-title .actions a:first-child {background:var(--fg);color:white;padding:10px 16px}
+  .cv-page .cv-title .actions a:first-child:hover {background:var(--rose);color:var(--fg)}
+  .cv-page .direct,.journal footer .signal .direct,.reach .direct {
+    font:500 17px/1.35 var(--type);letter-spacing:-.02em;
+  }
+  .direct .address {max-width:100%;overflow-wrap:anywhere}
+  .direct .copy-email,.cv-page .copy-email,.journal footer .signal .copy-email {
+    border-radius:0;border:1px solid var(--rule);flex:none;
+  }
+  .cv-page .direct .network,.journal footer .signal .network,.journal footer .signal .network:hover {
+    padding:0;border-radius:0;color:var(--fg);background:transparent;
+  }
+  .cv-end h2,.journal footer .signal h2 {
+    font:520 clamp(36px,4vw,56px)/1.15 var(--display);letter-spacing:var(--tracking);
+  }
+  .cv-end {padding-bottom:0}
+
+  /* Journal */
+  .journal .journal-cover {align-items:start}
+  .journal .filters {gap:5px;margin-bottom:18px}
+  .journal .filters button,.journal .more button,.journal .reading button,.cv-title .project-actions button {
+    font:500 16px/1.3 var(--type);letter-spacing:-.02em;border-radius:0;background:white;
+    border:1px solid var(--rule);padding:9px 14px;color:var(--fg);white-space:normal;translate:none;
+  }
+  .journal .filters button[aria-pressed=true],.journal .filters button:hover,.journal .more button:hover,
+  .journal .reading button:hover,.cv-title .project-actions button:hover {
+    background:var(--fg);color:white;border-color:var(--fg);translate:none;
+  }
+  .journal .post {padding:32px 0 12px}
+  .journal .post>span:last-child {display:none}
+  .journal .post:is(:hover,:focus-visible) h2 {text-decoration:underline var(--rose) 2px;text-underline-offset:.16em}
+  .journal .reading {padding-bottom:26px}
+  .journal .reading summary {font-size:17px;min-height:42px}
+  .journal .reading[open] {padding-bottom:40px}
+  .journal .reading h3,.journal .additional h3 {font-weight:550;letter-spacing:-.02em}
+  .journal footer {
+    --accent:var(--fg);--dim:#5b5b5b;--rule:#d5d5d5;--bg:white;
+    padding:clamp(46px,6vw,72px) 0 0;
+  }
+  .journal footer .social a::after {content:none}
+  .journal footer .signoff .brand {font:550 28px/1 var(--display);letter-spacing:-.06em}
+  .journal footer .return {display:grid;place-items:center;width:42px;height:42px}
+  .journal footer .return:empty::after {content:"Top";font:500 14px var(--mono)}
+  .journal footer .return:hover {background:var(--fg);color:white}
+
+  /* Image preview, contact, and résumé Q&A */
+  dialog:is(.paper-image,.reach,.interview) {
+    --accent:#191919;--fg:#191919;--bg:white;--dim:#5b5b5b;--rule:#d5d5d5;
+    color:var(--fg);background:white;border-radius:0;box-shadow:none;
+  }
+  dialog:is(.paper-image,.reach,.interview)::backdrop {background:#19191980;backdrop-filter:none}
+  .paper-image button,.reach .network,.interview :is(.chat-bar img,.chat-close,.question,.chat-input,.chat-input button),
+  .interview .exchanges:not(:empty)+.prompts button {border-radius:0;box-shadow:none}
+  .reach .network:hover,.interview .chat-input button:enabled:hover {color:var(--fg);background:var(--rose)}
+  .paper-image button:hover,.reach .close:hover,.interview .chat-close:hover {background:var(--fg);color:white}
+  .interview .chat-input:focus-within {outline:2px solid var(--rose)}
+  .interview .exchanges:empty+.prompts button:hover {background:#fbe9ef}
+}
+
+@media screen and (min-width:901px) {
+  .paper-bar .ask-float {position:static}
+}
+@media screen and (max-width:900px) {
+  :root {--edge:clamp(20px,6vw,48px);--body-size:17px}
+  body.paper-wide {--edge:clamp(20px,6vw,48px)}
+  .paper-bar .ask-float {background:var(--fg);color:white}
+  .paper-bar nav .ask-float:hover {background:var(--rose);color:var(--fg)}
+  .study section {grid-template-columns:minmax(0,1fr);gap:16px}
+  .study-intro,.cv-intro,.journal .journal-cover {gap:32px}
+  .cv-title h1,.journal .blog-title h1 {font-size:clamp(45px,11vw,74px)}
+  .cv-title h1:not(:lang(en)),.journal .blog-title h1:not(:lang(en)) {font-size:clamp(40px,9vw,64px)}
+  .cv-title h1:not(:lang(en)) i {margin:0}
+  .study h1 {font-size:clamp(39px,8vw,62px)}
+  .study:is(:lang(zh),:lang(ja)) h1 {font-size:clamp(30px,7vw,46px)}
+  .journal .filters button {padding:9px 12px}
+}
+@media screen and (max-width:540px) {
+  :root {--body-size:16px}
+  .paper-bar nav .brand,.paper-tools .lang summary,.paper-bar .ask-float {padding:0 11px;font-size:15px}
+  .paper-title {font-size:13px}
+  .cv-title .actions {gap:8px 14px}
+  .cv-page .cv-title .actions a,.cv-page .direct,.journal footer .signal .direct {font-size:16px}
+  .cv-page .cv-title .actions a:first-child {padding-inline:12px}
+  .journal .filters button {font-size:14px;padding:8px 9px}
+  .journal .post .meta {flex-wrap:wrap}
+  .journal .post>span {font-size:22px}
+  .journal footer .signoff .brand {font-size:23px}
+  .journal footer .signoff .micro {font-size:11px}
+}
+
+@media screen {
+  .paper-bar .site-links {
+    position:relative;max-width:none;margin:0;width:100%;padding:0;justify-content:space-between;
+  }
+  .site-links .main-links{display:flex;gap:5px;position:absolute;top:0;left:50%;transform:translateX(-50%)}
+  .site-links .small-menu{display:none}
+  .site-links .small-menu summary{list-style:none;cursor:pointer}
+  .site-links .small-menu summary::-webkit-details-marker,.site-links .lang summary::after{display:none}
+  .site-links .paper-tools details{position:relative}
+  .site-links .paper-tools details>div {
+    position:absolute;top:calc(100% + 5px);right:0;left:auto;min-width:128px;width:max-content;
+    background:white;border:1px solid;padding:4px;box-shadow:3px 3px var(--fg);
+  }
+  .paper-bar .site-links .brand,.site-links .paper-tools summary,.site-links .paper-tools a,.site-links .main-links a {
+    display:flex;justify-content:center;align-items:center;gap:6px;white-space:nowrap;min-height:40px;
+    font:530 18px/1 var(--display);letter-spacing:-.022em;color:var(--fg);background:white;
+    border-radius:0;border:0;padding:0 9px;transition:background .14s,color .14s;
+  }
+  .site-links .paper-tools details div a,.site-links .paper-tools .lang .languages a {justify-content:flex-start;padding:0 9px}
+  .paper-bar .site-links .brand svg{width:24px;height:24px}
+  .site-links .paper-tools .black,.site-links .paper-tools a:hover,.site-links .main-links a:hover,
+  .site-links .paper-tools details[open] summary,.site-links .paper-tools summary:hover {background:var(--fg);color:white}
+  .site-links .paper-tools .black:hover{background:var(--rose);color:var(--fg)}
+  .paper-bar .site-links .ask-float{position:static;padding:0 10px;font:500 15px/1 var(--display)}
+  .paper-bar .site-links .paper-size[hidden]{display:none}
+  .paper-bar .site-links .lang a[aria-current]{font-weight:bold}
+  .paper-bar .site-links .lang a[aria-current]::after{content:"";width:7px;height:7px;margin-left:auto;background:currentColor}
+  .interview .chat-input button svg{display:none}
+  .interview .chat-input button{width:auto;padding:0 10px}
+  .interview .chat-input button::after{content:attr(aria-label);white-space:nowrap;font-size:14px}
+}
+@media screen and (max-width:1100px){
+  .site-links .main-links{display:none}
+  .site-links .small-menu{display:block}
+  .paper-bar .site-links .brand,.site-links .paper-tools summary,.site-links .paper-tools a{font-size:16px;padding:0 7px}
+}
+@media screen and (max-width:900px){
+  .paper-bar .site-links .ask-float{position:fixed;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));left:auto;right:14px}
+  .paper-bar .site-links .brand svg{width:18px;height:18px}
+  .cv-page main{padding-bottom:96px}
+}
+@media screen and (max-width:620px){
+  .paper-bar .site-links .brand,.site-links .paper-tools summary,.site-links .paper-tools a{font-size:15px;min-height:42px}
+}
+@media screen and (max-width:375px){
+  .paper-bar .site-links .brand b{display:none}
+  .paper-bar .site-links .paper-tools summary,.site-links .paper-tools a{font-size:14px}
+}
+
+@media screen{.interview .exchanges:empty+.prompts button::after{display:none}}

@@ -121,7 +121,7 @@ function suggest(){
    const active=state.activeProjects[0]
    const context=element('div','chat-project','')
    context.append(element('strong','',names[active]))
-   const change=element('button','change-project',['Switch project','换项目','製品を変更'][lang]+' ↗')
+   const change=element('button','change-project',['Switch project','换项目','製品を変更'][lang])
    change.type='button'
    change.onclick=()=>{
      const alternatives=Object.entries(names).filter(([key])=>key!==active)
@@ -148,7 +148,7 @@ function response(result){
  const sources=element('div','evidence','')
  for (const id of result.sources){
    const [href,...labels]=links[id]
-   const link=element('a','',labels[result.lang]+' ↗')
+   const link=element('a','',labels[result.lang])
    link.href=href.startsWith('#')&&!onCV || href.startsWith('/') || href.startsWith('mailto:') ? href : home+href
    if(!onCV && (href.startsWith('#')||id==='demo')){
      link.addEventListener('click',e=>{

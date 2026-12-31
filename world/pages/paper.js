@@ -9,19 +9,24 @@
   addEventListener('resize', updateProgress)
   if (window.ResizeObserver) new ResizeObserver(updateProgress).observe(document.body)
   const lang = document.querySelector('.paper-tools .lang')
-  document.addEventListener('click', event => {
-    if (!lang.contains(event.target)) lang.open = false
-  })
-  lang.addEventListener('focusout', event => {
-    if (event.relatedTarget && !lang.contains(event.relatedTarget)) lang.open = false
-  })
-  lang.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      lang.open = false
-      lang.querySelector('summary').focus()
-    }
-  })
-  addEventListener('pageshow', () => { lang.open = false })
+  const menus = [...bar.querySelectorAll('details')]
+  function closeMenus(except) {
+    for (const menu of menus) if (menu !== except) menu.open = false
+  }
+  for (const menu of menus) {
+    menu.addEventListener('toggle', () => { if (menu.open) closeMenus(menu) })
+    menu.addEventListener('focusout', event => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false
+    })
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        menu.open = false
+        menu.querySelector('summary').focus()
+      }
+    })
+  }
+  document.addEventListener('click', event => closeMenus(event.target.closest('details')))
+  addEventListener('pageshow', event => { if (event.persisted) closeMenus() })
   lang.addEventListener('toggle', () => {
     if (!lang.open) return
     const current = [...document.querySelectorAll('main section[id], main article[id]')]

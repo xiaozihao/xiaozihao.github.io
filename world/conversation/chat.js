@@ -48,17 +48,17 @@ function sources(ids, ctx, t) {
   const row = el('div','sources')
   for (const key of new Set(ids.map(id => aliases[id] || id))) {
     if (['screen-uxlink','screen-xerpaai','screen-x-agent'].includes(key)) {
-      const link = el('a','link',t('View interface','查看界面','画面を見る')+' ↗')
+      const link = el('a','link',t('View interface','查看界面','画面を見る'))
       link.dataset.screen = key.slice(7)
       link.href = '#media/' + link.dataset.screen
       row.append(link)
     } else if (apps[key]) {
-      const button = el('button','link', apps[key] + ' ↗')
+      const button = el('button','link', apps[key])
       button.onclick = () => ctx.open(key)
       row.append(button)
     } else if (links[key]) {
       const [path, label] = links[key]
-      const link = el('a', 'link', label + ' ↗')
+      const link = el('a', 'link', label)
       link.href = /^(\/|mailto:)/.test(path) ? path : ctx.base + path
       if (!path.startsWith('mailto:')) link.target = '_blank'
       link.rel = 'noopener noreferrer'
